@@ -1,0 +1,92 @@
+const Discord = require('discord.js');
+const { MessageActionRow, MessageButton } = require('discord.js');
+
+const STYLE_MAP = {
+    primary:   'PRIMARY',
+    secondary: 'SECONDARY',
+    success:   'SUCCESS',
+    danger:    'DANGER',
+    bleu:      'PRIMARY',
+    gris:      'SECONDARY',
+    vert:      'SUCCESS',
+    rouge:     'DANGER',
+};
+
+module.exports = {
+    name: "panel",
+    aliases: ["filmpanel", "panelfilm"],
+    description: "Affiche le panel Films & Séries",
+    category: "film",
+    ownerOnly: true,
+    usage: ["panel"],
+
+    run: async (client, message, args, color, prefix, footer) => {
+        const guildId = message.guild.id;
+
+        const isOwner = client.staff.includes(message.author.id)
+            || client.config.buyers.includes(message.author.id)
+            || client.db.get(`owner_${message.author.id}`) === true;
+        if (!isOwner) return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            .setColor('#ED4245').setFooter(footer)
+            .setDescription('❌ Seuls les owners peuvent afficher le panel films.')
+        ]});
+
+        const filmChannels = client.db.get(`film_channels_${guildId}`) || [];
+        if (filmChannels.length > 0 && !filmChannels.includes(message.channel.id)) {
+            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+                .setColor('#5865F2').setFooter(footer)
+                .setTitle('🎬 Salon incorrect')
+                .setDescription(`La commande \`${prefix}panel\` ne peut s'utiliser que dans le salon Film configuré.`)
+            ]});
+        }
+
+        const films    = client.db.get(`films_${guildId}`);
+        const total    = films ? films.length : 0;
+        const panelCfg = client.db.get(`film_panel_config_${guildId}`) || {};
+
+        const panelTitle = panelCfg.title || '🍿 Panel Films & Séries';
+        const panelDescription = (panelCfg.description || (
+            `Bienvenue dans le panel Films & Séries !\n` +
+            `**{total}** film(s)/série(s) disponibles dans le catalogue.\n\n` +
+            `🔎 **Rechercher** — Trouvez un film par titre\n` +
+            `💡 **Suggérer** — Proposez un film à ajouter\n` +
+            `📋 **Catalogue** — Parcourez par catégorie`
+        )).replace('{total}', total);
+
+        const panelColor = panelCfg.color || '#5865F2';
+
+        // Récupère la config des boutons depuis la db
+        const btnCfg = client.db.get(`film_btn_config_${guildId}`) || {};
+
+        const makeBtn = (id, defLabel, defStyle) => {
+            const cfg     = btnCfg[id] || {};
+            const label   = cfg.label || defLabel;
+            const style   = STYLE_MAP[(cfg.style || '').toLowerCase()] || defStyle;
+            const emoji   = cfg.emoji || null;
+            const btn = new MessageButton().setCustomId(id).setLabel(label).setStyle(style);
+            if (emoji) try { btn.setEmoji(emoji); } catch {}
+            return btn;
+        };
+
+        const embed = new Discord.MessageEmbed()
+            .setTitle(panelTitle)
+            .setDescription(panelDescription)
+            .setColor(panelColor);
+
+        // Footer personnalisé ou défaut
+        const footerText = panelCfg.footer || footer;
+        const footerIcon = panelCfg.footer_icon || null;
+        embed.setFooter(footerText, footerIcon || undefined);
+
+        if (panelCfg.thumbnail) embed.setThumbnail(panelCfg.thumbnail);
+        if (panelCfg.image)     embed.setImage(panelCfg.image);
+
+        const row = new MessageActionRow().addComponents(
+            makeBtn('panel_film_search',   '🔎 Rechercher', 'SECONDARY'),
+            makeBtn('panel_film_suggest',  '💡 Suggérer',   'SECONDARY'),
+            makeBtn('panel_film_catalogue','📋 Catalogue',  'PRIMARY'),
+        );
+
+        message.channel.send({ embeds: [embed], components: [row] });
+    }
+};
