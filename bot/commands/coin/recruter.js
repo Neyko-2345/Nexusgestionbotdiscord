@@ -27,22 +27,52 @@ module.exports = {
 
         const employees = client.db.get(`ent_employees_${guildId}`) || DEFAULT_EMPLOYEES;
         const hand      = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
+        const now       = Date.now();
 
-        const options = employees.map(e => ({
-            label: `${e.name} — ${e.price} coins`,
-            value: e.id,
-        }));
+        // Vérifier si un employé est déjà actif
+        const activeEmps = (ent.hiredEmployees || []).filter(e =>
+            e.hiredAt && (now - e.hiredAt) < (e.duration || 3) * 86400000
+        );
+        if (activeEmps.length > 0) {
+            const current = activeEmps[0];
+            const daysLeft = Math.ceil(((current.duration || 3) * 86400000 - (now - current.hiredAt)) / 86400000);
+            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+                .setColor('#ED4245').setFooter(footer)
+                .setTitle('❌ Employé déjà en poste')
+                .setDescription(
+                    `Vous avez déjà **${current.name}** en poste (encore **${daysLeft}j**).\n\n` +
+                    `Vous ne pouvez avoir qu'**un seul employé à la fois**.\n` +
+                    `Licenciez-le d'abord avec \`${prefix}licencier\`, puis recrutez un autre.`
+                )
+            ]});
+        }
+
+        // Historique des employés déjà embauchés (tous, même expirés)
+        const everHired = ent.everHired || [];
+
+        const empLines = employees.map((e, idx) => {
+            const prevEmp     = idx > 0 ? employees[idx - 1] : null;
+            const unlocked    = idx === 0 || everHired.includes(prevEmp.id);
+            const lockLabel   = !unlocked ? ` 🔒 *(nécessite d'avoir eu: ${prevEmp.name})*` : '';
+            return `${unlocked ? ARROW : '🔒'} **${e.name}** — ${e.price} ${coinEmoji}${lockLabel}\n` +
+                   `  +${e.gain}/h | Salaire: ${e.salary}/j | Durée: ${e.duration}j`;
+        }).join('\n\n');
+
+        const options = employees
+            .map((e, idx) => {
+                const prevEmp  = idx > 0 ? employees[idx - 1] : null;
+                const unlocked = idx === 0 || everHired.includes(prevEmp.id);
+                return {
+                    label: `${e.name} — ${e.price} coins${!unlocked ? ' [🔒 Verrouillé]' : ''}`,
+                    value: e.id,
+                };
+            });
 
         const menu = new MessageSelectMenu()
             .setCustomId('recruit_select')
             .setPlaceholder('Choisir un employé à recruter...')
             .addOptions(options);
         const row = new MessageActionRow().addComponents(menu);
-
-        const empLines = employees.map(e =>
-            `${ARROW} **${e.name}** — ${e.price} ${coinEmoji}\n` +
-            `  +${e.gain}/h | Salaire: ${e.salary}/j | Durée: ${e.duration}j`
-        ).join('\n\n');
 
         const embed = new Discord.MessageEmbed()
             .setTitle('👥 Recruter un employé')
@@ -51,7 +81,7 @@ module.exports = {
                 `Votre main : **${hand} ${coinEmoji}**\n\n` +
                 empLines
             )
-            .addField('ℹ️ Info', 'Les salaires sont prélevés du coffre chaque 24h. Chaque employé dure **3 jours**.', false);
+            .addField('ℹ️ Règles', 'Un seul employé actif à la fois. Vous devez avoir possédé l\'employé précédent pour débloquer le suivant.', false);
 
         const msg = await message.channel.send({ embeds: [embed], components: [row] });
         const col = msg.createMessageComponentCollector({ time: 60000, max: 1 });
@@ -63,6 +93,33 @@ module.exports = {
             const emp   = employees.find(e => e.id === empId);
             if (!emp) return i.update({ content: 'Employé introuvable.', components: [] });
 
+            // Re-vérifier employé actif au moment de la sélection
+            const freshEnt = client.db.get(`ent_${userId}_${guildId}`);
+            const freshActive = (freshEnt.hiredEmployees || []).filter(e =>
+                e.hiredAt && (Date.now() - e.hiredAt) < (e.duration || 3) * 86400000
+            );
+            if (freshActive.length > 0) {
+                return i.update({ embeds: [new Discord.MessageEmbed()
+                    .setColor('#ED4245').setFooter(footer)
+                    .setDescription(`❌ Vous avez déjà **${freshActive[0].name}** en poste. Licenciez-le d'abord.`)
+                ], components: [] });
+            }
+
+            // Vérifier le déverrouillage (historique)
+            const empIdx      = employees.findIndex(e => e.id === empId);
+            const prevEmp     = empIdx > 0 ? employees[empIdx - 1] : null;
+            const freshEverHired = freshEnt.everHired || [];
+            if (prevEmp && !freshEverHired.includes(prevEmp.id)) {
+                return i.update({ embeds: [new Discord.MessageEmbed()
+                    .setColor('#ED4245').setFooter(footer)
+                    .setTitle('🔒 Employé verrouillé')
+                    .setDescription(
+                        `Pour recruter un **${emp.name}**, vous devez d'abord avoir eu un **${prevEmp.name}** au moins une fois.`
+                    )
+                ], components: [] });
+            }
+
+            // Vérifier les coins
             const currentHand = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
             if (currentHand < emp.price) {
                 return i.update({ embeds: [new Discord.MessageEmbed()
@@ -71,10 +128,17 @@ module.exports = {
                 ], components: [] });
             }
 
+            // Embaucher
             client.db.subtract(`coin_hand_${userId}_${guildId}`, emp.price);
             const updatedEnt = client.db.get(`ent_${userId}_${guildId}`);
             updatedEnt.hiredEmployees = updatedEnt.hiredEmployees || [];
             updatedEnt.hiredEmployees.push({ ...emp, hiredAt: Date.now() });
+
+            // Mettre à jour l'historique
+            const updatedEverHired = updatedEnt.everHired || [];
+            if (!updatedEverHired.includes(emp.id)) updatedEverHired.push(emp.id);
+            updatedEnt.everHired = updatedEverHired;
+
             client.db.set(`ent_${userId}_${guildId}`, updatedEnt);
 
             await i.update({ embeds: [new Discord.MessageEmbed()
@@ -84,7 +148,8 @@ module.exports = {
                     `**${emp.name}** recruté pour **${emp.price} ${coinEmoji}** !\n\n` +
                     `📈 Gain : +${emp.gain} ${coinEmoji}/h\n` +
                     `💸 Salaire : ${emp.salary} ${coinEmoji}/j\n` +
-                    `⏳ Durée : **${emp.duration} jours**`
+                    `⏳ Durée : **${emp.duration} jours**\n\n` +
+                    `*Licenciez-le avec \`${prefix}licencier\` si vous souhaitez en recruter un autre.*`
                 )
             ], components: [] });
         });

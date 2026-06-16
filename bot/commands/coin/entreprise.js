@@ -112,6 +112,7 @@ module.exports = {
             return new Discord.MessageEmbed()
                 .setTitle(`🏢 ${entData.name || 'Mon Entreprise'}`)
                 .setColor('#F1C40F').setFooter(footer).setTimestamp()
+                .setThumbnail('https://images-ext-1.discordapp.net/external/ywA3gdNwM223KsvLtf5elleWL93ADtRGTt-d4fvRff4/https/play-lh.googleusercontent.com/XMpaHMNeySpMO8MAGmkMd0GB0E27hjsai5uKAushFMf8SYcJ_xucp5WUQ2x-ACOUZJ-i')
                 .addField('💰 Coffre', `${coffre.toLocaleString()} / ${maxCap.toLocaleString()} ${coinEmoji} (Rank ${curRank}/6)`, false)
                 .addField('📊 Dépenses', `-${totalSalary}/j`, true)
                 .addField('⏱️ Gains', `+${totalGain}/h`, true)
@@ -161,13 +162,13 @@ module.exports = {
             return new Discord.MessageEmbed()
                 .setTitle('⬆️ Améliorer le coffre')
                 .setColor('#F1C40F').setFooter(footer)
-                .setThumbnail('https://i.postimg.cc/s22RSr8h/0DF46F07-DDC6-4E91-A8CF-2E10A3CB00C2.png')
                 .setDescription(
                     `**Vos coins en main :** ${(client.db.get(`coin_hand_${userId}_${guildId}`) || 0).toLocaleString()} ${coinEmoji}\n\n` +
                     lines + `\n\n` +
                     `*Vous devez posséder le rang précédent pour acheter le suivant.*\n` +
                     `*Sélectionnez un rang ci-dessous pour l'acheter.*`
-                );
+                )
+                .setImage('https://i.postimg.cc/s22RSr8h/0DF46F07-DDC6-4E91-A8CF-2E10A3CB00C2.png');
         };
 
         const buildUpgradeSelectRow = () => {

@@ -2,7 +2,7 @@ const Discord = require('discord.js');
 
 const DEFAULT_SHOP = [
     { name: 'Wagon',       emoji: '🚂', price: 200,   description: 'Permet de miner des minerais',         type: 'wagon' },
-    { name: 'Entreprise',  emoji: '🏢', price: 50000, description: 'Créez votre propre entreprise',        type: 'entreprise' },
+    { name: 'Entreprise',  emoji: '🏢', price: 10000, description: 'Créez votre propre entreprise',        type: 'entreprise' },
 ];
 
 module.exports = {

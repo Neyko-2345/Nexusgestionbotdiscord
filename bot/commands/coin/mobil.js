@@ -197,7 +197,7 @@ module.exports = {
             }
 
             if (choice === 'cultivateur') {
-                const minLvl = client.db.get(`illegal_cult_min_level_${guildId}`) ?? 1;
+                const minLvl = client.db.get(`illegal_cult_min_level_${guildId}`) ?? 2;
                 if (curLevel < minLvl) {
                     return i.update({ embeds: [new Discord.MessageEmbed()
                         .setTitle('🌱 Devenir Cultivateur')
