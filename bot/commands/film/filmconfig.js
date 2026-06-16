@@ -187,7 +187,15 @@ module.exports = {
         if (sub === 'panelconfig') {
             const field = args[1]?.toLowerCase();
             const value = args.slice(2).join(' ');
-            const PANEL_FIELDS = ['title', 'description', 'image', 'thumbnail', 'footer', 'footer_icon', 'color'];
+            const PANEL_FIELDS      = ['title', 'description', 'image', 'thumbnail', 'footer', 'footer_icon', 'color'];
+            const SUPPRESSABLE      = ['title', 'image', 'thumbnail', 'footer', 'footer_icon'];
+
+            const fieldStatus = (panelCfg, f) => {
+                if (panelCfg[f] === false)     return '*(supprimé — inactif)*';
+                if (!panelCfg[f])              return '*(défaut)*';
+                if (['image','thumbnail','footer_icon'].includes(f)) return `[url](${panelCfg[f]})`;
+                return panelCfg[f];
+            };
 
             if (!field) {
                 const panelCfg = client.db.get(`film_panel_config_${guildId}`) || {};
@@ -195,14 +203,17 @@ module.exports = {
                     .setTitle('🎬 Configuration du Panel Film')
                     .setColor(panelCfg.color || '#5865F2').setFooter(footer)
                     .setDescription(
-                        `**Titre :** ${panelCfg.title       || '*(défaut)*'}\n` +
+                        `**Titre :** ${fieldStatus(panelCfg,'title')}\n` +
                         `**Description :** ${panelCfg.description ? '*(définie)*' : '*(défaut)*'}\n` +
-                        `**Image :** ${panelCfg.image        ? `[url](${panelCfg.image})` : '*(aucune)*'}\n` +
-                        `**Thumbnail :** ${panelCfg.thumbnail ? `[url](${panelCfg.thumbnail})` : '*(aucune)*'}\n` +
-                        `**Footer :** ${panelCfg.footer      || '*(défaut)*'}\n` +
-                        `**Footer icon :** ${panelCfg.footer_icon ? `[url](${panelCfg.footer_icon})` : '*(aucun)*'}\n` +
-                        `**Couleur :** ${panelCfg.color      || '*(défaut #5865F2)*'}\n\n` +
+                        `**Image :** ${fieldStatus(panelCfg,'image')}\n` +
+                        `**Thumbnail :** ${fieldStatus(panelCfg,'thumbnail')}\n` +
+                        `**Footer :** ${fieldStatus(panelCfg,'footer')}\n` +
+                        `**Footer icon :** ${fieldStatus(panelCfg,'footer_icon')}\n` +
+                        `**Couleur :** ${panelCfg.color || '*(défaut #5865F2)*'}\n\n` +
                         `Utilisez \`${prefix}filmconfig panelconfig <champ> <valeur>\`\n` +
+                        `• \`no\` → supprime entièrement le champ de l'embed\n` +
+                        `• \`yes\` → réactive le champ avec la valeur par défaut\n` +
+                        `• autre valeur → définit une valeur personnalisée\n` +
                         `Champs : ${PANEL_FIELDS.map(f=>`\`${f}\``).join(', ')}, \`reset\``
                     )
                 ]});
@@ -215,11 +226,24 @@ module.exports = {
 
             const panelCfg = client.db.get(`film_panel_config_${guildId}`) || {};
 
-            // "no" → supprimer le champ
-            if (!value || value.toLowerCase() === 'no') {
+            if (!value) return message.reply(`Usage : \`${prefix}filmconfig panelconfig ${field} <valeur|no|yes>\``);
+
+            if (value.toLowerCase() === 'no') {
+                if (!SUPPRESSABLE.includes(field)) {
+                    // description et color : "no" = effacement simple (retour défaut)
+                    delete panelCfg[field];
+                    client.db.set(`film_panel_config_${guildId}`, panelCfg);
+                    return message.reply(`✅ \`${field}\` remis à la valeur par défaut.`);
+                }
+                panelCfg[field] = false;
+                client.db.set(`film_panel_config_${guildId}`, panelCfg);
+                return message.reply(`✅ \`${field}\` **supprimé** — ce champ n'apparaîtra plus dans l'embed.\nFaites \`${prefix}filmconfig panelconfig ${field} yes\` pour le réactiver.`);
+            }
+
+            if (value.toLowerCase() === 'yes') {
                 delete panelCfg[field];
                 client.db.set(`film_panel_config_${guildId}`, panelCfg);
-                return message.reply(`✅ \`${field}\` supprimé (remis à la valeur par défaut).`);
+                return message.reply(`✅ \`${field}\` **réactivé** — la valeur par défaut sera utilisée.`);
             }
 
             if (field === 'color' && !/^#[0-9A-Fa-f]{6}$/.test(value)) return message.reply(`❌ Format couleur : \`#RRGGBB\` ex: \`#5865F2\``);

@@ -44,7 +44,11 @@ module.exports = {
         const total    = films ? films.length : 0;
         const panelCfg = client.db.get(`film_panel_config_${guildId}`) || {};
 
-        const panelTitle = panelCfg.title || '🍿 Panel Films & Séries';
+        // false = champ volontairement supprimé (via "no"), undefined/absent = valeur par défaut
+        const panelTitle = panelCfg.title === false
+            ? null
+            : (panelCfg.title || '🍿 Panel Films & Séries');
+
         const panelDescription = (panelCfg.description || (
             `Bienvenue dans le panel Films & Séries !\n` +
             `**{total}** film(s)/série(s) disponibles dans le catalogue.\n\n` +
@@ -69,15 +73,19 @@ module.exports = {
         };
 
         const embed = new Discord.MessageEmbed()
-            .setTitle(panelTitle)
             .setDescription(panelDescription)
             .setColor(panelColor);
 
-        // Footer personnalisé ou défaut
-        const footerText = panelCfg.footer || footer;
-        const footerIcon = panelCfg.footer_icon || null;
-        embed.setFooter(footerText, footerIcon || undefined);
+        if (panelTitle) embed.setTitle(panelTitle);
 
+        // Footer : supprimé si false, sinon défaut ou valeur custom
+        if (panelCfg.footer !== false) {
+            const footerText = panelCfg.footer || footer;
+            const footerIcon = panelCfg.footer_icon === false ? null : (panelCfg.footer_icon || null);
+            embed.setFooter(footerText, footerIcon || undefined);
+        }
+
+        // thumbnail / image : false = supprimé (falsy → aucun appel)
         if (panelCfg.thumbnail) embed.setThumbnail(panelCfg.thumbnail);
         if (panelCfg.image)     embed.setImage(panelCfg.image);
 

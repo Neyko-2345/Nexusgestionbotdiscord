@@ -53,7 +53,8 @@ module.exports = {
         const fullText = message.content.slice(message.content.indexOf(args[0]));
         const parts    = fullText.split('|').map(p => p.trim());
 
-        const FIELDS = ['title', 'description', 'footer', 'footer_icon', 'image', 'thumbnail', 'color'];
+        const FIELDS       = ['title', 'description', 'footer', 'footer_icon', 'image', 'thumbnail', 'color'];
+        const SUPPRESSABLE = ['title', 'image', 'thumbnail', 'footer', 'footer_icon'];
         const changes = [];
 
         for (let idx = 0; idx < FIELDS.length; idx++) {
@@ -62,10 +63,23 @@ module.exports = {
             if (val === undefined || val === '') continue; // non fourni → skip
 
             if (val.toLowerCase() === 'no') {
-                delete panelCfg[field];
-                changes.push(`❌ **${field}** → supprimé`);
+                if (SUPPRESSABLE.includes(field)) {
+                    // Champ supprimable : stocker false = entièrement absent de l'embed
+                    panelCfg[field] = false;
+                    changes.push(`🚫 **${field}** → supprimé (n'apparaîtra plus dans l'embed)`);
+                } else {
+                    // description / color : "no" = retour au défaut
+                    delete panelCfg[field];
+                    changes.push(`❌ **${field}** → remis par défaut`);
+                }
             } else if (val.toLowerCase() === 'yes') {
-                changes.push(`✅ **${field}** → conservé`);
+                if (panelCfg[field] === false) {
+                    // Réactiver un champ supprimé
+                    delete panelCfg[field];
+                    changes.push(`✅ **${field}** → réactivé (valeur par défaut)`);
+                } else {
+                    changes.push(`✅ **${field}** → conservé`);
+                }
             } else {
                 // Validation spécifique
                 if (field === 'color' && !/^#[0-9A-Fa-f]{6}$/.test(val)) {
