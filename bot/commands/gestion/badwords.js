@@ -83,13 +83,13 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                 return
             }
 
-            let embed = new Discord.MessageEmbed()
+            let embed = new Discord.EmbedBuilder()
                 .setColor(color)
                 .setTitle(`Badwords de ${message.guild.name}`)
                 .setDescription(`\`${badwords.join("\n")}\`
 
 **Statut : **\`${client.db.get(`badw_${message.guild.id}`) === true ? "Activé" : "Désactivé"}\``)
-                .setFooter(footer)
+                .setFooter({ text: footer })
             
             message.channel.send({ embeds: [embed] })
 

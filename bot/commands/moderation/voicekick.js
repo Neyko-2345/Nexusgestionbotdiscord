@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const {bot} = require('../../structures/client'); 
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 module.exports = {
     name: "voicekick",
@@ -45,12 +45,12 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             await message.reply(`${user.user.username} n'a pas pu être kick du salon vocal`)
         })
 
-        let Embed = new Discord.MessageEmbed()
+        let Embed = new Discord.EmbedBuilder()
         .setColor(color)
-        .setAuthor(`${message.author.tag}`, message.author.displayAvatarURL())
+        .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
         .setDescription(`${message.author} a kick ${user} d'un salon vocal`)
         .setTimestamp()
-        .setFooter(footer)
+        .setFooter({ text: footer })
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
 
 

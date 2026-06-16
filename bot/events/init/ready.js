@@ -2,7 +2,7 @@ const { Bot } = require('../../structures/client')
 const ms = require("enhanced-ms")
 
 module.exports = {
-    name: 'ready',
+    name: 'clientReady',
     run: async (client) => {
 
         setInterval(() => {

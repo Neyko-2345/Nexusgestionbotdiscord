@@ -18,9 +18,9 @@ module.exports = {
         const newVal    = !isEnabled;
         client.db.set(`ent_notif_${userId}_${guildId}`, newVal);
 
-        return message.reply({ embeds: [new Discord.MessageEmbed()
+        return message.reply({ embeds: [new Discord.EmbedBuilder()
             .setTitle('🔔 Notifications Entreprise')
-            .setColor(newVal ? '#57F287' : '#ED4245').setFooter(footer).setTimestamp()
+            .setColor(newVal ? '#57F287' : '#ED4245').setFooter({ text: footer }).setTimestamp()
             .setDescription(
                 `Notifications ${newVal ? '✅ **activées**' : '❌ **désactivées**'}.\n\n` +
                 `${newVal

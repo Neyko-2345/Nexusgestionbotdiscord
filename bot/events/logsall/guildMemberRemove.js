@@ -7,12 +7,12 @@ module.exports = {
         if (!chanId) return;
         const chan = guild.channels.cache.get(chanId);
         if (!chan) return;
-        const embed = new Discord.MessageEmbed()
-            .setAuthor(`${member.user.tag}`, member.user.displayAvatarURL({ dynamic: true }))
+        const embed = new Discord.EmbedBuilder()
+            .setAuthor({ name: `${member.user.tag}`, iconURL: member.user.displayAvatarURL({ dynamic: true }) })
             .setTitle(`📤 Membre parti`)
             .setDescription(`${member.user} (\`${member.user.id}\`) a quitté le serveur`)
-            .addField('Membres total', `${guild.memberCount}`, true)
-            .setColor('#ED4245').setTimestamp().setFooter(client.footer);
+            .addFields({ name: 'Membres total', value: `${guild.memberCount}`, inline: true })
+            .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer });
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

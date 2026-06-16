@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const {bot} = require('../../structures/client'); 
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 module.exports = {
     name: "delrole",
@@ -43,12 +43,12 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             await message.reply(`Le rôle ${role.name} a été retiré à ${user.user.username}`)
         })
 
-        let Embed = new Discord.MessageEmbed()
+        let Embed = new Discord.EmbedBuilder()
         .setColor(color)
-        .setAuthor(`${message.author.tag}`, message.author.displayAvatarURL())
+        .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
         .setDescription(`${message.author} a retiré le rôle ${role} à ${user}`)
         .setTimestamp()
-        .setFooter(footer)
+        .setFooter({ text: footer })
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
 
 

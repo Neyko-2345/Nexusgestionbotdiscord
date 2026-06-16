@@ -27,7 +27,7 @@ module.exports = {
         const userReaction = message.reactions.cache.filter(reaction => reaction.users.cache.has(member.user.id));
         
         if (member.user.bot) return;
-        if (reaction.message.channel.type === 'dm') return;
+        if (reaction.message.channel.type === Discord.ChannelType.DM) return;
 
 
         if (message.partial) {
@@ -94,7 +94,7 @@ module.exports = {
 
 
 
-            let Embed = new Discord.MessageEmbed()
+            let Embed = new Discord.EmbedBuilder()
             .setColor(client.db.get(`color.${guild.id}`) || client.color)
                 .setDescription(bvn_ticket)
             channel.send({ embeds: [Embed] }).then(async Embed => {

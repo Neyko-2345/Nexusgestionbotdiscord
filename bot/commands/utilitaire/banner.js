@@ -38,11 +38,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        const bannerurl = await banner(user.id, client.config.token, { size : 4096 }) 
 
        if (!bannerurl) return message.channel.send(user.id === message.author.id ? `Vous n'avez pas de bannière.` : `Cet utilisateur n'a pas de bannière.`);
-       let Embed = new Discord.MessageEmbed()
+       let Embed = new Discord.EmbedBuilder()
          .setColor(color)
          .setTitle(`${user.username}`)
          .setImage(bannerurl)
-         .setFooter(footer)
+         .setFooter({ text: footer })
 
          message.channel.send({ embeds: [Embed] });
 

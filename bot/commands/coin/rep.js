@@ -32,8 +32,8 @@ module.exports = {
             if (target.id === userId) return message.reply(`Vous ne pouvez pas voter pour vous-même.`);
             client.db.add(`rep_${target.id}_${guildId}`, 1);
             const newRep = client.db.get(`rep_${target.id}_${guildId}`) || 0;
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#F1C40F').setFooter(footer).setTimestamp()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
                 .setDescription(`⭐ ${message.author} a donné **+1 réputation** à ${target} !\nRéputation totale : **${newRep}**`)
             ]});
         }
@@ -42,8 +42,8 @@ module.exports = {
             const teamIdx = teams.indexOf(team);
             teams[teamIdx].rep = (teams[teamIdx].rep || 0) + 1;
             client.db.set(`teams_${guildId}`, teams);
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#F1C40F').setFooter(footer).setTimestamp()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
                 .setDescription(`⭐ ${message.author} a donné **+1 réputation** à la team **${team.name}** !\nRéputation totale : **${teams[teamIdx].rep}**`)
             ]});
         }

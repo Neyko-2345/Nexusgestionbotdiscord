@@ -34,8 +34,8 @@ module.exports = {
         // Vérifier si l'utilisateur possède un wagon (uses totales)
         const wagonUses = client.db.get(`wagon_uses_${userId}_${guildId}`) || 0;
         if (wagonUses <= 0) {
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#ED4245').setFooter(footer)
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#ED4245').setFooter({ text: footer })
                 .setDescription(`❌ Vous n'avez plus de **${wagonName}** !\nAchetez-en un dans \`${P}shop\`.`)
             ]});
         }
@@ -66,8 +66,8 @@ module.exports = {
                 const remaining = CHARGE_COOLDOWN - timeSinceReset;
                 const m = Math.floor(remaining / 60000);
                 const s = Math.floor((remaining % 60000) / 1000);
-                return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                    .setColor('#ED4245').setFooter(footer)
+                return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                    .setColor('#ED4245').setFooter({ text: footer })
                     .setTitle(`${wagonEmoji} ${wagonName} en rechargement…`)
                     .setDescription(`Votre **${wagonName}** recharge ses charges !\nRevenez dans **${m}m ${s}s** (**${MAX_CHARGES} charges** disponibles).`)
                 ]});
@@ -113,8 +113,8 @@ module.exports = {
             chargesLine = `🔋 Charges épuisées — Recharge dans **15 min**`;
         }
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#F1C40F').setFooter(footer).setTimestamp()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
             .setTitle(`${wagonEmoji} Mine — ${found.emoji} ${found.name}`)
             .setDescription(
                 `Vous avez miné et trouvé : **${found.emoji} ${found.name}** !\n` +

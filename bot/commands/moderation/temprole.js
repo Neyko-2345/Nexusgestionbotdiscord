@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const {bot} = require('../../structures/client'); 
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 const ms = require('enhanced-ms')
 
 module.exports = {
@@ -51,12 +51,12 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             await user.roles.remove(role)
         }, time)
 
-        let Embed = new Discord.MessageEmbed()
+        let Embed = new Discord.EmbedBuilder()
         .setColor(color)
-        .setAuthor(`${message.author.tag}`, message.author.displayAvatarURL())
+        .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
         .setDescription(`${message.author} a donné le rôle ${role.name} temporairement à ${user.user.username} pendant ${args[2]}`)
         .setTimestamp()
-        .setFooter(footer)
+        .setFooter({ text: footer })
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
 
 

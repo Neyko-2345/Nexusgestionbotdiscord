@@ -71,19 +71,19 @@ let bots = membersGuild.filter(m => m.user.bot).size;
 let total = membersGuild.size;
 let owner = message.guild.members.cache.get(message.guild.ownerId);
 
-const embed = new Discord.MessageEmbed()
+const embed = new Discord.EmbedBuilder()
     .setTitle(`${message.guild.name}`)
     .setColor(color)
-    .addField(`**Propriétaire**:`, `👑 ${owner}`, true)
-    .addField(`**Channels**:`, `✍️ Textuels: ${channelsGuild.filter(channel => channel.isText()).size}\n🎙️ Vocaux: ${channelsGuild.filter(channel => channel.type === 'GUILD_VOICE').size}`, true)
-    .addField(`**Niveau de vérification**`, `${verificationLevels[message.guild.verificationLevel]}`, true)
-    .addField(`**Boosts**`, `${message.guild.premiumSubscriptionCount || '0'} (${message.guild.premiumTier ? `Niveau ${message.guild.premiumTier}` : 'Aucun'})`, true)
-    .addField(`**Crée le**`, `<t:${Math.round(parseInt(message.guild.createdTimestamp) / 1000)}:F>\n<t:${Math.round(parseInt(message.guild.createdTimestamp) / 1000)}:R>`, true)
-    .addField(`**Emojis (${emojisGuild.size}):**`, `Emojis normaux: ${emojisGuild.filter(emoji => !emoji.animated).size}\nEmojis nitro: ${emojisGuild.filter(emoji => emoji.animated).size}`, true)
-    .addField(`**Roles (${rolesGuild.length}):**`, `${rolemap}`, false)
-    .addField(`**Membres (${total}):**`, `Humains: ${humains}\nBots: ${bots}\nTotal: ${total}`, true)
+    .addFields({ name: `**Propriétaire**:`, value: `👑 ${owner}`, inline: true })
+    .addFields({ name: `**Channels**:`, value: `✍️ Textuels: ${channelsGuild.filter(channel => channel.isTextBased()).size}\n🎙️ Vocaux: ${channelsGuild.filter(channel => channel.type === Discord.ChannelType.GuildVoice).size}`, inline: true })
+    .addFields({ name: `**Niveau de vérification**`, value: `${verificationLevels[message.guild.verificationLevel]}`, inline: true })
+    .addFields({ name: `**Boosts**`, value: `${message.guild.premiumSubscriptionCount || '0'} (${message.guild.premiumTier ? `Niveau ${message.guild.premiumTier}` : 'Aucun'})`, inline: true })
+    .addFields({ name: `**Crée le**`, value: `<t:${Math.round(parseInt(message.guild.createdTimestamp) / 1000)}:F>\n<t:${Math.round(parseInt(message.guild.createdTimestamp) / 1000)}:R>`, inline: true })
+    .addFields({ name: `**Emojis (${emojisGuild.size}):**`, value: `Emojis normaux: ${emojisGuild.filter(emoji => !emoji.animated).size}\nEmojis nitro: ${emojisGuild.filter(emoji => emoji.animated).size}`, inline: true })
+    .addFields({ name: `**Roles (${rolesGuild.length}):**`, value: `${rolemap}`, inline: false })
+    .addFields({ name: `**Membres (${total}):**`, value: `Humains: ${humains}\nBots: ${bots}\nTotal: ${total}`, inline: true })
     .setThumbnail(message.guild.iconURL())
-    .setFooter(client.user.username)
+    .setFooter({ text: client.user.username })
     .setImage(message.guild.bannerURL({size: 1024}))
     .setTimestamp();
 

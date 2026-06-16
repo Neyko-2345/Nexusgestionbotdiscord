@@ -23,16 +23,16 @@ module.exports = {
         if (win) {
             client.db.add(`coin_hand_${userId}_${guildId}`, amount);
             const newTotal = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
-            message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#57F287').setFooter(footer).setTimestamp()
+            message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
                 .setTitle('🎰 GAGNÉ !')
                 .setDescription(`Vous avez misé **${amount} ${coinEmoji}** et vous avez **GAGNÉ** !\n+**${amount} ${coinEmoji}** → Total en main : **${newTotal} ${coinEmoji}**`)
             ]});
         } else {
             client.db.subtract(`coin_hand_${userId}_${guildId}`, amount);
             const newTotal = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
-            message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#ED4245').setFooter(footer).setTimestamp()
+            message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#ED4245').setFooter({ text: footer }).setTimestamp()
                 .setTitle('🎰 PERDU !')
                 .setDescription(`Vous avez misé **${amount} ${coinEmoji}** et vous avez **PERDU** !\n-**${amount} ${coinEmoji}** → Total en main : **${newTotal} ${coinEmoji}**`)
             ]});

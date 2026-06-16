@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
     name: "pfc",
@@ -17,16 +17,16 @@ module.exports = {
         if (amount > hand) return message.reply(`Vous n'avez que **${hand} ${coinEmoji}** en main.`);
 
         const choices = ['🪨 Pierre', '📄 Feuille', '✂️ Ciseaux'];
-        const row = new MessageActionRow().addComponents(
-            new MessageButton().setCustomId('pfc_pierre').setLabel('🪨 Pierre').setStyle('SECONDARY'),
-            new MessageButton().setCustomId('pfc_feuille').setLabel('📄 Feuille').setStyle('SECONDARY'),
-            new MessageButton().setCustomId('pfc_ciseaux').setLabel('✂️ Ciseaux').setStyle('SECONDARY'),
+        const row = new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('pfc_pierre').setLabel('🪨 Pierre').setStyle(Discord.ButtonStyle.Secondary),
+            new ButtonBuilder().setCustomId('pfc_feuille').setLabel('📄 Feuille').setStyle(Discord.ButtonStyle.Secondary),
+            new ButtonBuilder().setCustomId('pfc_ciseaux').setLabel('✂️ Ciseaux').setStyle(Discord.ButtonStyle.Secondary),
         );
 
-        const msg = await message.channel.send({ embeds: [new Discord.MessageEmbed()
+        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder()
             .setTitle('🎮 Pierre Feuille Ciseaux')
             .setDescription(`Mise : **${amount} ${coinEmoji}**\nChoisissez votre coup !`)
-            .setColor('#F1C40F').setFooter(footer)
+            .setColor('#F1C40F').setFooter({ text: footer })
         ], components: [row] });
 
         const col = msg.createMessageComponentCollector({ time: 30000, max: 1 });
@@ -59,9 +59,9 @@ module.exports = {
                 embedColor = '#FEE75C';
             }
 
-            await i.update({ embeds: [new Discord.MessageEmbed()
+            await i.update({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🎮 Pierre Feuille Ciseaux — Résultat')
-                .setDescription(desc).setColor(embedColor).setFooter(footer).setTimestamp()
+                .setDescription(desc).setColor(embedColor).setFooter({ text: footer }).setTimestamp()
             ], components: [] });
         });
         col.on('end', c => { if (c.size === 0) msg.edit({ components: [] }).catch(() => {}); });

@@ -16,11 +16,11 @@ module.exports = {
         if (oldGuild.systemChannelId !== newGuild.systemChannelId) changes.push(`**Salon système :** modifié`);
         if (changes.length === 0) return;
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle(`🔧 Serveur modifié`)
             .setDescription(changes.join('\n'))
             .setThumbnail(newGuild.iconURL({ dynamic: true }))
-            .setColor('#FEE75C').setTimestamp().setFooter(client.footer);
+            .setColor('#FEE75C').setTimestamp().setFooter({ text: client.footer });
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

@@ -12,8 +12,8 @@ module.exports = {
 
         const capacity = client.db.get(`illegal_capacity_${userId}_${guildId}`);
         if (capacity !== 'cultivateur') {
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#ED4245').setFooter(footer)
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#ED4245').setFooter({ text: footer })
                 .setDescription(`❌ Vous devez être **Cultivateur** pour récolter.\nDevenez cultivateur via \`${prefix}mobil\`.`)
             ]});
         }
@@ -29,8 +29,8 @@ module.exports = {
             const m = Math.floor((remaining % 3600000) / 60000);
             const s = Math.floor((remaining % 60000) / 1000);
             const timeStr = h > 0 ? `${h}h ${m}min` : m > 0 ? `${m}min ${s}s` : `${s}s`;
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#ED4245').setFooter(footer)
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#ED4245').setFooter({ text: footer })
                 .setTitle('🌱 Récolte en attente…')
                 .setDescription(`Vos plantes ne sont pas encore prêtes !\nRevenez dans **${timeStr}**.`)
             ]});
@@ -47,8 +47,8 @@ module.exports = {
         const curPrice  = client.db.get(`illegal_drug_price_${guildId}`)      || 500;
         const coinEmoji = client.db.get(`coin_emoji_${guildId}`) || '<:coin:1510618513876717709>';
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#57F287').setFooter(footer).setTimestamp()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
             .setTitle('🌿 Récolte effectuée !')
             .setDescription(
                 `Vous avez récolté **${gained}** drogue(s) !\n\n` +

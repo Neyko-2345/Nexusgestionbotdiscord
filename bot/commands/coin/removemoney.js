@@ -24,8 +24,8 @@ module.exports = {
         client.db.subtract(dbKey, Math.min(amount, current));
         const newTotal = client.db.get(dbKey) || 0;
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#ED4245').setFooter(footer).setTimestamp()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#ED4245').setFooter({ text: footer }).setTimestamp()
             .setDescription(`✅ **${amount}** ${monnaie} retiré(s) à ${target}.\nNouveau solde : **${newTotal}**`)
         ]});
     }

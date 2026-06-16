@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 module.exports = {
     name: "helpperms",
@@ -15,10 +15,10 @@ module.exports = {
             || client.db.get(`owner_${message.author.id}`) === true;
 
         if (!isOwner) return message.channel.send({ embeds: [
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setColor('#e74c3c')
                 .setDescription(`❌ Cette commande est réservée aux **owners** du bot.`)
-                .setFooter(footer)
+                .setFooter({ text: footer })
         ]});
 
         const guildId = message.guild.id;
@@ -32,8 +32,8 @@ module.exports = {
             { value: 'perm_hp_5',      label: '5️⃣ Permission 5',          key: '5' },
         ];
 
-        const row = new MessageActionRow().addComponents(
-            new MessageSelectMenu()
+        const row = new ActionRowBuilder().addComponents(
+            new StringSelectMenuBuilder()
                 .setCustomId('selecthelpperms')
                 .setPlaceholder('Sélectionner un niveau de permission...')
                 .addOptions(LEVELS.map(l => ({
@@ -52,13 +52,13 @@ module.exports = {
             return `**${l.label}** — ${cmds.length} commande(s)`;
         }).join('\n');
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle('🔐 NΞXUS — Commandes par Permission (Owners)')
             .setDescription(
                 `Sélectionnez un niveau de permission pour voir les commandes assignées.\n\n${summary}\n\n` +
                 `*Configurer : \`${prefix}perm <commande> <1-5|public>\`*`
             )
-            .setColor(color).setFooter(footer);
+            .setColor(color).setFooter({ text: footer });
 
         const msg = await message.channel.send({ embeds: [embed], components: [row] });
         client.db.set(`helpperms_author_${guildId}_${msg.id}`, message.author.id);

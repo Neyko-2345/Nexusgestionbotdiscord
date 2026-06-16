@@ -30,20 +30,12 @@ module.exports = {
         const goldName      = client.db.get(`gold_name_${guildId}`)      || 'Or';
         const celestialName = client.db.get(`celestial_name_${guildId}`) || 'Pièce Céleste';
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle(`💰 Portefeuille de ${target.user.username}`)
             .setThumbnail(target.user.displayAvatarURL({ dynamic: true }))
-            .setColor('#F1C40F').setFooter(footer).setTimestamp()
-            .addField(
-                `${coinEmoji} ${coinName}`,
-                `En main : **${hand}**\nEn banque : **${bank}**\nTotal : **${hand + bank}**`,
-                true
-            )
-            .addField(
-                `Autres monnaies`,
-                `${bronzeEmoji} ${bronzeName} : **${bronze}**\n${silverEmoji} ${silverName} : **${silver}**\n${goldEmoji} ${goldName} : **${gold}**\n${celestialEmoji} ${celestialName} : **${celestial}**`,
-                true
-            );
+            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .addFields({ name: `${coinEmoji} ${coinName}`, value: `En main : **${hand}**\nEn banque : **${bank}**\nTotal : **${hand + bank}**`, inline: true })
+            .addFields({ name: `Autres monnaies`, value: `${bronzeEmoji} ${bronzeName} : **${bronze}**\n${silverEmoji} ${silverName} : **${silver}**\n${goldEmoji} ${goldName} : **${gold}**\n${celestialEmoji} ${celestialName} : **${celestial}**`, inline: true });
         message.channel.send({ embeds: [embed] });
     }
 };

@@ -38,11 +38,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
     let wl = client.db.get(`blranks.${message.guild.id}`)?.join('\n') || "Aucun";
     if (wl !== "Aucun") wl = `<@${wl}>`;
 
-    let embed = new Discord.MessageEmbed()
+    let embed = new Discord.EmbedBuilder()
     .setColor(color)
     .setTitle(`Blrank`)
     .setDescription(wl)
-    .setFooter(footer)
+    .setFooter({ text: footer })
     message.channel.send({ embeds: [embed] });
 
     } 

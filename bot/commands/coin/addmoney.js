@@ -23,8 +23,8 @@ module.exports = {
         client.db.add(dbKey, amount);
         const newTotal = client.db.get(dbKey) || 0;
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#57F287').setFooter(footer).setTimestamp()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
             .setDescription(`✅ **${amount}** ${monnaie} ajouté(s) à ${target}.\nNouveau solde : **${newTotal}**`)
         ]});
     }

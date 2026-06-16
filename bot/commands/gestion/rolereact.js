@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const {bot} = require('../../structures/client'); 
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
     name: "rolereact",
@@ -45,11 +45,11 @@ let messageID = messagez.id;
 
     client.db.set(`rolereact_${message.guild.id}_${messageID}`, { role: role.id, emoji: reaction })
 
-    let Embed = new Discord.MessageEmbed()
+    let Embed = new Discord.EmbedBuilder()
         .setColor(color)
         .setTitle(`Rôle ajouté`)
         .setDescription(`Le rôle ${role.name} a bien été ajouté au [message](https://discord.com/channels/${message.guild.id}/${channel.id}/${messageID}) avec l'émoji ${reaction}`)
-        .setFooter(footer)
+        .setFooter({ text: footer })
 
 
 
@@ -57,7 +57,7 @@ let messageID = messagez.id;
         message.channel.send({ embeds: [Embed] })
         messagez.react(reaction)
     } else if(type === "button"){
-        let button = new MessageButton()
+        let button = new ButtonBuilder()
         .setEmoji(reaction)
         message.channel.send({ embeds: [Embed], components: [button] })
 

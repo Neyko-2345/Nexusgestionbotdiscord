@@ -54,11 +54,11 @@ ${txt}`)
             let joinmessage = client.db.get(`joinmessage_${message.guild.id}`)
             if (!joinmessage) joinmessage = `\`Non configuré\``
 
-           let Embed = new Discord.MessageEmbed()
+           let Embed = new Discord.EmbedBuilder()
             .setColor(color)
             .setTitle(`Joinmessage`)
             .setDescription(`${joinmessage.replace("{user.username}", message.author.username).replace("{user.username}", message.author.username).replace("{user.username}", message.author.username).replace("{user.username}", message.author.username).replace("{user.tag}", message.author.tag).replace("{user.tag}", message.author.tag).replace("{user.tag}", message.author.tag).replace("{user.tag}", message.author.tag).replace("{user.id}", message.author.id).replace("{user.id}", message.author.id).replace("{user.id}", message.author.id).replace("{user.id}", message.author.id).replace("{user.mention}", message.author).replace("{user.mention}", message.author).replace("{user.mention}", message.author).replace("{user.mention}", message.author).replace("{guild.name}", message.guild.name).replace("{guild.name}", message.guild.name).replace("{guild.name}", message.guild.name).replace("{guild.name}", message.guild.name).replace("{guild.memberCount}", message.guild.memberCount).replace("{guild.memberCount}", message.guild.memberCount).replace("{guild.memberCount}", message.guild.memberCount).replace("{guild.memberCount}", message.guild.memberCount).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity")}`)
-            .setFooter(footer)
+            .setFooter({ text: footer })
 
             message.channel.send({ embeds: [Embed] })
         }

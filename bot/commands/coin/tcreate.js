@@ -41,8 +41,8 @@ module.exports = {
         teams.push(team);
         client.db.set(`teams_${guildId}`, teams);
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#F1C40F').setFooter(footer).setTimestamp()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
             .setTitle(`⚔️ Team créée !`)
             .setDescription(`La team **${name}** a été créée !\nID : \`${team.id}\`\n${price > 0 ? `Coût : -${price} ${coinEmoji}` : ''}`)
         ]});

@@ -67,13 +67,13 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             }
 
             if (channels.length > 0) {
-                let Embed = new Discord.MessageEmbed()
+                let Embed = new Discord.EmbedBuilder()
                     .setColor(color)
                     .setTitle(`Channels ghostjoin`)
                     .setDescription(`Il y a actuellement **${channels.length}** channels ghostjoin
 
 ${channels.length <= 0 ? "Aucun" : channels.map(channel => `<#${channel}>`).join("\n")}`)
-                    .setFooter(footer)
+                    .setFooter({ text: footer })
                 message.channel.send({ embeds: [Embed] })
             }
         }

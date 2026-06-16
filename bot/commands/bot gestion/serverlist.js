@@ -33,11 +33,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 
     let guilds = client.guilds.cache.map(g => g).sort((a, b) => b.memberCount - a.memberCount)
 
-    let embed = new Discord.MessageEmbed()
+    let embed = new Discord.EmbedBuilder()
     .setColor(color)
     .setTitle(`Liste des serveurs`)
     .setDescription(`${guilds.map((g, i) => `${i+1} - ${g.name} : [${g.memberCount} membres]`).join('\n')}`)
-    .setFooter(footer)
+    .setFooter({ text: footer })
 
     message.channel.send({ embeds: [embed] })
 

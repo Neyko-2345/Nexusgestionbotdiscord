@@ -49,11 +49,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 
        
 
-       let embed = new Discord.MessageEmbed()
+       let embed = new Discord.EmbedBuilder()
        .setAuthor({name: `${author.tag}`, iconURL: author.avatarURL({dynamic : true})})
        .setDescription(`${msg}`)
        .setColor(color)
-       .setFooter(`${footer}`)
+       .setFooter({ text: `${footer}` })
        .setImage(snipe.image)
 
        message.channel.send({embeds : [embed]}); 

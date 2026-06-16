@@ -69,10 +69,10 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 
         client.db.set(`color_${message.guild.id}`, colorz);
 
-        let Embed = new Discord.MessageEmbed()
+        let Embed = new Discord.EmbedBuilder()
         .setColor(colorz)
         .setTitle("Couleur du serveur mis à jour.")
-        .setFooter(client.footer)
+        .setFooter({ text: client.footer })
 
         message.channel.send({ embeds: [Embed] });
       

@@ -15,17 +15,17 @@ module.exports = {
         const guildId = message.guild.id;
         const channels = (client.db.get(`coin_channels_${guildId}`) || []).map(id => `<#${id}>`).join(', ') || 'Aucun';
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle('⚙️ Configuration Bot Coin')
-            .setColor(color).setFooter(footer).setTimestamp()
-            .addField('Daily', `${client.db.get(`coin_daily_amount_${guildId}`) || 100} coins`, true)
-            .addField('Work', `${client.db.get(`coin_work_min_${guildId}`) || 30} – ${client.db.get(`coin_work_max_${guildId}`) || 80} coins`, true)
-            .addField('Wagon', `${client.db.get(`wagon_max_uses_${guildId}`) || 10} utilisations`, true)
-            .addField('Salons coin', channels, false)
-            .addField('Taux Bronze', `${client.db.get(`convert_bronze_to_coin_${guildId}`) || 10} coins = 1 Bronze`, true)
-            .addField('Taux Argent', `${client.db.get(`convert_silver_to_bronze_${guildId}`) || 10} Bronze = 1 Argent`, true)
-            .addField('Taux Or', `${client.db.get(`convert_gold_to_silver_${guildId}`) || 10} Argent = 1 Or`, true)
-            .addField('Taux Céleste', `${client.db.get(`convert_celestial_to_gold_${guildId}`) || 10} Or = 1 Pièce Céleste`, true);
+            .setColor(color).setFooter({ text: footer }).setTimestamp()
+            .addFields({ name: 'Daily', value: `${client.db.get(`coin_daily_amount_${guildId}`) || 100} coins`, inline: true })
+            .addFields({ name: 'Work', value: `${client.db.get(`coin_work_min_${guildId}`) || 30} – ${client.db.get(`coin_work_max_${guildId}`) || 80} coins`, inline: true })
+            .addFields({ name: 'Wagon', value: `${client.db.get(`wagon_max_uses_${guildId}`) || 10} utilisations`, inline: true })
+            .addFields({ name: 'Salons coin', value: channels, inline: false })
+            .addFields({ name: 'Taux Bronze', value: `${client.db.get(`convert_bronze_to_coin_${guildId}`) || 10} coins = 1 Bronze`, inline: true })
+            .addFields({ name: 'Taux Argent', value: `${client.db.get(`convert_silver_to_bronze_${guildId}`) || 10} Bronze = 1 Argent`, inline: true })
+            .addFields({ name: 'Taux Or', value: `${client.db.get(`convert_gold_to_silver_${guildId}`) || 10} Argent = 1 Or`, inline: true })
+            .addFields({ name: 'Taux Céleste', value: `${client.db.get(`convert_celestial_to_gold_${guildId}`) || 10} Or = 1 Pièce Céleste`, inline: true });
 
         message.channel.send({ embeds: [embed] });
     }

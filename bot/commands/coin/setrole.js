@@ -19,9 +19,9 @@ module.exports = {
                 const roleId = client.db.get(`required_role_${t}_${guildId}`);
                 return `**${t}** — ${roleId ? `<@&${roleId}>` : 'Tout le monde'}`;
             });
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🎭 Rôles requis')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription(lines.join('\n'))
             ]});
         }

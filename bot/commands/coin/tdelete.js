@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 module.exports = {
     name: "tdelete",
     aliases: ["teamdelete"],
@@ -18,21 +18,21 @@ module.exports = {
             team = teams.find(t => t.founder === userId);
         }
         if (!team) return message.reply(`Team introuvable ou vous n'êtes pas fondateur.`);
-        const row = new MessageActionRow().addComponents(
-            new MessageButton().setCustomId('td_confirm').setLabel('✅ Confirmer').setStyle('DANGER'),
-            new MessageButton().setCustomId('td_cancel').setLabel('❌ Annuler').setStyle('SECONDARY')
+        const row = new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('td_confirm').setLabel('✅ Confirmer').setStyle(Discord.ButtonStyle.Danger),
+            new ButtonBuilder().setCustomId('td_cancel').setLabel('❌ Annuler').setStyle(Discord.ButtonStyle.Secondary)
         );
-        const msg = await message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#ED4245').setFooter(footer)
+        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#ED4245').setFooter({ text: footer })
             .setDescription(`⚠️ Supprimer la team **${team.name}** ? Cette action est **irréversible**.`)
         ], components: [row] });
         const col = msg.createMessageComponentCollector({ time: 30000, max: 1 });
         col.on('collect', async i => {
             if (i.user.id !== message.author.id) return i.reply({ content: 'Ce menu ne vous appartient pas.', ephemeral: true });
-            if (i.customId === 'td_cancel') return i.update({ embeds: [new Discord.MessageEmbed().setColor('#F1C40F').setDescription('Annulé.')], components: [] });
+            if (i.customId === 'td_cancel') return i.update({ embeds: [new Discord.EmbedBuilder().setColor('#F1C40F').setDescription('Annulé.')], components: [] });
             const updatedTeams = (client.db.get(`teams_${guildId}`) || []).filter(t => t.id !== team.id);
             client.db.set(`teams_${guildId}`, updatedTeams);
-            await i.update({ embeds: [new Discord.MessageEmbed().setColor('#F1C40F').setFooter(footer).setDescription(`✅ Team **${team.name}** supprimée.`)], components: [] });
+            await i.update({ embeds: [new Discord.EmbedBuilder().setColor('#F1C40F').setFooter({ text: footer }).setDescription(`✅ Team **${team.name}** supprimée.`)], components: [] });
         });
         col.on('end', c => { if (c.size === 0) msg.edit({ components: [] }).catch(() => {}); });
     }

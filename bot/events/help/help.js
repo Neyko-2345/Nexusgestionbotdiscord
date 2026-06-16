@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageSelectMenu, MessageButton } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder } = require('discord.js');
 
 const COIN_SUBCATS = [
     { key: 'coin_eco',        label: '💰 Économie',       names: ['balance','deposit','withdraw','pay','daily','work','profile','top','convert','drop','rob','rep','reset','coinreset'] },
@@ -23,33 +23,33 @@ function buildPagedEmbed(cmds, prefix, footer, title) {
     });
     if (current.length > 0) chunks.push(current);
     if (chunks.length === 0) chunks.push(['Aucune commande disponible.']);
-    return chunks.map((ch, i) => new Discord.MessageEmbed()
+    return chunks.map((ch, i) => new Discord.EmbedBuilder()
         .setTitle(`${title}${chunks.length > 1 ? ` — page ${i + 1}/${chunks.length}` : ''}`)
         .setDescription(`*<> = obligatoire, [] = facultatif*\n\n${ch.join('\n\n')}`)
-        .setColor(BLUE).setFooter(footer)
+        .setColor(BLUE).setFooter({ text: footer })
     );
 }
 
 function buildCoinSubMenu(prefix, color, footer) {
-    const select = new MessageSelectMenu()
+    const select = new StringSelectMenuBuilder()
         .setCustomId('help_coin_sub_select')
         .setPlaceholder('Choisir une sous-catégorie coin...')
         .addOptions(COIN_SUBCATS.map(s => ({ label: s.label, value: s.key })));
-    const embed = new Discord.MessageEmbed()
+    const embed = new Discord.EmbedBuilder()
         .setTitle('💰 Bot Coin — Aide')
         .setDescription(
             `Sélectionnez une catégorie dans le menu ci-dessous.\n\n` +
             COIN_SUBCATS.map(s => `**${s.label}**`).join('\n') +
             `\n\n*\`${prefix}help [commande]\` pour les détails d'une commande*`
         )
-        .setColor(color).setFooter(footer);
-    return { embed, components: [new MessageActionRow().addComponents(select)] };
+        .setColor(color).setFooter({ text: footer });
+    return { embed, components: [new ActionRowBuilder().addComponents(select)] };
 }
 
 module.exports = {
     name: 'interactionCreate',
     run: async (client, interaction) => {
-        if (!interaction.isSelectMenu() && !interaction.isButton()) return;
+        if (!interaction.isStringSelectMenu() && !interaction.isButton()) return;
         if (interaction.customId !== 'help_coin_sub_select'
             && interaction.customId !== 'hp_back_coin'
             && interaction.customId !== 'hp_prev'
@@ -74,12 +74,12 @@ module.exports = {
             let page = 0;
 
             const buildPageRow = (p) => {
-                const btns = [new MessageButton().setCustomId('hp_back_coin').setLabel('↩ Retour').setStyle('SECONDARY')];
+                const btns = [new ButtonBuilder().setCustomId('hp_back_coin').setLabel('↩ Retour').setStyle(Discord.ButtonStyle.Secondary)];
                 if (pages.length > 1) {
-                    btns.push(new MessageButton().setCustomId('hp_prev').setLabel('◀').setStyle('SECONDARY').setDisabled(p === 0));
-                    btns.push(new MessageButton().setCustomId('hp_next').setLabel('▶').setStyle('SECONDARY').setDisabled(p >= pages.length - 1));
+                    btns.push(new ButtonBuilder().setCustomId('hp_prev').setLabel('◀').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p === 0));
+                    btns.push(new ButtonBuilder().setCustomId('hp_next').setLabel('▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= pages.length - 1));
                 }
-                return new MessageActionRow().addComponents(btns);
+                return new ActionRowBuilder().addComponents(btns);
             };
 
             await interaction.update({ embeds: [pages[0]], components: [buildPageRow(0)] });

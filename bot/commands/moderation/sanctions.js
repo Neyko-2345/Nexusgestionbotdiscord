@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const {bot} = require('../../structures/client'); 
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 const ms = require('enhanced-ms')
 module.exports = {
     name: "sanctions",
@@ -37,9 +37,9 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         
         let sanctions = client.db.get(`sanctions_${message.guild.id}`) || [];
 
-        let Embed = new Discord.MessageEmbed()
+        let Embed = new Discord.EmbedBuilder()
         .setColor(color)
-        .setFooter(footer)
+        .setFooter({ text: footer })
         .setTitle(`Sanctions de ${user.user.username}`)
         .setDescription(sanctions.filter(s => s.user === user.user.id).map((sanction, i) => `**${i+1}**)
 **ID :** \`${sanction._id}\`

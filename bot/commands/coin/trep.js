@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow } = require('discord.js');
+const { ActionRowBuilder } = require('discord.js');
 
 module.exports = {
     name: "trep",
@@ -24,7 +24,7 @@ module.exports = {
         const repCost   = client.db.get(`team_point_price_${guildId}`) || 2000;
         const bank      = team.bank || 0;
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle(`⭐ Réputation de ${team.name}`)
             .setDescription(
                 `**Banque d'équipe :** ${bank} ${coinEmoji}\n` +
@@ -32,13 +32,13 @@ module.exports = {
                 `**Taux de conversion :** \`${repCost} ${coinEmoji}\` = **1 point de réputation**\n\n` +
                 `Cliquez sur **Convertir** pour ouvrir le formulaire.`
             )
-            .setColor('#FEE75C').setFooter(footer).setTimestamp();
+            .setColor('#FEE75C').setFooter({ text: footer }).setTimestamp();
 
-        const msg = await message.channel.send({ embeds: [embed], components: [new MessageActionRow().addComponents(
-            new Discord.MessageButton()
+        const msg = await message.channel.send({ embeds: [embed], components: [new ActionRowBuilder().addComponents(
+            new Discord.ButtonBuilder()
                 .setCustomId('trep_open')
                 .setLabel('⭐ Convertir des coins en rép')
-                .setStyle('PRIMARY')
+                .setStyle(Discord.ButtonStyle.Primary)
                 .setDisabled(bank < repCost)
         )] });
 
@@ -48,7 +48,7 @@ module.exports = {
         const modal = new Discord.Modal()
             .setTitle(`⭐ Convertir en Réputation — ${team.name}`)
             .setCustomId('trep_modal');
-        modal.addComponents(new MessageActionRow().addComponents(
+        modal.addComponents(new ActionRowBuilder().addComponents(
             new Discord.TextInputComponent()
                 .setCustomId('trep_amount')
                 .setLabel(`Nombre de points de réputation à acheter`)
@@ -88,14 +88,14 @@ module.exports = {
         client.db.set(`teams_${guildId}`, updatedTeams);
 
         await msg.edit({ components: [] }).catch(() => {});
-        await mi.reply({ embeds: [new Discord.MessageEmbed()
+        await mi.reply({ embeds: [new Discord.EmbedBuilder()
             .setTitle('⭐ Conversion réussie !')
             .setDescription(
                 `**${amount}** point(s) de réputation ajouté(s) à **${team.name}** !\n` +
                 `Coût : **${cost} ${coinEmoji}** retirés de la banque.\n\n` +
                 `Réputation totale : **${(freshTeam.rep || 0) + amount}** ⭐`
             )
-            .setColor('#FEE75C').setFooter(footer)
+            .setColor('#FEE75C').setFooter({ text: footer })
         ]});
     }
 };

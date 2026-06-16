@@ -65,11 +65,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             let soutien = client.db.get(`soutien_${message.guild.id}`)
             if (!soutien) soutien = []
             
-           let Embed = new Discord.MessageEmbed()
+           let Embed = new Discord.EmbedBuilder()
             .setColor(color)
             .setTitle(`Soutien`)
             .setDescription(`${soutien.map((s, i) => `${i+1} - \`${s.texte}\` => <@&${s.role}>`).join("\n")}`)
-            .setFooter(footer)
+            .setFooter({ text: footer })
 
             message.channel.send({ embeds: [Embed] })
         }

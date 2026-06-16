@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
     name: "drop",
@@ -45,14 +45,14 @@ module.exports = {
         };
 
         const dropId = `drop_${Date.now()}`;
-        const row = new MessageActionRow().addComponents(
-            new MessageButton().setCustomId(dropId).setLabel('📦 Ouvrir le colis !').setStyle('SUCCESS')
+        const row = new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId(dropId).setLabel('📦 Ouvrir le colis !').setStyle(Discord.ButtonStyle.Success)
         );
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle('📦 Colis lancé !')
             .setDescription(`${message.author} a lancé un colis contenant **${amount} ${emojiMap[monnaie]} ${nameMap[monnaie]}** !\n\n**Le premier qui clique reçoit tout !**`)
-            .setColor('#F1C40F').setFooter(footer).setTimestamp();
+            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
 
         const msg = await targetChannel.send({ embeds: [embed], components: [row] });
 
@@ -73,20 +73,20 @@ module.exports = {
             client.db.add(dbKey, amount);
 
             await i.update({
-                embeds: [new Discord.MessageEmbed()
+                embeds: [new Discord.EmbedBuilder()
                     .setTitle('📦 Colis réclamé !')
                     .setDescription(`${i.user} a ouvert le colis et reçu **${amount} ${emojiMap[monnaie]} ${nameMap[monnaie]}** !`)
-                    .setColor('#57F287').setFooter(footer).setTimestamp()
+                    .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
                 ],
                 components: []
             });
         });
         col.on('end', collected => {
             if (collected.size === 0) {
-                msg.edit({ components: [], embeds: [new Discord.MessageEmbed()
+                msg.edit({ components: [], embeds: [new Discord.EmbedBuilder()
                     .setTitle('📦 Colis expiré')
                     .setDescription(`Personne n'a réclamé le colis de **${amount} ${emojiMap[monnaie]}** !`)
-                    .setColor('#ED4245').setFooter(footer)
+                    .setColor('#ED4245').setFooter({ text: footer })
                 ]}).catch(() => {});
             }
         });

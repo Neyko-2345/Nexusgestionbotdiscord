@@ -48,8 +48,8 @@ module.exports = {
             ];
             const lockType = args[1];
             if (!lockType) {
-                return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                    .setTitle('🔒 Cadenas disponibles').setColor('#F1C40F').setFooter(footer)
+                return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                    .setTitle('🔒 Cadenas disponibles').setColor('#F1C40F').setFooter({ text: footer })
                     .setDescription(locks.map(l => `**${l.name}** — ${l.cost} ${coinEmoji} — Puissance: +${l.power} — Durée: ${l.duration}h`).join('\n'))
                 ]});
             }

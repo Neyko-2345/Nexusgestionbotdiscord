@@ -24,14 +24,14 @@ module.exports = {
             const msgGain = client.db.get(`xp_msg_gain_${guildId}`) ?? 'non configuré';
             const vocalGain = client.db.get(`xp_vocal_gain_${guildId}`) ?? 'non configuré';
             const active = client.db.get(`xp_active_${guildId}`) !== false;
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('📊 Config XP')
-                .setColor(color).setFooter(footer)
-                .addField('Statut', active ? '✅ Actif' : '❌ Désactivé', true)
-                .addField('XP/message', String(msgGain), true)
-                .addField('XP/min vocal', String(vocalGain), true)
-                .addField('Niveaux', Object.entries(client.db.get(`xp_levels_${guildId}`) || { 1: 0, 2: 100, 3: 250, 4: 500, 5: 1000 })
-                    .map(([lvl, xp]) => `Niveau ${lvl} : ${xp} XP`).join('\n'), false)
+                .setColor(color).setFooter({ text: footer })
+                .addFields({ name: 'Statut', value: active ? '✅ Actif' : '❌ Désactivé', inline: true })
+                .addFields({ name: 'XP/message', value: String(msgGain), inline: true })
+                .addFields({ name: 'XP/min vocal', value: String(vocalGain), inline: true })
+                .addFields({ name: 'Niveaux', value: Object.entries(client.db.get(`xp_levels_${guildId}`) || { 1: 0, 2: 100, 3: 250, 4: 500, 5: 1000 })
+                    .map(([lvl, xp]) => `Niveau ${lvl} : ${xp} XP`).join('\n'), inline: false })
             ]});
         }
 
@@ -70,9 +70,9 @@ module.exports = {
 
         if (sub === 'listlevels') {
             const levels = client.db.get(`xp_levels_${guildId}`) || { 1: 0, 2: 100, 3: 250, 4: 500, 5: 1000 };
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🏅 Paliers de niveaux')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription(Object.entries(levels).sort((a,b) => a[0]-b[0]).map(([l, x]) => `Niveau **${l}** — ${x} XP`).join('\n'))
             ]});
         }

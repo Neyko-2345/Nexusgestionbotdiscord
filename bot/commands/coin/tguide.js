@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
     name: "tguide",
@@ -11,7 +11,7 @@ module.exports = {
         const p = client.db.get(`prefix_${message.guild.id}`) || prefix;
 
         const pages = [
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Introduction (1/6)')
                 .setDescription(
                     `Bienvenue dans le guide complet du système de **Teams** (Alliances) !\n\n` +
@@ -26,9 +26,9 @@ module.exports = {
                     `⚔️ Page 6 — Armée & guerres\n\n` +
                     `*Utilisez les boutons ci-dessous pour naviguer.*`
                 )
-                .setColor('#FEE75C').setFooter(`${footer} • Page 1/6`),
+                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 1/6` }),
 
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Créer & Gérer (2/6)')
                 .setDescription(
                     `**Créer une team**\n` +
@@ -44,9 +44,9 @@ module.exports = {
                     `**Supprimer**\n` +
                     `\`${p}tdelete\` — Dissoudre la team (fondateur uniquement, confirmation requise)`
                 )
-                .setColor('#FEE75C').setFooter(`${footer} • Page 2/6`),
+                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 2/6` }),
 
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Grades & Rôles (3/6)')
                 .setDescription(
                     `Chaque membre d'une team possède un **grade** :\n\n` +
@@ -61,9 +61,9 @@ module.exports = {
                     `\`${p}tpromote @membre\` — Promouvoir en co-fondateur\n` +
                     `\`${p}tdemote @membre\` — Rétrograder en membre`
                 )
-                .setColor('#FEE75C').setFooter(`${footer} • Page 3/6`),
+                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 3/6` }),
 
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Banque & Économie (4/6)')
                 .setDescription(
                     `Chaque team possède une **banque commune** dans laquelle les membres peuvent cotiser.\n\n` +
@@ -79,9 +79,9 @@ module.exports = {
                     `\`${p}trep\` — Convertir des coins de la banque en points de réputation\n` +
                     `> Taux : \`2 000 coins\` = **1 point de réputation** (fondateur/co-fondateur uniquement)`
                 )
-                .setColor('#FEE75C').setFooter(`${footer} • Page 4/6`),
+                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 4/6` }),
 
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Réputation & Classement (5/6)')
                 .setDescription(
                     `La **réputation** est la métrique principale de classement des teams.\n\n` +
@@ -96,9 +96,9 @@ module.exports = {
                     `> Elle reflète l'investissement à long terme de la team.\n` +
                     `> Elle ne peut pas être perdue sauf en guerre.`
                 )
-                .setColor('#FEE75C').setFooter(`${footer} • Page 5/6`),
+                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 5/6` }),
 
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Armée & Guerres (6/6)')
                 .setDescription(
                     `Les teams peuvent se battre grâce à leur **armée** !\n\n` +
@@ -115,13 +115,13 @@ module.exports = {
                     `\`${p}tarmy\` — Voir votre armée actuelle\n\n` +
                     `💡 *Astuce : accumulez de la réputation via \`${p}trep\` avant d'attaquer !*`
                 )
-                .setColor('#FEE75C').setFooter(`${footer} • Page 6/6`),
+                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 6/6` }),
         ];
 
         let page = 0;
-        const buildRow = (p) => new MessageActionRow().addComponents(
-            new MessageButton().setCustomId('tguide_prev').setLabel('◀ Précédent').setStyle('SECONDARY').setDisabled(p === 0),
-            new MessageButton().setCustomId('tguide_next').setLabel('Suivant ▶').setStyle('PRIMARY').setDisabled(p >= pages.length - 1)
+        const buildRow = (p) => new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('tguide_prev').setLabel('◀ Précédent').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p === 0),
+            new ButtonBuilder().setCustomId('tguide_next').setLabel('Suivant ▶').setStyle(Discord.ButtonStyle.Primary).setDisabled(p >= pages.length - 1)
         );
 
         const msg = await message.channel.send({ embeds: [pages[0]], components: [buildRow(0)] });

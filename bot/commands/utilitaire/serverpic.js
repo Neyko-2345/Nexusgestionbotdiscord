@@ -35,11 +35,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        let server_avatar = message.guild.iconURL({ dynamic: true, size: 4096 })
        
 
-       let Embed = new Discord.MessageEmbed()
+       let Embed = new Discord.EmbedBuilder()
          .setColor(color)
          .setTitle(`${message.guild.name}`)
          .setImage(server_avatar)
-         .setFooter(footer)
+         .setFooter({ text: footer })
 
          message.channel.send({ embeds: [Embed] })
 

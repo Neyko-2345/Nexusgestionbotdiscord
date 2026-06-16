@@ -14,7 +14,7 @@ module.exports = {
 
         let channel = message.channel
 
-        if (channel.type === "dm") return;
+        if (channel.type === Discord.ChannelType.DM) return;
 
         let pic_only = client.db.get(`photo_${channel.id}`)
         if (pic_only === true) {

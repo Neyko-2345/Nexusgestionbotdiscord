@@ -39,12 +39,12 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         try {
             channel.clone({reason: `Recrée par ${message.author.tag}`}).then(c => {
                 c.send(`${message.author} channel recreé`).then(m => m.delete({ timeout: 3000 }))
-                let Embed = new Discord.MessageEmbed()
+                let Embed = new Discord.EmbedBuilder()
                 .setColor(color)
-                .setAuthor(`${message.author.tag}`, message.author.displayAvatarURL())
+                .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
                 .setDescription(`${message.author} a récréé un channel (nouveau salon : ${c})`)
                 .setTimestamp()
-                .setFooter(footer)
+                .setFooter({ text: footer })
                 message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
     
             })

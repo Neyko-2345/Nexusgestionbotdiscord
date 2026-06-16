@@ -27,14 +27,14 @@ module.exports = {
             reason: `Créé par ${message.author.tag}`,
         });
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor(role.hexColor || color).setFooter(footer)
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor(role.hexColor || color).setFooter({ text: footer })
             .setDescription(`✅ Rôle <@&${role.id}> créé avec succès.`)
             .setTimestamp()
         ]});
 
-        message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [new Discord.MessageEmbed()
-            .setColor(color).setFooter(footer).setTimestamp()
+        message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor(color).setFooter({ text: footer }).setTimestamp()
             .setDescription(`${message.author} a créé le rôle \`${role.name}\``)
         ]});
     }

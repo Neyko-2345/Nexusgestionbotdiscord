@@ -22,8 +22,8 @@ module.exports = {
             const remaining = cooldown - diff;
             const h = Math.floor(remaining / 3600000);
             const m = Math.floor((remaining % 3600000) / 60000);
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#ED4245').setFooter(footer)
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#ED4245').setFooter({ text: footer })
                 .setDescription(`⏳ Vous avez déjà réclamé votre daily !\nRevenez dans **${h}h ${m}min**.`)
             ]});
         }
@@ -38,8 +38,8 @@ module.exports = {
 
         const total = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
         const coinEmoji = client.db.get(`coin_emoji_${guildId}`) || '<:coin:1510618513876717709>';
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#F1C40F').setFooter(footer).setTimestamp()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
             .setTitle('💰 Daily réclamé !')
             .setDescription(`Vous avez reçu **${finalAmount} ${coinEmoji}** !\nEn main : **${total} ${coinEmoji}**`)
             .setThumbnail(message.author.displayAvatarURL({ dynamic: true }))

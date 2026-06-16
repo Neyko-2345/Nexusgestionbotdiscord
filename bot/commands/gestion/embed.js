@@ -24,9 +24,9 @@ if(!staff.includes(message.author.id) && !client.config.buyers.includes(message.
 if (pass === false) return message.channel.send(`Vous n'avez pas la permission d'utiliser cette commande.`)
 
 
-        const row = new Discord.MessageActionRow()
+        const row = new Discord.ActionRowBuilder()
         .addComponents(
-            new Discord.MessageSelectMenu()
+            new Discord.StringSelectMenuBuilder()
             .setCustomId("embedselect")
             .setPlaceholder("Clique ici pour modifier l'embed")
             .addOptions([
@@ -98,24 +98,24 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                 }
             ])
         ); 
-        const row2 = new Discord.MessageActionRow()
+        const row2 = new Discord.ActionRowBuilder()
         .addComponents(
-            new Discord.MessageButton()
+            new Discord.ButtonBuilder()
             .setCustomId("buttonenable")
             .setEmoji("✅")
             .setStyle("SUCCESS"), 
-            new Discord.MessageButton()
+            new Discord.ButtonBuilder()
             .setCustomId("buttondisable")
             .setEmoji("❌")
             .setStyle("SECONDARY")
         );
 
-        let embed = new Discord.MessageEmbed()
+        let embed = new Discord.EmbedBuilder()
         .setTitle("** **") 
 
         message.reply({embeds: [embed], components: [row, row2]}).then((msgembed) => {
 
-        const collector = message.channel.createMessageComponentCollector({filter: m => m.member.user.id === message.author.id, time: 0, componentType: "SELECT_MENU"}); 
+        const collector = message.channel.createMessageComponentCollector({filter: m => m.member.user.id === message.author.id, time: 0, componentType: Discord.ComponentType.StringSelect}); 
 
         collector.on("collect", async(c) => {
             if(c.user.id !== message.author.id) return;
@@ -244,7 +244,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                         collected2.first().delete(); 
                         if(collected2.first().content === "aucun"){
                             message.delete(); 
-                            embed.setFooter(`${collected.first().content}`)
+                            embed.setFooter({ text: `${collected.first().content}` })
                             msgembed.edit({embeds: [embed]}); 
                         } else {
                             let image = collected2.first().attachments.first()?.url; 
@@ -252,7 +252,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                                 message.channel.send("Image ou lien invalide"); 
                                 message.delete(); 
                             }
-                            embed.setFooter(`${collected.first().content}`, image)
+                            embed.setFooter({ text: `${collected.first().content}`, iconURL: image })
                             msgembed.edit({embeds: [embed]}); 
                         }
                     }).catch(err => message.channel.send("Vous avez pris trop de temps pour répondre"))
@@ -268,7 +268,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                         message.delete(); 
                         collected2.first().delete();
                         if(collected2.first().content === "aucun"){
-                            embed.setAuthor(`${collected.first().content}`)
+                            embed.setAuthor({ name: `${collected.first().content}` })
                             msgembed.edit({embeds: [embed]}); 
                         } else {
                         let image = collected2.first().attachments.first()?.url; 
@@ -276,7 +276,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                             message.channel.send("Image invalide"); 
                             message.delete(); 
                         }
-                        embed.setFooter(`${collected.first().content}`, image)
+                        embed.setFooter({ text: `${collected.first().content}`, iconURL: image })
                         msgembed.edit({embeds: [embed]}); 
                     }
                     }).catch(err => message.channel.send("Vous avez pris trop de temps pour répondre"))
@@ -306,7 +306,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                 message.channel.awaitMessages({filter: m => m.author.id === message.author.id, max: 1, time: 60000, errors: ["time"]}).then((collect2) => {
                     message.delete();
                     collect2.first().delete();
-                    embed.addField(`${collected.first().content}`, `${collect2.first().content}`)
+                    embed.addFields({ name: `${collected.first().content}`, value: `${collect2.first().content}` })
                     msgembed.edit({embeds: [embed]}); 
                 }).catch(err => message.channel.send("Vous avez pris trop de temps pour répondre"))
                 }).catch(err => message.channel.send("Vous avez pris trop de temps pour répondre"))
@@ -345,7 +345,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         }); 
     }); 
 
-    const collector2 = message.channel.createMessageComponentCollector({componentType: "BUTTON",time: 0});
+    const collector2 = message.channel.createMessageComponentCollector({componentType: Discord.ComponentType.Button,time: 0});
         collector2.on("collect", async(c) => {
             const value = c.customId;
 

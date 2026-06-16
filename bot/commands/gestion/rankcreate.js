@@ -47,13 +47,13 @@ module.exports = {
             client.db.set(`rank_cmd_${cmd}.${message.guild.id}`, name);
         }
 
-        const embed = new Discord.MessageEmbed()
-            .setColor(color).setFooter(footer).setTimestamp()
+        const embed = new Discord.EmbedBuilder()
+            .setColor(color).setFooter({ text: footer }).setTimestamp()
             .setTitle(`✅ Rank créé`)
-            .addField('Nom', name, true)
-            .addField('Ordre', `#${order}`, true)
-            .addField('Rôles', roleIds.length > 0 ? roleIds.map(id => `<@&${id}>`).join(', ') : 'Aucun', false)
-            .addField('Commandes autorisées', commands.length > 0 ? commands.map(c => `\`${prefix}${c}\``).join(', ') : 'Aucune', false);
+            .addFields({ name: 'Nom', value: name, inline: true })
+            .addFields({ name: 'Ordre', value: `#${order}`, inline: true })
+            .addFields({ name: 'Rôles', value: roleIds.length > 0 ? roleIds.map(id => `<@&${id}>`).join(', ') : 'Aucun', inline: false })
+            .addFields({ name: 'Commandes autorisées', value: commands.length > 0 ? commands.map(c => `\`${prefix}${c}\``).join(', ') : 'Aucune', inline: false });
         message.channel.send({ embeds: [embed] });
     }
 };

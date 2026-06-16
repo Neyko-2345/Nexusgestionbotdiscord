@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const LOG_CHANNEL_ID    = '1508451206446579874';
 const TICKET_CHANNEL_ID = '1508483886026457179';
@@ -27,9 +27,9 @@ module.exports = {
         for (let i = 0; i < items.length; i += 5) pages.push(items.slice(i, i + 5));
         let page = 0;
 
-        const buildEmbed = (p) => new Discord.MessageEmbed()
+        const buildEmbed = (p) => new Discord.EmbedBuilder()
             .setTitle(`${celestialEmoji} ${celestialName} Shop`)
-            .setColor('#FFD700').setFooter(`Page ${p + 1}/${pages.length} | ${footer}`)
+            .setColor('#FFD700').setFooter({ text: `Page ${p + 1}/${pages.length} | ${footer}` })
             .setDescription(
                 `Votre solde : **${getUserCelestial()} ${celestialEmoji}**\n\n` +
                 pages[p].map((item, i) =>
@@ -40,16 +40,16 @@ module.exports = {
 
         const buildRow = (p) => {
             const buttons = [];
-            if (p > 0) buttons.push(new MessageButton().setCustomId('cshop_prev').setLabel('◀').setStyle('SECONDARY'));
+            if (p > 0) buttons.push(new ButtonBuilder().setCustomId('cshop_prev').setLabel('◀').setStyle(Discord.ButtonStyle.Secondary));
             pages[p].forEach((item, i) => buttons.push(
-                new MessageButton()
+                new ButtonBuilder()
                     .setCustomId(`cshop_buy_${p * 5 + i}`)
                     .setLabel(`Acheter #${p * 5 + i + 1}`)
-                    .setStyle('PRIMARY')
+                    .setStyle(Discord.ButtonStyle.Primary)
             ));
-            if (p < pages.length - 1) buttons.push(new MessageButton().setCustomId('cshop_next').setLabel('▶').setStyle('SECONDARY'));
+            if (p < pages.length - 1) buttons.push(new ButtonBuilder().setCustomId('cshop_next').setLabel('▶').setStyle(Discord.ButtonStyle.Secondary));
             const rows = [];
-            for (let i = 0; i < buttons.length; i += 5) rows.push(new MessageActionRow().addComponents(buttons.slice(i, i + 5)));
+            for (let i = 0; i < buttons.length; i += 5) rows.push(new ActionRowBuilder().addComponents(buttons.slice(i, i + 5)));
             return rows;
         };
 
@@ -79,9 +79,9 @@ module.exports = {
                 // ── Log vers le salon owner ──
                 const logChannel = message.guild.channels.cache.get(LOG_CHANNEL_ID);
                 if (logChannel) {
-                    logChannel.send({ embeds: [new Discord.MessageEmbed()
+                    logChannel.send({ embeds: [new Discord.EmbedBuilder()
                         .setTitle('🛒 Achat ConvertShop')
-                        .setColor('#F1C40F').setFooter(footer).setTimestamp()
+                        .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
                         .setDescription(
                             `👤 **Acheteur :** ${i.user} (\`${i.user.tag}\`)\n` +
                             `📦 **Item :** ${item.emoji ? item.emoji + ' ' : ''}**${item.name}**\n` +
@@ -91,9 +91,9 @@ module.exports = {
                     ]}).catch(() => {});
                 }
 
-                return i.reply({ embeds: [new Discord.MessageEmbed()
+                return i.reply({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('✅ Achat confirmé !')
-                    .setColor('#57F287').setFooter(footer).setTimestamp()
+                    .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
                     .setDescription(
                         `${item.emoji ? item.emoji + ' ' : ''}**${item.name}** acheté pour **${item.price} ${celestialEmoji}** !\n\n` +
                         `📩 **Ouvrez un ticket <#${TICKET_CHANNEL_ID}> pour récupérer votre item !**`

@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const {bot} = require('../../structures/client'); 
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 const ms = require('enhanced-ms')
 const backup = require("discord-backup")
 const backupDir = __dirname + "/../../backup"
@@ -76,11 +76,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                 let backups = client.db.get(`backups_server`)
                 if (!backups) return message.channel.send(`Aucune backup trouvé`)
                 if (backups.length === 0) return message.channel.send(`Aucune backup trouvé`)
-                let embed = new Discord.MessageEmbed()
+                let embed = new Discord.EmbedBuilder()
                 .setColor(color)
                 .setTitle(`Liste des backups`)
                 .setDescription(`${backups.map(b => `${b.code}`).join("\n")}`)
-                .setFooter(footer)
+                .setFooter({ text: footer })
                 message.channel.send({ embeds: [embed] })
             } else if(args[1].toLowerCase() === "load") {
                 let nom = args[2]
@@ -137,11 +137,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                 let backups = client.db.get(`backups_emoji`)
                 if (!backups) return message.channel.send(`Aucune backup trouvé`)
                 if (backups.length === 0) return message.channel.send(`Aucune backup trouvé`)
-                let embed = new Discord.MessageEmbed()
+                let embed = new Discord.EmbedBuilder()
                 .setColor(color)
                 .setTitle(`Liste des backups`)
                 .setDescription(`${backups.map(b => `${b.code} : ${b.serveur}`).join("\n")}`)
-                .setFooter(footer)
+                .setFooter({ text: footer })
                 message.channel.send({ embeds: [embed] })
             } else if(args[1].toLowerCase() === "load") {
                 let nom = args[2]

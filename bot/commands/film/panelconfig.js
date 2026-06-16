@@ -29,9 +29,9 @@ module.exports = {
 
         // Pas d'arguments → affiche la config actuelle
         if (!args.length) {
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🎬 Configuration Panel Film')
-                .setColor(panelCfg.color || '#5865F2').setFooter(footer)
+                .setColor(panelCfg.color || '#5865F2').setFooter({ text: footer })
                 .setDescription(
                     `**Titre :** ${panelCfg.title       || '*(défaut)*'}\n` +
                     `**Description :** ${panelCfg.description ? '*(définie)*' : '*(défaut)*'}\n` +
@@ -100,10 +100,10 @@ module.exports = {
 
         client.db.set(`film_panel_config_${guildId}`, panelCfg);
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
             .setTitle('✅ Panel mis à jour')
             .setDescription(changes.join('\n'))
-            .setColor(panelCfg.color || '#57F287').setFooter(footer).setTimestamp()
+            .setColor(panelCfg.color || '#57F287').setFooter({ text: footer }).setTimestamp()
         ]});
     }
 };

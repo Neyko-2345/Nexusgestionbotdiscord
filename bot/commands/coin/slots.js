@@ -37,7 +37,7 @@ module.exports = {
         if (gain > 0) client.db.add(`coin_hand_${userId}_${guildId}`, gain);
         const newTotal = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
             .setColor(gain >= amount ? '#57F287' : '#ED4245')
             .setTitle(`🎰 Machine à Sous`)
             .setDescription(
@@ -45,7 +45,7 @@ module.exports = {
                 `Misé : **${amount} ${coinEmoji}** → Gagné : **${gain} ${coinEmoji}**\n` +
                 `En main : **${newTotal} ${coinEmoji}**`
             )
-            .setFooter(footer).setTimestamp()
+            .setFooter({ text: footer }).setTimestamp()
         ]});
     }
 };

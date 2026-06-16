@@ -51,15 +51,15 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
     let msg_welcomos = client.db.get(`joinmessage_${message.guild.id}`)
     let txt = msg_welcomos?.replace("{user.username}", message.author.username).replace("{user.username}", message.author.username).replace("{user.username}", message.author.username).replace("{user.username}", message.author.username).replace("{user.tag}", message.author.tag).replace("{user.tag}", message.author.tag).replace("{user.tag}", message.author.tag).replace("{user.tag}", message.author.tag).replace("{user.id}", message.author.id).replace("{user.id}", message.author.id).replace("{user.id}", message.author.id).replace("{user.id}", message.author.id).replace("{user.mention}", message.author).replace("{user.mention}", message.author).replace("{user.mention}", message.author).replace("{user.mention}", message.author).replace("{guild.name}", message.guild.name).replace("{guild.name}", message.guild.name).replace("{guild.name}", message.guild.name).replace("{guild.name}", message.guild.name).replace("{guild.memberCount}", message.guild.memberCount).replace("{guild.memberCount}", message.guild.memberCount).replace("{guild.memberCount}", message.guild.memberCount).replace("{guild.memberCount}", message.guild.memberCount).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.usesCount}", 129).replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity").replace("{vanity.Url}", "vanity")
         
-    let Embed = new Discord.MessageEmbed()
+    let Embed = new Discord.EmbedBuilder()
         
         .setColor(color)
         .setTitle(`Join settings de ${message.guild.name}`)
-        .addField("MP de bienvenue", `${!client.db.get(`joindm_${message.guild.id}`) ? "Non configuré" : `${client.db.get(`joindm_${message.guild.id}`)}`}`, true)
-        .addField(`Message de bienvenue`, `${!client.db.get(`joinmessage_${message.guild.id}`) ? "Aucun" : txt}`, true)
-        .addField(`Channel de bienvenue`, `${!message.guild.channels.cache.get(client.db.get(`joinchannel_${message.guild.id}`)) ? "Aucun" : `${message.guild.channels.cache.get(client.db.get(`joinchannel_${message.guild.id}`))}`}`, true)
-        .addField("Ghost join", `${channels.length <= 0 ? "Aucun" : channels.map(channel => `<#${channel}>`).join("\n")}`, true)
-        .addField(`Rôles membre`, `${joinroles.length <= 0 ? "Aucun" : joinroles.map(channel => `<@&${channel}>`).join("\n")}`, true)
+        .addFields({ name: "MP de bienvenue", value: `${!client.db.get(`joindm_${message.guild.id}`) ? "Non configuré" : `${client.db.get(`joindm_${message.guild.id}`)}`}`, inline: true })
+        .addFields({ name: `Message de bienvenue`, value: `${!client.db.get(`joinmessage_${message.guild.id}`) ? "Aucun" : txt}`, inline: true })
+        .addFields({ name: `Channel de bienvenue`, value: `${!message.guild.channels.cache.get(client.db.get(`joinchannel_${message.guild.id}`)) ? "Aucun" : `${message.guild.channels.cache.get(client.db.get(`joinchannel_${message.guild.id}`))}`}`, inline: true })
+        .addFields({ name: "Ghost join", value: `${channels.length <= 0 ? "Aucun" : channels.map(channel => `<#${channel}>`).join("\n")}`, inline: true })
+        .addFields({ name: `Rôles membre`, value: `${joinroles.length <= 0 ? "Aucun" : joinroles.map(channel => `<@&${channel}>`).join("\n")}`, inline: true })
         .setDescription(`**__Commandes de configuration__**:
 \`${prefix}help ghostjoin\`
 \`${prefix}help joindm\`
@@ -67,7 +67,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 \`${prefix}help joinchannel\`
 \`${prefix}help joinrole\`
 \`${prefix}help var welcome\``)
-        .setFooter(footer)
+        .setFooter({ text: footer })
 
     message.channel.send({ embeds: [Embed] })
 

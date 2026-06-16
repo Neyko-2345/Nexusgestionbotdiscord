@@ -22,9 +22,9 @@ module.exports = {
                 const maxVal = client.db.get(`gain_${t}_max_${guildId}`);
                 return `**${t}** — ${val ?? 'non configuré'}${maxVal ? ` (max: ${maxVal})` : ''}`;
             });
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('📊 Gains actuels')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription(lines.join('\n'))
             ]});
         }

@@ -40,9 +40,9 @@ module.exports = {
             userStat = `${user} a quitté le salon ${oldchan} et a rejoint le salon ${newchan}`
         }
 
-        let Embed = new Discord.MessageEmbed()
+        let Embed = new Discord.EmbedBuilder()
         .setColor(color)
-        .setAuthor(`${user.user.tag}`, user.displayAvatarURL())
+        .setAuthor({ name: `${user.user.tag}`, iconURL: user.displayAvatarURL() })
         .setDescription(`${userStat}`)
         .setTimestamp()
         chan.send({ embeds: [Embed] })

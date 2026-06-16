@@ -37,11 +37,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        let boosters = message.guild.members.cache.filter(m => m.premiumSince)?.map(function(m) {return `<@${m.id}> boost depuis : <t:${parseInt(m.premiumSinceTimestamp / 1000)}:f>`}).join("\n");
        if(!boosters || boosters.length < 1) boosters = "Personne n'est en train de booster le serveur";
 
-       let embed = new Discord.MessageEmbed()
+       let embed = new Discord.EmbedBuilder()
        .setTitle("Boosters")
        .setDescription(`**Il y a ${message.guild.members.cache.filter(m => m.premiumSince).size} boosters**\n\n${boosters}`)
        .setColor(color)
-       .setFooter(`${footer}`); 
+       .setFooter({ text: `${footer}` }); 
 
         message.channel.send({embeds : [embed]}); 
     }

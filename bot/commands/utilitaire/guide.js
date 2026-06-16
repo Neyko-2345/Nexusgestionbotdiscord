@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
     name: "guide",
@@ -16,9 +16,9 @@ module.exports = {
 
         const pages = [
             // Page 1 — Bot Protect
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setTitle('📚 Guide NΞXUS — 1/3 : Bot Protect')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription([
                     '**🛡️ Anti-Raid**',
                     `\`${P}antiraid on/off\` — Activer/désactiver l'antiraid`,
@@ -61,9 +61,9 @@ module.exports = {
                 ].join('\n')),
 
             // Page 2 — Bot Coin
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setTitle('📚 Guide NΞXUS — 2/3 : Bot Coin')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription([
                     '**⚠️ Config minimale avant ouverture au public :**',
                     `\`${P}coinconfig salon add #salon\` — Définir le salon coin (obligatoire)`,
@@ -105,9 +105,9 @@ module.exports = {
                 ].join('\n')),
 
             // Page 3 — Bot Film
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setTitle('📚 Guide NΞXUS — 3/3 : Bot Film')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription([
                     '**⚠️ Config minimale avant ouverture au public :**',
                     `\`${P}filmconfig salon add #salon\` — Définir le salon film (pour \`${P}helpfilms\`)`,
@@ -141,10 +141,10 @@ module.exports = {
         ];
 
         let page = 0;
-        const buildRow = (p) => new MessageActionRow().addComponents(
-            new MessageButton().setCustomId('guide_prev').setLabel('◀ Précédent').setStyle('SECONDARY').setDisabled(p === 0),
-            new MessageButton().setCustomId('guide_close').setLabel('✖ Fermer').setStyle('DANGER'),
-            new MessageButton().setCustomId('guide_next').setLabel('Suivant ▶').setStyle('SECONDARY').setDisabled(p >= pages.length - 1)
+        const buildRow = (p) => new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('guide_prev').setLabel('◀ Précédent').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p === 0),
+            new ButtonBuilder().setCustomId('guide_close').setLabel('✖ Fermer').setStyle(Discord.ButtonStyle.Danger),
+            new ButtonBuilder().setCustomId('guide_next').setLabel('Suivant ▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= pages.length - 1)
         );
 
         const msg = await message.channel.send({ embeds: [pages[0]], components: [buildRow(0)] });

@@ -7,7 +7,7 @@ module.exports = {
         if (!chanId) return;
         const chan = invite.guild.channels.cache.get(chanId);
         if (!chan) return;
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle(`🔗 Invitation créée`)
             .setDescription(
                 `**Code :** \`${invite.code}\`\n` +
@@ -16,7 +16,7 @@ module.exports = {
                 `**Utilisations max :** ${invite.maxUses || '∞'}\n` +
                 `**Expire :** ${invite.expiresAt ? `<t:${Math.floor(invite.expiresAt.getTime() / 1000)}:R>` : 'Jamais'}`
             )
-            .setColor('#5865F2').setTimestamp().setFooter(client.footer);
+            .setColor('#5865F2').setTimestamp().setFooter({ text: client.footer });
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

@@ -31,9 +31,9 @@ ${message.content}`
 
         let color = client.db.get(`color_${message.guild.id}`) || client.color
 
-        let Embed = new Discord.MessageEmbed()
+        let Embed = new Discord.EmbedBuilder()
         .setColor(color)
-        .setAuthor(`${message.author.tag}`, message.author.displayAvatarURL())
+        .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
         .setDescription(mwg)
         .setTimestamp()
         chan.send({ embeds: [Embed] })

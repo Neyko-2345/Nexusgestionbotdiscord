@@ -32,15 +32,15 @@ module.exports = {
             try { await member.roles.add(roleId); } catch (e) {}
         }
 
-        const embed = new Discord.MessageEmbed()
-            .setColor(color).setFooter(footer).setTimestamp()
+        const embed = new Discord.EmbedBuilder()
+            .setColor(color).setFooter({ text: footer }).setTimestamp()
             .setDescription(`✅ ${member} a reçu le rank **${rank.name}**.`);
         message.channel.send({ embeds: [embed] });
 
         const rankLogsChan = client.db.get(`ranklogs_${message.guild.id}`);
         if (rankLogsChan) {
-            const logEmbed = new Discord.MessageEmbed()
-                .setColor(color).setFooter(footer).setTimestamp()
+            const logEmbed = new Discord.EmbedBuilder()
+                .setColor(color).setFooter({ text: footer }).setTimestamp()
                 .setDescription(`${message.author} a attribué le rank **${rank.name}** à ${member}`);
             message.guild.channels.cache.get(rankLogsChan)?.send({ embeds: [logEmbed] });
         }

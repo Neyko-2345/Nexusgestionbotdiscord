@@ -1,15 +1,15 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const STYLE_MAP = {
-    primary:   'PRIMARY',
-    secondary: 'SECONDARY',
-    success:   'SUCCESS',
-    danger:    'DANGER',
-    bleu:      'PRIMARY',
-    gris:      'SECONDARY',
-    vert:      'SUCCESS',
-    rouge:     'DANGER',
+    primary: Discord.ButtonStyle.Primary,
+    secondary: Discord.ButtonStyle.Secondary,
+    success: Discord.ButtonStyle.Success,
+    danger: Discord.ButtonStyle.Danger,
+    bleu: Discord.ButtonStyle.Primary,
+    gris: Discord.ButtonStyle.Secondary,
+    vert: Discord.ButtonStyle.Success,
+    rouge: Discord.ButtonStyle.Danger,
 };
 
 module.exports = {
@@ -26,15 +26,15 @@ module.exports = {
         const isOwner = client.staff.includes(message.author.id)
             || client.config.buyers.includes(message.author.id)
             || client.db.get(`owner_${message.author.id}`) === true;
-        if (!isOwner) return message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#ED4245').setFooter(footer)
+        if (!isOwner) return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#ED4245').setFooter({ text: footer })
             .setDescription('❌ Seuls les owners peuvent afficher le panel films.')
         ]});
 
         const filmChannels = client.db.get(`film_channels_${guildId}`) || [];
         if (filmChannels.length > 0 && !filmChannels.includes(message.channel.id)) {
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#5865F2').setFooter(footer)
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#5865F2').setFooter({ text: footer })
                 .setTitle('🎬 Salon incorrect')
                 .setDescription(`La commande \`${prefix}panel\` ne peut s'utiliser que dans le salon Film configuré.`)
             ]});
@@ -67,12 +67,12 @@ module.exports = {
             const label   = cfg.label || defLabel;
             const style   = STYLE_MAP[(cfg.style || '').toLowerCase()] || defStyle;
             const emoji   = cfg.emoji || null;
-            const btn = new MessageButton().setCustomId(id).setLabel(label).setStyle(style);
+            const btn = new ButtonBuilder().setCustomId(id).setLabel(label).setStyle(style);
             if (emoji) try { btn.setEmoji(emoji); } catch {}
             return btn;
         };
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setDescription(panelDescription)
             .setColor(panelColor);
 
@@ -82,14 +82,14 @@ module.exports = {
         if (panelCfg.footer !== false) {
             const footerText = panelCfg.footer || footer;
             const footerIcon = panelCfg.footer_icon === false ? null : (panelCfg.footer_icon || null);
-            embed.setFooter(footerText, footerIcon || undefined);
+            embed.setFooter({ text: footerText, iconURL: footerIcon || undefined });
         }
 
         // thumbnail / image : false = supprimé (falsy → aucun appel)
         if (panelCfg.thumbnail) embed.setThumbnail(panelCfg.thumbnail);
         if (panelCfg.image)     embed.setImage(panelCfg.image);
 
-        const row = new MessageActionRow().addComponents(
+        const row = new ActionRowBuilder().addComponents(
             makeBtn('panel_film_search',   '🔎 Rechercher', 'SECONDARY'),
             makeBtn('panel_film_suggest',  '💡 Suggérer',   'SECONDARY'),
             makeBtn('panel_film_catalogue','📋 Catalogue',  'PRIMARY'),

@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 module.exports = {
     name: "licencier",
@@ -19,12 +19,12 @@ module.exports = {
             label: `${e.name} (embauché il y a ${Math.floor((Date.now()-e.hiredAt)/86400000)}j)`,
             value: String(idx)
         }));
-        const menu = new MessageSelectMenu().setCustomId('fire_select').setPlaceholder('Choisir un employé à licencier...').addOptions(options);
-        const msg = await message.channel.send({ embeds: [new Discord.MessageEmbed()
+        const menu = new StringSelectMenuBuilder().setCustomId('fire_select').setPlaceholder('Choisir un employé à licencier...').addOptions(options);
+        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder()
             .setTitle('👥 Licencier un employé')
-            .setColor('#ED4245').setFooter(footer)
+            .setColor('#ED4245').setFooter({ text: footer })
             .setDescription(active.map((e,i) => `**${i+1}.** ${e.name} — +${e.gain}/h`).join('\n'))
-        ], components: [new MessageActionRow().addComponents(menu)] });
+        ], components: [new ActionRowBuilder().addComponents(menu)] });
 
         const col = msg.createMessageComponentCollector({ time: 30000, max: 1 });
         col.on('collect', async i => {
@@ -39,8 +39,8 @@ module.exports = {
                 return true;
             });
             client.db.set(`ent_${userId}_${guildId}`, updatedEnt);
-            await i.update({ embeds: [new Discord.MessageEmbed()
-                .setColor('#F1C40F').setFooter(footer).setDescription(`✅ **${emp.name}** licencié.`)
+            await i.update({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#F1C40F').setFooter({ text: footer }).setDescription(`✅ **${emp.name}** licencié.`)
             ], components: [] });
         });
         col.on('end', c => { if (c.size === 0) msg.edit({ components: [] }).catch(() => {}); });

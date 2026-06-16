@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const DEFAULT_TSHOP = [
     {
@@ -94,7 +94,7 @@ module.exports = {
                 );
             });
 
-            return new Discord.MessageEmbed()
+            return new Discord.EmbedBuilder()
                 .setTitle(`🛒 Shop d'Équipe — ${team.name}`)
                 .setDescription(
                     `💰 **Banque :** ${bank} ${coinEmoji} | ⭐ **Rép :** ${rep} | ⚔️ **Armée :** ${army} troupes\n` +
@@ -102,13 +102,13 @@ module.exports = {
                     itemLines.join('\n\n')
                 )
                 .setColor('#FEE75C')
-                .setFooter(`Page ${page + 1}/${chunks.length} • ${footer}`)
+                .setFooter({ text: `Page ${page + 1}/${chunks.length} • ${footer}` })
                 .setTimestamp();
         };
 
-        const buildRow = (p) => new MessageActionRow().addComponents(
-            new MessageButton().setCustomId('tshop_prev').setLabel('◀').setStyle('SECONDARY').setDisabled(p === 0),
-            new MessageButton().setCustomId('tshop_next').setLabel('▶').setStyle('SECONDARY').setDisabled(p >= chunks.length - 1)
+        const buildRow = (p) => new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('tshop_prev').setLabel('◀').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p === 0),
+            new ButtonBuilder().setCustomId('tshop_next').setLabel('▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= chunks.length - 1)
         );
 
         if (chunks.length === 1) {

@@ -8,12 +8,12 @@ module.exports = {
         if (!chanId) return;
         const chan = newMessage.guild.channels.cache.get(chanId);
         if (!chan) return;
-        const embed = new Discord.MessageEmbed()
-            .setAuthor(`${newMessage.author.tag}`, newMessage.author.displayAvatarURL())
+        const embed = new Discord.EmbedBuilder()
+            .setAuthor({ name: `${newMessage.author.tag}`, iconURL: newMessage.author.displayAvatarURL() })
             .setTitle(`✏️ Message modifié`)
             .setDescription(`**Salon :** ${newMessage.channel}\n**Avant :** ${oldMessage.content || '*vide*'}\n**Après :** ${newMessage.content || '*vide*'}`)
             .setURL(newMessage.url)
-            .setColor('#FEE75C').setTimestamp().setFooter(client.footer);
+            .setColor('#FEE75C').setTimestamp().setFooter({ text: client.footer });
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

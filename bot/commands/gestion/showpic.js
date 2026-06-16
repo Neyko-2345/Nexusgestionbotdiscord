@@ -47,12 +47,12 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                 client.db.delete(`show_pic_${message.guild.id}`)
                 message.channel.send(`Le salon de snipe pdp est désormais désactivé`)
             } else if (info) {
-                let Embed = new Discord.MessageEmbed()
+                let Embed = new Discord.EmbedBuilder()
                 .setColor(color)
                 .setTitle(`Snipe pdp`)
-                .addField(`Statut de snipe pdp`, client.db.get(`show_pic_${message.guild.id}`) ? `Activé` : `Désactivé`)
-                .addField(`Salon de snipe pdp`, `${"<#" + client.db.get(`show_pic_${message.guild.id}`) + ">" || "Aucun"}`)	
-                .setFooter(footer)
+                .addFields({ name: `Statut de snipe pdp`, value: client.db.get(`show_pic_${message.guild.id}`) ? `Activé` : `Désactivé` })
+                .addFields({ name: `Salon de snipe pdp`, value: `${"<#" + client.db.get(`show_pic_${message.guild.id}`) + ">" || "Aucun"}` })	
+                .setFooter({ text: footer })
                 message.channel.send({ embeds: [Embed] })
             }
 

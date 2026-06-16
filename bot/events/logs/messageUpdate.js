@@ -23,12 +23,12 @@ module.exports = {
         
         let color = client.db.get(`color_${message.guild.id}`) || client.color
 
-        let Embed = new Discord.MessageEmbed()
+        let Embed = new Discord.EmbedBuilder()
         .setColor(color)
-        .setAuthor(`${message.author.tag}`, message.author.displayAvatarURL())
+        .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
         .setDescription(`**Message modifié dans ${message.channel}**`)
-        .addField(`**Ancien message**`, `${oldMessage.content}`)
-        .addField(`**Nouveau message**`, `${newMessage.content}`)
+        .addFields({ name: `**Ancien message**`, value: `${oldMessage.content}` })
+        .addFields({ name: `**Nouveau message**`, value: `${newMessage.content}` })
         .setTimestamp()
         chan.send({ embeds: [Embed] })
 

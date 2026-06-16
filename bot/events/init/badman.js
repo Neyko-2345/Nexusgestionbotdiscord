@@ -112,7 +112,7 @@ function startEntrepriseScheduler(client) {
 }
 
 module.exports = {
-    name: 'ready',
+    name: 'clientReady',
     run: async (client) => {
 
         if (client.db.get(`isActivityOn`) === "remove") {

@@ -17,8 +17,8 @@ module.exports = {
         if (!/^#[0-9A-Fa-f]{6}$/.test(newColor)) return message.reply(`Couleur invalide. Format : \`#RRGGBB\``);
 
         client.db.set(`color_${message.guild.id}`, newColor);
-        message.reply({ embeds: [new Discord.MessageEmbed()
-            .setColor(newColor).setFooter(footer).setTimestamp()
+        message.reply({ embeds: [new Discord.EmbedBuilder()
+            .setColor(newColor).setFooter({ text: footer }).setTimestamp()
             .setDescription(`✅ Couleur des embeds changée en \`${newColor}\``)
         ]});
     }

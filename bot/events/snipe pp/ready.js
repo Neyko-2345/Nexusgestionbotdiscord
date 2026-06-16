@@ -2,12 +2,11 @@ const { Bot } = require('../../structures/client')
 const randomstring = require('randomstring')
 const fs = require('fs')
 const Discord = require('discord.js')
-const { MessageActionRow, MessageButton } = require('discord.js')
-const request = require('request')
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js')
 const ms = require("enhanced-ms")
 
 module.exports = {
-    name: 'ready',
+    name: 'clientReady',
 
     /**
      * 
@@ -24,17 +23,17 @@ module.exports = {
                         let user = users[Math.floor(Math.random() * users.length)]
                         let avatar = user.displayAvatarURL({dynamic: true, size: 2048});
 
-                        let Embed = new Discord.MessageEmbed()
+                        let Embed = new Discord.EmbedBuilder()
                         .setColor(client.db.get(`color_${guild.guildId}`) || client.color)
                         .setTitle(`${user.username}`)
                         .setImage(avatar)
-                        .setFooter(`${client.footer}`)
-                        const row = new MessageActionRow()
+                        .setFooter({ text: `${client.footer}` })
+                        const row = new ActionRowBuilder()
                         .addComponents(
-                            new MessageButton()
+                            new ButtonBuilder()
                             .setLabel('Cliquez pour télécharger')
                             .setURL(avatar)
-                            .setStyle('LINK'),
+                            .setStyle(Discord.ButtonStyle.Link),
                         );
 
                         channel.send({ embeds: [Embed], components: [row] })

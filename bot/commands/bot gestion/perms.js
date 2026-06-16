@@ -37,17 +37,17 @@ module.exports = {
         if (!perm_giveaway) perm_giveaway = []
     
 
-        let embed = new Discord.MessageEmbed()
+        let embed = new Discord.EmbedBuilder()
         .setColor(color)
         .setTitle("Permissions")
-        .addField("Permission 1", perm_1.length > 0 ? perm_1.map(r => `<@&${r}>`).join("\n") : "Aucune")
-        .addField("Permission 2", perm_2.length > 0 ? perm_2.map(r => `<@&${r}>`).join("\n") : "Aucune")
-        .addField("Permission 3", perm_3.length > 0 ? perm_3.map(r => `<@&${r}>`).join("\n") : "Aucune")
-        .addField("Permission 4", perm_4.length > 0 ? perm_4.map(r => `<@&${r}>`).join("\n") : "Aucune")
-        .addField("Permission 5", perm_5.length > 0 ? perm_5.map(r => `<@&${r}>`).join("\n") : "Aucune")
-        .addField("Permission ticket", perm_ticket.length > 0 ? perm_ticket.map(r => `<@&${r}>`).join("\n") : "Aucune")
-        .addField("Permission giveaway", perm_giveaway.length > 0 ? perm_giveaway.map(r => `<@&${r}>`).join("\n") : "Aucune")
-        .setFooter(footer)
+        .addFields({ name: "Permission 1", value: perm_1.length > 0 ? perm_1.map(r => `<@&${r}>`).join("\n") : "Aucune" })
+        .addFields({ name: "Permission 2", value: perm_2.length > 0 ? perm_2.map(r => `<@&${r}>`).join("\n") : "Aucune" })
+        .addFields({ name: "Permission 3", value: perm_3.length > 0 ? perm_3.map(r => `<@&${r}>`).join("\n") : "Aucune" })
+        .addFields({ name: "Permission 4", value: perm_4.length > 0 ? perm_4.map(r => `<@&${r}>`).join("\n") : "Aucune" })
+        .addFields({ name: "Permission 5", value: perm_5.length > 0 ? perm_5.map(r => `<@&${r}>`).join("\n") : "Aucune" })
+        .addFields({ name: "Permission ticket", value: perm_ticket.length > 0 ? perm_ticket.map(r => `<@&${r}>`).join("\n") : "Aucune" })
+        .addFields({ name: "Permission giveaway", value: perm_giveaway.length > 0 ? perm_giveaway.map(r => `<@&${r}>`).join("\n") : "Aucune" })
+        .setFooter({ text: footer })
 
 
         message.channel.send({embeds : [embed]});

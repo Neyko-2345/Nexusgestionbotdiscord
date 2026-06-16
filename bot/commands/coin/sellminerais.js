@@ -42,8 +42,8 @@ module.exports = {
         if (totalValue === 0) return message.reply(`Vous n'avez aucun minerai${filterName ? ` (${args.join(' ')})` : ''} à vendre.`);
         client.db.add(`coin_hand_${userId}_${guildId}`, totalValue);
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#57F287').setFooter(footer).setTimestamp()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
             .setTitle('💰 Vente de minerais')
             .setDescription(lines.join('\n') + `\n\n**Total encaissé : ${totalValue} ${coinEmoji}**`)
         ]});

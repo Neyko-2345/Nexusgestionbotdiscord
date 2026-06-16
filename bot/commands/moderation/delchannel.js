@@ -20,13 +20,13 @@ module.exports = {
         const channel = message.mentions.channels.first() || message.guild.channels.cache.get(args[0]) || message.channel;
         const name = channel.name;
 
-        const logsEmbed = new Discord.MessageEmbed()
-            .setColor(color).setFooter(footer).setTimestamp()
+        const logsEmbed = new Discord.EmbedBuilder()
+            .setColor(color).setFooter({ text: footer }).setTimestamp()
             .setDescription(`${message.author} a supprimé le salon \`#${name}\``);
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [logsEmbed] });
 
         if (channel.id !== message.channel.id) {
-            message.channel.send({ embeds: [new Discord.MessageEmbed().setColor(color).setFooter(footer).setDescription(`✅ Salon \`#${name}\` supprimé.`)] });
+            message.channel.send({ embeds: [new Discord.EmbedBuilder().setColor(color).setFooter({ text: footer }).setDescription(`✅ Salon \`#${name}\` supprimé.`)] });
         }
         await channel.delete(`Supprimé par ${message.author.tag}`);
     }

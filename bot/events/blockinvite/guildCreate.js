@@ -2,7 +2,6 @@ const { Bot } = require('../../structures/client')
 const randomstring = require('randomstring')
 const fs = require('fs')
 const Discord = require('discord.js')
-const request = require('request')
 const ms = require("enhanced-ms")
 
 module.exports = {

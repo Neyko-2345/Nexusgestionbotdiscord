@@ -1,5 +1,5 @@
 module.exports = {
-    name: 'ready',
+    name: 'clientReady',
     run: async (client) => {
         const updatePrices = () => {
             client.guilds.cache.forEach(guild => {

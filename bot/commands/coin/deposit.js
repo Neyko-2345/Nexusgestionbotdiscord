@@ -22,8 +22,8 @@ module.exports = {
 
         const newHand = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
         const newBank = client.db.get(`coin_bank_${userId}_${guildId}`) || 0;
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#F1C40F').setFooter(footer).setTimestamp()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
             .setDescription(`✅ Vous avez déposé **${amount} ${coinEmoji}** en banque.\nMain : **${newHand} ${coinEmoji}** | Banque : **${newBank} ${coinEmoji}**`)
         ]});
     }

@@ -1,7 +1,7 @@
 const { Bot } = require('../../structures/client')
 
 module.exports = {
-    name: 'ready',
+    name: 'clientReady',
 
     /**
      * 

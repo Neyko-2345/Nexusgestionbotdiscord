@@ -27,16 +27,16 @@ module.exports = {
 
         const lockName  = team.lock ? (client.db.get(`lock_${team.lock}_name_${guildId}`) || team.lock) : 'Aucun';
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle(`⚔️ Team — ${team.name}`)
-            .setColor('#F1C40F').setFooter(footer).setTimestamp()
-            .addField('ID',          `\`${team.id}\``,               true)
-            .addField('Réputation',  `⭐ ${team.rep   || 0}`,         true)
-            .addField('Banque',      `💰 ${team.bank  || 0} ${coinEmoji}`, true)
-            .addField('Fondateur',   `<@${team.founder}>`,           true)
-            .addField('Cadenas',     lockName,                        true)
-            .addField('Armée',       `⚔️ ${team.army  || 0} troupes`, true)
-            .addField(`Membres (${(team.members || []).length})`, memberList, false);
+            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .addFields({ name: 'ID', value: `\`${team.id}\``, inline: true })
+            .addFields({ name: 'Réputation', value: `⭐ ${team.rep   || 0}`, inline: true })
+            .addFields({ name: 'Banque', value: `💰 ${team.bank  || 0} ${coinEmoji}`, inline: true })
+            .addFields({ name: 'Fondateur', value: `<@${team.founder}>`, inline: true })
+            .addFields({ name: 'Cadenas', value: lockName, inline: true })
+            .addFields({ name: 'Armée', value: `⚔️ ${team.army  || 0} troupes`, inline: true })
+            .addFields({ name: `Membres (${(team.members || []).length})`, value: memberList, inline: false });
         message.channel.send({ embeds: [embed] });
     }
 };

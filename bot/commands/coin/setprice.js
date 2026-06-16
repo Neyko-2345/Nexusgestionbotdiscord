@@ -37,9 +37,9 @@ module.exports = {
                 const val = client.db.get(dbKey);
                 return `**${k}** — ${val !== null && val !== undefined ? `${val} ${coinEmoji}` : 'non configuré'}`;
             });
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('💵 Prix configurés')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription(lines.join('\n'))
             ]});
         }

@@ -65,10 +65,10 @@ module.exports = {
         const targetFounder = message.guild.members.cache.get(target.founder);
         targetFounder?.user.send(`⚔️ Votre team **${target.name}** a été attaquée par **${myTeam.name}** avec **${nb} troupes** ! ${win && target.lock ? 'Votre cadenas a été BRISÉ !' : 'L\'attaque a été repoussée.'}`).catch(() => {});
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
             .setTitle('⚔️ Résultat d\'attaque')
             .setDescription(desc)
-            .setColor(win ? '#57F287' : '#ED4245').setFooter(footer).setTimestamp()
+            .setColor(win ? '#57F287' : '#ED4245').setFooter({ text: footer }).setTimestamp()
         ]});
     }
 };

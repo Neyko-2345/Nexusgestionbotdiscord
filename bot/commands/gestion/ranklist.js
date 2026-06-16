@@ -19,9 +19,9 @@ module.exports = {
 
         const ranks = client.db.get(`ranks_${message.guild.id}`) || [];
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle(`📋 Ranks disponibles — ${message.guild.name}`)
-            .setColor(color).setFooter(footer).setTimestamp();
+            .setColor(color).setFooter({ text: footer }).setTimestamp();
 
         if (ranks.length === 0) {
             embed.setDescription(`Aucun rank configuré.\nUtilisez \`${prefix}rankcreate <nom> <@role1> [@role2...] <commande1> [commande2...]\` pour en créer un.`);
@@ -31,7 +31,7 @@ module.exports = {
             sorted.forEach((r, i) => {
                 const roles = (r.roles || []).map(id => `<@&${id}>`).join(', ') || 'Aucun rôle';
                 const cmds = (r.commands || []).length > 0 ? (r.commands || []).map(c => `\`${prefix}${c}\``).join(', ') : 'Aucune commande';
-                embed.addField(`#${r.order || i+1} — ${r.name}`, `**Rôles :** ${roles}\n**Commandes :** ${cmds}`, false);
+                embed.addFields({ name: `#${r.order || i+1} — ${r.name}`, value: `**Rôles :** ${roles}\n**Commandes :** ${cmds}`, inline: false });
             });
         }
 

@@ -34,10 +34,10 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 
 const m = await message.channel.send(`Chargement...`)
 
-const Embed = new Discord.MessageEmbed()
-.addField('**Ping**' , `${Math.round((m.createdTimestamp - message.createdTimestamp) - 40)}ms`, true)
-.addField('**Latence**' , `${Math.round((m.createdTimestamp - message.createdTimestamp) / 2)}ms`, true)
-.setFooter(footer)
+const Embed = new Discord.EmbedBuilder()
+.addFields({ name: '**Ping**', value: `${Math.round((m.createdTimestamp - message.createdTimestamp) - 40)}ms`, inline: true })
+.addFields({ name: '**Latence**', value: `${Math.round((m.createdTimestamp - message.createdTimestamp) / 2)}ms`, inline: true })
+.setFooter({ text: footer })
 .setColor(color)
 await m.edit({ embeds: [Embed], content: "Chargement terminé"})
        

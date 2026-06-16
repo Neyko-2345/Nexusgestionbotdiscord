@@ -1,0 +1,59 @@
+const Discord = require('discord.js');
+const { MessageActionRow, MessageButton } = require('discord.js');
+
+module.exports = {
+    name: "tinvite",
+    aliases: ["tinv"],
+    description: "Invite un membre dans votre team",
+    category: "coin",
+    usage: ["tinvite <@membre>"],
+    run: async (client, message, args, color, prefix, footer) => {
+        const guildId = message.guild.id;
+        const userId = message.author.id;
+        const teams = client.db.get(`teams_${guildId}`) || [];
+        const team = teams.find(t => t.members?.includes(userId));
+        if (!team) return message.reply(`Vous n'êtes dans aucune team.`);
+
+        const rank = team.ranks?.[userId];
+        if (!['Fondateur', 'Co-fondateur', 'Officier'].includes(rank)) return message.reply(`Seul le Fondateur, Co-fondateur ou Officier peut inviter.`);
+
+        const target = message.mentions.members.first();
+        if (!target || target.user.bot) return message.reply(`Mentionnez un membre valide.`);
+        if (teams.some(t => t.members?.includes(target.id))) return message.reply(`Ce membre est déjà dans une team.`);
+
+        const row = new MessageActionRow().addComponents(
+            new MessageButton().setCustomId('tinv_accept').setLabel('✅ Accepter').setStyle('SUCCESS'),
+            new MessageButton().setCustomId('tinv_refuse').setLabel('❌ Refuser').setStyle('DANGER')
+        );
+        const msg = await message.channel.send({ content: `${target}`, embeds: [new Discord.MessageEmbed()
+            .setTitle(`⚔️ Invitation Team`)
+            .setDescription(`${message.author} vous invite à rejoindre la team **${team.name}** !\nAcceptez-vous ?`)
+            .setColor('#F1C40F').setFooter(footer)
+        ], components: [row] });
+
+        const col = msg.createMessageComponentCollector({ time: 60000, max: 1 });
+        col.on('collect', async i => {
+            if (i.user.id !== target.id) return i.reply({ content: 'Cette invitation ne vous est pas destinée.', ephemeral: true });
+            if (i.customId === 'tinv_accept') {
+                const updatedTeams = client.db.get(`teams_${guildId}`) || [];
+                const idx = updatedTeams.findIndex(t => t.id === team.id);
+                if (idx === -1) return i.update({ content: 'Team introuvable.', embeds: [], components: [] });
+                updatedTeams[idx].members = updatedTeams[idx].members || [];
+                updatedTeams[idx].members.push(target.id);
+                updatedTeams[idx].ranks = updatedTeams[idx].ranks || {};
+                updatedTeams[idx].ranks[target.id] = 'Membre';
+                client.db.set(`teams_${guildId}`, updatedTeams);
+                await i.update({ embeds: [new Discord.MessageEmbed()
+                    .setColor('#F1C40F').setFooter(footer)
+                    .setDescription(`✅ ${target} a rejoint la team **${team.name}** !`)
+                ], components: [] });
+            } else {
+                await i.update({ embeds: [new Discord.MessageEmbed()
+                    .setColor('#ED4245').setFooter(footer)
+                    .setDescription(`❌ ${target} a refusé l'invitation.`)
+                ], components: [] });
+            }
+        });
+        col.on('end', c => { if (c.size === 0) msg.edit({ components: [] }).catch(() => {}); });
+    }
+};

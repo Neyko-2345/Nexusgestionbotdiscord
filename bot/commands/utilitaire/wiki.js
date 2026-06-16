@@ -39,11 +39,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 
 		const searchResults = await wiki.summary(query.toLocaleLowerCase())
 
-       const embed = new Discord.MessageEmbed()
+       const embed = new Discord.EmbedBuilder()
        .setColor(color)
        .setTitle(`${searchResults.title}`)
        .setDescription(`${searchResults.extract}`)
-       .setFooter(footer)
+       .setFooter({ text: footer })
        message.reply({ embeds: [embed] });
     }
 }

@@ -53,11 +53,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             let joindm = client.db.get(`joindm_${message.guild.id}`)
             if (!joindm) joindm = `\`Non configuré\``
             
-           let Embed = new Discord.MessageEmbed()
+           let Embed = new Discord.EmbedBuilder()
             .setColor(color)
             .setTitle(`JoinDM`)
             .setDescription(`${joindm}`)
-            .setFooter(footer)
+            .setFooter({ text: footer })
 
             message.channel.send({ embeds: [Embed] })
         }

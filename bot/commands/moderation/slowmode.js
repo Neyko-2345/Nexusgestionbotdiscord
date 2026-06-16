@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const {bot} = require('../../structures/client'); 
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 const ms = require('enhanced-ms')
 module.exports = {
     name: "slowmode",
@@ -42,7 +42,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             return message.reply('Le slowmode a été désactivé');
         }
 
-        if (channel.type === "GUILD_TEXT") {
+        if (channel.type === Discord.ChannelType.GuildText) {
             channel.setRateLimitPerUser(time / 1000)
             channel.send(`Le slowmode est désormais de ${args[0]}`)
         }

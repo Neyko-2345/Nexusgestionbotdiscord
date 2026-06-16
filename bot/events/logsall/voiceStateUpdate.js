@@ -20,11 +20,11 @@ module.exports = {
             action = `🔀 ${member.user} a changé : **${oldState.channel?.name}** → **${newState.channel?.name}**`;
         } else return;
 
-        const embed = new Discord.MessageEmbed()
-            .setAuthor(`${member.user.tag}`, member.user.displayAvatarURL())
+        const embed = new Discord.EmbedBuilder()
+            .setAuthor({ name: `${member.user.tag}`, iconURL: member.user.displayAvatarURL() })
             .setTitle(`🎤 Activité vocale`)
             .setDescription(action)
-            .setColor('#5865F2').setTimestamp().setFooter(client.footer);
+            .setColor('#5865F2').setTimestamp().setFooter({ text: client.footer });
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

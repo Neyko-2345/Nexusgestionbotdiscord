@@ -7,10 +7,10 @@ module.exports = {
         if (!chanId) return;
         const logChan = channel.guild.channels.cache.get(chanId);
         if (!logChan) return;
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle(`🗑️ Salon supprimé`)
             .setDescription(`**Nom :** #${channel.name}\n**Type :** ${channel.type}\n**ID :** \`${channel.id}\``)
-            .setColor('#ED4245').setTimestamp().setFooter(client.footer);
+            .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer });
         logChan.send({ embeds: [embed] }).catch(() => {});
     }
 };

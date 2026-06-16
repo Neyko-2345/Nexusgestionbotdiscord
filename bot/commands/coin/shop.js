@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const DEFAULT_SHOP = [
     { name: 'Wagon', emoji: '🚂', price: 200, description: 'Permet de miner des minerais (3 charges / 15min)', type: 'wagon' },
@@ -27,18 +27,18 @@ module.exports = {
 
         let page = 0;
         const buildEmbed = (p) => {
-            const embed = new Discord.MessageEmbed()
+            const embed = new Discord.EmbedBuilder()
                 .setTitle(`🛒 Shop${pages.length > 1 ? ` — page ${p+1}/${pages.length}` : ''}`)
-                .setColor('#F1C40F').setFooter(footer).setTimestamp();
+                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
             pages[p].forEach(item => {
-                embed.addField(`${item.emoji} ${item.name} — ${item.price} ${coinEmoji}`, item.description, false);
+                embed.addFields({ name: `${item.emoji} ${item.name} — ${item.price} ${coinEmoji}`, value: item.description, inline: false });
             });
             return embed;
         };
-        const buildRow = (p) => new MessageActionRow().addComponents(
-            new MessageButton().setCustomId('shop_prev').setLabel('◀').setStyle('SECONDARY').setDisabled(p === 0),
-            new MessageButton().setCustomId('shop_buy').setLabel('🛒 Acheter').setStyle('PRIMARY'),
-            new MessageButton().setCustomId('shop_next').setLabel('▶').setStyle('SECONDARY').setDisabled(p >= pages.length - 1)
+        const buildRow = (p) => new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('shop_prev').setLabel('◀').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p === 0),
+            new ButtonBuilder().setCustomId('shop_buy').setLabel('🛒 Acheter').setStyle(Discord.ButtonStyle.Primary),
+            new ButtonBuilder().setCustomId('shop_next').setLabel('▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= pages.length - 1)
         );
 
         const msg = await message.channel.send({ embeds: [buildEmbed(0)], components: [buildRow(0)] });

@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
     name: "convert",
@@ -38,7 +38,7 @@ module.exports = {
 
         const buildEmbed = () => {
             const m = getUserMoney();
-            return new Discord.MessageEmbed()
+            return new Discord.EmbedBuilder()
                 .setTitle('💱 Conversion de monnaies')
                 .setDescription(
                     `**Taux de change :**\n` +
@@ -54,21 +54,21 @@ module.exports = {
                     `${celestialEmoji} ${celestialName} : **${m.celestial}**\n\n` +
                     `*Cliquez un bouton puis entrez le montant à convertir*`
                 )
-                .setColor('#F1C40F').setFooter(footer).setTimestamp();
+                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
         };
 
         const buildRows = (m) => {
-            const row1 = new MessageActionRow().addComponents(
-                new MessageButton().setCustomId('conv_up_bronze')    .setLabel(`${coinName} → ${bronzeName}`)    .setStyle('PRIMARY').setDisabled(m.coin      < bronzeRate),
-                new MessageButton().setCustomId('conv_up_silver')    .setLabel(`${bronzeName} → ${silverName}`)  .setStyle('PRIMARY').setDisabled(m.bronze    < silverRate),
-                new MessageButton().setCustomId('conv_up_gold')      .setLabel(`${silverName} → ${goldName}`)    .setStyle('PRIMARY').setDisabled(m.silver    < goldRate),
-                new MessageButton().setCustomId('conv_up_celestial') .setLabel(`${goldName} → ${celestialName}`) .setStyle('PRIMARY').setDisabled(m.gold      < celestialRate),
+            const row1 = new ActionRowBuilder().addComponents(
+                new ButtonBuilder().setCustomId('conv_up_bronze')    .setLabel(`${coinName} → ${bronzeName}`)    .setStyle(Discord.ButtonStyle.Primary).setDisabled(m.coin      < bronzeRate),
+                new ButtonBuilder().setCustomId('conv_up_silver')    .setLabel(`${bronzeName} → ${silverName}`)  .setStyle(Discord.ButtonStyle.Primary).setDisabled(m.bronze    < silverRate),
+                new ButtonBuilder().setCustomId('conv_up_gold')      .setLabel(`${silverName} → ${goldName}`)    .setStyle(Discord.ButtonStyle.Primary).setDisabled(m.silver    < goldRate),
+                new ButtonBuilder().setCustomId('conv_up_celestial') .setLabel(`${goldName} → ${celestialName}`) .setStyle(Discord.ButtonStyle.Primary).setDisabled(m.gold      < celestialRate),
             );
-            const row2 = new MessageActionRow().addComponents(
-                new MessageButton().setCustomId('conv_down_bronze')    .setLabel(`${bronzeName} → ${coinName}`)    .setStyle('SECONDARY').setDisabled(m.bronze    < 1),
-                new MessageButton().setCustomId('conv_down_silver')    .setLabel(`${silverName} → ${bronzeName}`)  .setStyle('SECONDARY').setDisabled(m.silver    < 1),
-                new MessageButton().setCustomId('conv_down_gold')      .setLabel(`${goldName} → ${silverName}`)    .setStyle('SECONDARY').setDisabled(m.gold      < 1),
-                new MessageButton().setCustomId('conv_down_celestial') .setLabel(`${celestialName} → ${goldName}`) .setStyle('SECONDARY').setDisabled(m.celestial < 1),
+            const row2 = new ActionRowBuilder().addComponents(
+                new ButtonBuilder().setCustomId('conv_down_bronze')    .setLabel(`${bronzeName} → ${coinName}`)    .setStyle(Discord.ButtonStyle.Secondary).setDisabled(m.bronze    < 1),
+                new ButtonBuilder().setCustomId('conv_down_silver')    .setLabel(`${silverName} → ${bronzeName}`)  .setStyle(Discord.ButtonStyle.Secondary).setDisabled(m.silver    < 1),
+                new ButtonBuilder().setCustomId('conv_down_gold')      .setLabel(`${goldName} → ${silverName}`)    .setStyle(Discord.ButtonStyle.Secondary).setDisabled(m.gold      < 1),
+                new ButtonBuilder().setCustomId('conv_down_celestial') .setLabel(`${celestialName} → ${goldName}`) .setStyle(Discord.ButtonStyle.Secondary).setDisabled(m.celestial < 1),
             );
             return [row1, row2];
         };
@@ -103,7 +103,7 @@ module.exports = {
                 .setStyle('SHORT')
                 .setPlaceholder(`Ex: ${conv.rate}`)
                 .setRequired(true);
-            modal.addComponents(new MessageActionRow().addComponents(amountInput));
+            modal.addComponents(new ActionRowBuilder().addComponents(amountInput));
 
             await i.showModal(modal);
 

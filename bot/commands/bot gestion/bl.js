@@ -39,11 +39,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
     if (wlz !== "Aucun") wl = wlz?.map(a => `<@${a}>`).join("\n");
     if (wlz === "Aucun") wl = "Aucun";
 
-    let embed = new Discord.MessageEmbed()
+    let embed = new Discord.EmbedBuilder()
     .setColor(color)
     .setTitle(`Blacklist`)
     .setDescription(`${wl}`)
-    .setFooter(footer)
+    .setFooter({ text: footer })
     message.channel.send({ embeds: [embed] });
 
     } 

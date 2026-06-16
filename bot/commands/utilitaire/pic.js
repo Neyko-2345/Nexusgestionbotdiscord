@@ -37,11 +37,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 
        if (!user_pic) return message.channel.send(user.id === message.author.id ? `Vous n'avez pas de photo de profil.` : `Cet utilisateur n'a pas de photo de profil.`)
 
-       let Embed = new Discord.MessageEmbed()
+       let Embed = new Discord.EmbedBuilder()
          .setColor(color)
          .setTitle(`${user.username}`)
          .setImage(user_pic)
-         .setFooter(footer)
+         .setFooter({ text: footer })
 
          message.channel.send({ embeds: [Embed] });
 

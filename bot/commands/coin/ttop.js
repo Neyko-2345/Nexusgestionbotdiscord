@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const ITEMS = 5;
 
@@ -40,17 +40,17 @@ module.exports = {
                 return line;
             });
 
-            return new Discord.MessageEmbed()
+            return new Discord.EmbedBuilder()
                 .setTitle('🏆 Classement des Teams — Par Réputation')
                 .setDescription(lines.join('\n\n') || 'Aucune team.')
                 .setColor('#FEE75C')
-                .setFooter(`Page ${page + 1}/${maxPages} • ${footer}`)
+                .setFooter({ text: `Page ${page + 1}/${maxPages} • ${footer}` })
                 .setTimestamp();
         };
 
-        const buildRow = (p) => new MessageActionRow().addComponents(
-            new MessageButton().setCustomId('ttop_prev').setLabel('◀').setStyle('SECONDARY').setDisabled(p === 0),
-            new MessageButton().setCustomId('ttop_next').setLabel('▶').setStyle('SECONDARY').setDisabled(p >= maxPages - 1)
+        const buildRow = (p) => new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('ttop_prev').setLabel('◀').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p === 0),
+            new ButtonBuilder().setCustomId('ttop_next').setLabel('▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= maxPages - 1)
         );
 
         if (maxPages === 1) return message.channel.send({ embeds: [buildPage(0)] });

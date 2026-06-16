@@ -9,13 +9,13 @@ module.exports = {
         // Leave logs
         const leaveChan = client.db.get(`leavelogs_${guild.id}`);
         if (leaveChan) {
-            const embed = new Discord.MessageEmbed()
+            const embed = new Discord.EmbedBuilder()
                 .setTitle(`📤 Membre parti`)
                 .setDescription(`${member.user.tag} (\`${member.user.id}\`) a quitté le serveur`)
                 .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
-                .addField('Membres total', `${guild.memberCount}`, true)
+                .addFields({ name: 'Membres total', value: `${guild.memberCount}`, inline: true })
                 .setColor('#ED4245').setTimestamp()
-                .setFooter(client.footer);
+                .setFooter({ text: client.footer });
             guild.channels.cache.get(leaveChan)?.send({ embeds: [embed] });
         }
     }

@@ -19,9 +19,9 @@ module.exports = {
                 const chId = client.db.get(`coinlog_${t}_${guildId}`);
                 return `**${t}** — ${chId ? `<#${chId}>` : 'non configuré'}`;
             });
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('📝 Logs Coin configurés')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription(lines.join('\n'))
             ]});
         }

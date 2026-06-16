@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageSelectMenu, MessageButton } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder } = require('discord.js');
 
 const COIN_SUBCATS = [
     { key: 'coin_eco',        label: '💰 Économie',       names: ['balance','deposit','withdraw','pay','daily','work','profile','top','convert','drop','rob','rep'] },
@@ -25,40 +25,40 @@ module.exports = {
 
         if (coinChannels.length > 0 && !coinChannels.includes(message.channel.id)) {
             return message.channel.send({ embeds: [
-                new Discord.MessageEmbed()
+                new Discord.EmbedBuilder()
                     .setColor('#e74c3c')
                     .setDescription(`❌ Cette commande n'est disponible que dans le salon **Coin** configuré par les owners.\n\nConfigurer le salon : \`${prefix}coinconfig salon add #salon\``)
-                    .setFooter(footer)
+                    .setFooter({ text: footer })
             ]});
         }
 
         if (args[0]) {
             const cmd = client.commands.get(args[0].toLowerCase()) || client.commands.find(c => c.aliases?.includes(args[0].toLowerCase()));
             if (!cmd) return message.reply(`Commande \`${args[0]}\` introuvable.`);
-            return message.reply({ embeds: [new Discord.MessageEmbed()
+            return message.reply({ embeds: [new Discord.EmbedBuilder()
                 .setTitle(`📖 ${cmd.name}`)
                 .setDescription(cmd.description || 'Aucune description.')
-                .addField('Utilisation', cmd.usage?.map(u => `\`${prefix}${u}\``).join('\n') || `\`${prefix}${cmd.name}\``)
-                .addField('Aliases', cmd.aliases?.length ? cmd.aliases.map(a => `\`${prefix}${a}\``).join(', ') : 'Aucun', true)
-                .setColor(color).setFooter(footer)
+                .addFields({ name: 'Utilisation', value: cmd.usage?.map(u => `\`${prefix}${u}\``).join('\n') || `\`${prefix}${cmd.name}\`` })
+                .addFields({ name: 'Aliases', value: cmd.aliases?.length ? cmd.aliases.map(a => `\`${prefix}${a}\``).join(', ') : 'Aucun', inline: true })
+                .setColor(color).setFooter({ text: footer })
             ]});
         }
 
-        const row = new MessageActionRow().addComponents(
-            new MessageSelectMenu()
+        const row = new ActionRowBuilder().addComponents(
+            new StringSelectMenuBuilder()
                 .setCustomId('help_coin_sub_select')
                 .setPlaceholder('Choisir une catégorie...')
                 .addOptions(COIN_SUBCATS.map(s => ({ label: s.label, value: s.key })))
         );
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle('💰 Bot Coin — Aide')
             .setDescription(
                 `Sélectionnez une catégorie dans le menu ci-dessous.\n\n` +
                 COIN_SUBCATS.map(s => `**${s.label}**`).join('\n') +
                 `\n\n*\`${prefix}help [commande]\` pour les détails d'une commande*`
             )
-            .setColor('#F1C40F').setFooter(footer);
+            .setColor('#F1C40F').setFooter({ text: footer });
 
         const msg = await message.channel.send({ embeds: [embed], components: [row] });
         client.db.set(`help_author_${guildId}_${msg.id}`, message.author.id);

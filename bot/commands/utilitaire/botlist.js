@@ -37,11 +37,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        let bots = message.guild.members.cache.filter(m => m.user.bot).map(function(b) {return `<@${b.id}>`}).join("\n");
        let count = message.guild.members.cache.filter(m => m.user.bot).size;
 
-       let embed = new Discord.MessageEmbed()
+       let embed = new Discord.EmbedBuilder()
        .setTitle("Liste des bots")
        .setDescription(`**Il y a ${count} bots**\n\n${bots}`)
        .setColor(color)
-       .setFooter(`${footer}`); 
+       .setFooter({ text: `${footer}` }); 
 
        message.channel.send({embeds : [embed]}); 
     }

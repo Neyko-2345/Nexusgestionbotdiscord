@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const {bot} = require('../../structures/client'); 
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 const wait = require('util').promisify(setTimeout);
 
 
@@ -47,12 +47,12 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         message.channel.send(`Le rôle ${role.name} a été ajouté à ${users.size} membres.
 Le rôle n'as pas été a ${message.guild.memberCount - users.size} membres car ils avaient déjà le rôle.`)
 
-let Embed = new Discord.MessageEmbed()
+let Embed = new Discord.EmbedBuilder()
 .setColor(color)
-.setAuthor(`${message.author.tag}`, message.author.displayAvatarURL())
+.setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
 .setDescription(`${message.author} a ajouté le rôle ${role.name} à tous les membres du serveur.`)
 .setTimestamp()
-.setFooter(footer)
+.setFooter({ text: footer })
 message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
 
 

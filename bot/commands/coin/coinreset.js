@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const { bot } = require('../../structures/client');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
     name: "coinreset",
@@ -25,20 +25,20 @@ module.exports = {
         const guildId = message.guild.id;
 
         // Confirmation
-        const row = new MessageActionRow().addComponents(
-            new MessageButton().setCustomId('cr_confirm').setLabel('✅ Confirmer').setStyle('DANGER'),
-            new MessageButton().setCustomId('cr_cancel').setLabel('❌ Annuler').setStyle('SECONDARY')
+        const row = new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('cr_confirm').setLabel('✅ Confirmer').setStyle(Discord.ButtonStyle.Danger),
+            new ButtonBuilder().setCustomId('cr_cancel').setLabel('❌ Annuler').setStyle(Discord.ButtonStyle.Secondary)
         );
         const who = target === 'all' ? '**TOUS les membres**' : `${target}`;
-        const msg = await message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#ED4245').setFooter(footer)
+        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#ED4245').setFooter({ text: footer })
             .setDescription(`⚠️ Vous allez réinitialiser **${type}** de ${who}.\nCette action est **irréversible**. Confirmer ?`)
         ], components: [row] });
 
         const col = msg.createMessageComponentCollector({ time: 30000, max: 1 });
         col.on('collect', async i => {
             if (i.user.id !== message.author.id) return i.reply({ content: 'Ce menu ne vous appartient pas.', ephemeral: true });
-            if (i.customId === 'cr_cancel') return i.update({ embeds: [new Discord.MessageEmbed().setColor('#57F287').setDescription('Annulé.')], components: [] });
+            if (i.customId === 'cr_cancel') return i.update({ embeds: [new Discord.EmbedBuilder().setColor('#57F287').setDescription('Annulé.')], components: [] });
 
             const monnaies = ['coin_hand', 'coin_bank', 'coin_bronze', 'coin_silver', 'coin_gold', 'coin_celestial'];
             const targets = target === 'all' ? [...message.guild.members.cache.keys()] : [target.id];
@@ -52,8 +52,8 @@ module.exports = {
                 }
             }
 
-            i.update({ embeds: [new Discord.MessageEmbed()
-                .setColor('#57F287').setFooter(footer).setTimestamp()
+            i.update({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
                 .setDescription(`✅ Réinitialisation **${type}** effectuée pour ${who}.`)
             ], components: [] });
         });

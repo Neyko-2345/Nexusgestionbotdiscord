@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
     name: "tinvite",
@@ -21,14 +21,14 @@ module.exports = {
         if (!target || target.user.bot) return message.reply(`Mentionnez un membre valide.`);
         if (teams.some(t => t.members?.includes(target.id))) return message.reply(`Ce membre est déjà dans une team.`);
 
-        const row = new MessageActionRow().addComponents(
-            new MessageButton().setCustomId('tinv_accept').setLabel('✅ Accepter').setStyle('SUCCESS'),
-            new MessageButton().setCustomId('tinv_refuse').setLabel('❌ Refuser').setStyle('DANGER')
+        const row = new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('tinv_accept').setLabel('✅ Accepter').setStyle(Discord.ButtonStyle.Success),
+            new ButtonBuilder().setCustomId('tinv_refuse').setLabel('❌ Refuser').setStyle(Discord.ButtonStyle.Danger)
         );
-        const msg = await message.channel.send({ content: `${target}`, embeds: [new Discord.MessageEmbed()
+        const msg = await message.channel.send({ content: `${target}`, embeds: [new Discord.EmbedBuilder()
             .setTitle(`⚔️ Invitation Team`)
             .setDescription(`${message.author} vous invite à rejoindre la team **${team.name}** !\nAcceptez-vous ?`)
-            .setColor('#F1C40F').setFooter(footer)
+            .setColor('#F1C40F').setFooter({ text: footer })
         ], components: [row] });
 
         const col = msg.createMessageComponentCollector({ time: 60000, max: 1 });
@@ -43,13 +43,13 @@ module.exports = {
                 updatedTeams[idx].ranks = updatedTeams[idx].ranks || {};
                 updatedTeams[idx].ranks[target.id] = 'Membre';
                 client.db.set(`teams_${guildId}`, updatedTeams);
-                await i.update({ embeds: [new Discord.MessageEmbed()
-                    .setColor('#F1C40F').setFooter(footer)
+                await i.update({ embeds: [new Discord.EmbedBuilder()
+                    .setColor('#F1C40F').setFooter({ text: footer })
                     .setDescription(`✅ ${target} a rejoint la team **${team.name}** !`)
                 ], components: [] });
             } else {
-                await i.update({ embeds: [new Discord.MessageEmbed()
-                    .setColor('#ED4245').setFooter(footer)
+                await i.update({ embeds: [new Discord.EmbedBuilder()
+                    .setColor('#ED4245').setFooter({ text: footer })
                     .setDescription(`❌ ${target} a refusé l'invitation.`)
                 ], components: [] });
             }

@@ -41,12 +41,12 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        let countbot = message.guild.members.cache.filter(m => m.permissions.has("ADMINISTRATOR") && m.user.bot).size;
 
 
-       let embed = new Discord.MessageEmbed()
+       let embed = new Discord.EmbedBuilder()
        .setTitle("Liste des admins")
-       .addField(`Humains (${count})`, `${admins}`)
-       .addField(`Bots (${countbot})`, `${adminsbot}`)
+       .addFields({ name: `Humains (${count})`, value: `${admins}` })
+       .addFields({ name: `Bots (${countbot})`, value: `${adminsbot}` })
        .setColor(color)
-       .setFooter(`${footer}`);
+       .setFooter({ text: `${footer}` });
 
        message.channel.send({embeds : [embed]}); 
     }

@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 const ALL_CATEGORIES = [
     { key: 'antiraid',    label: '🛡️ Anti-Raid',     cats: ['antiraid'] },
@@ -28,17 +28,17 @@ function buildPagedEmbed(cmds, prefix, color, footer, title) {
     });
     if (current.length > 0) chunks.push(current);
     if (chunks.length === 0) chunks.push(['Aucune commande dans cette catégorie.']);
-    return chunks.map((ch, i) => new Discord.MessageEmbed()
+    return chunks.map((ch, i) => new Discord.EmbedBuilder()
         .setTitle(`${title}${chunks.length > 1 ? ` (${i + 1}/${chunks.length})` : ''}`)
         .setDescription(`*<> = obligatoire, [] = facultatif*\n\n${ch.join('\n\n')}`)
-        .setColor(color).setFooter(footer)
+        .setColor(color).setFooter({ text: footer })
     );
 }
 
 module.exports = {
     name: 'interactionCreate',
     run: async (client, interaction) => {
-        if (!interaction.isSelectMenu() && !interaction.isButton()) return;
+        if (!interaction.isStringSelectMenu() && !interaction.isButton()) return;
         if (
             interaction.customId !== 'helpall_cat_select' &&
             !interaction.customId.startsWith('helpall_prev_') &&
@@ -57,19 +57,19 @@ module.exports = {
 
         // Bouton retour au menu principal
         if (interaction.customId.startsWith('helpall_back_')) {
-            const row = new MessageActionRow().addComponents(
-                new MessageSelectMenu()
+            const row = new ActionRowBuilder().addComponents(
+                new StringSelectMenuBuilder()
                     .setCustomId('helpall_cat_select')
                     .setPlaceholder('Sélectionner une catégorie...')
                     .addOptions(ALL_CATEGORIES.map(c => ({ label: c.label, value: c.key })))
             );
-            const embed = new Discord.MessageEmbed()
+            const embed = new Discord.EmbedBuilder()
                 .setTitle('📖 NΞXUS — Aide complète (Owners)')
                 .setDescription(
                     `Sélectionnez une catégorie pour voir toutes les commandes avec leur description.\n\n` +
                     ALL_CATEGORIES.map(c => `**${c.label}**`).join('\n')
                 )
-                .setColor(color).setFooter(footer);
+                .setColor(color).setFooter({ text: footer });
             return interaction.update({ embeds: [embed], components: [row] });
         }
 
@@ -84,12 +84,12 @@ module.exports = {
             let page = 0;
 
             const buildRow = (p) => {
-                const btns = [new MessageButton().setCustomId(`helpall_back_${key}`).setLabel('↩ Retour').setStyle('SECONDARY')];
+                const btns = [new ButtonBuilder().setCustomId(`helpall_back_${key}`).setLabel('↩ Retour').setStyle(Discord.ButtonStyle.Secondary)];
                 if (pages.length > 1) {
-                    btns.push(new MessageButton().setCustomId(`helpall_prev_${key}`).setLabel('◀').setStyle('SECONDARY').setDisabled(p === 0));
-                    btns.push(new MessageButton().setCustomId(`helpall_next_${key}`).setLabel('▶').setStyle('SECONDARY').setDisabled(p >= pages.length - 1));
+                    btns.push(new ButtonBuilder().setCustomId(`helpall_prev_${key}`).setLabel('◀').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p === 0));
+                    btns.push(new ButtonBuilder().setCustomId(`helpall_next_${key}`).setLabel('▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= pages.length - 1));
                 }
-                return new MessageActionRow().addComponents(btns);
+                return new ActionRowBuilder().addComponents(btns);
             };
 
             await interaction.update({ embeds: [pages[0]], components: [buildRow(0)] });
@@ -99,19 +99,19 @@ module.exports = {
                 if (authorId && i.user.id !== authorId) return i.reply({ content: 'Ce menu ne vous appartient pas.', ephemeral: true });
                 if (i.customId.startsWith('helpall_back_')) {
                     col.stop();
-                    const backRow = new MessageActionRow().addComponents(
-                        new MessageSelectMenu()
+                    const backRow = new ActionRowBuilder().addComponents(
+                        new StringSelectMenuBuilder()
                             .setCustomId('helpall_cat_select')
                             .setPlaceholder('Sélectionner une catégorie...')
                             .addOptions(ALL_CATEGORIES.map(c => ({ label: c.label, value: c.key })))
                     );
-                    const backEmbed = new Discord.MessageEmbed()
+                    const backEmbed = new Discord.EmbedBuilder()
                         .setTitle('📖 NΞXUS — Aide complète (Owners)')
                         .setDescription(
                             `Sélectionnez une catégorie pour voir toutes les commandes avec leur description.\n\n` +
                             ALL_CATEGORIES.map(c => `**${c.label}**`).join('\n')
                         )
-                        .setColor(color).setFooter(footer);
+                        .setColor(color).setFooter({ text: footer });
                     return i.update({ embeds: [backEmbed], components: [backRow] });
                 }
                 if (i.customId.startsWith('helpall_prev_')) page = Math.max(0, page - 1);

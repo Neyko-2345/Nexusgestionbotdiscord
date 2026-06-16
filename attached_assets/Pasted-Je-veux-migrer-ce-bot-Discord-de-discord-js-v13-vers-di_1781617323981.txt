@@ -1,0 +1,21 @@
+Je veux migrer ce bot Discord de discord.js v13 vers discord.js v14 voir plus comme V16 ou plus encore si tu peut (dernière version stable avec les dernière fonctionnalité etc ).
+
+OBJECTIF : pouvoir utiliser les nouvelles fonctionnalités (boutons dans les embeds n'importe ou via Components V2 ou autre se que il faut quoi, séparateurs, etc. ( exemple dans la photo jointe voici un embed avec des bouton dans l'embed au lieu de en dessous , des trais de separation etc surement disponible avec les derniere version discord) ) sans perdre aucune fonctionnalité existante. et surtout sans endomagee n'importe quel partie de mon bot actuel les commande etc 
+
+AVANT DE COMMENCER :
+1. Liste toutes les dépendances dans package.json qui pourraient être incompatibles avec discord.js v14 (notamment discord-backup, discord-banner, discord-vanity, discord-banners-js, quick.db). Pour chacune, dis-moi si elle est compatible, si elle a une alternative, ou si la fonctionnalité associée risque de casser.
+2. Fais une sauvegarde / nouvelle branche git avant toute modification.
+
+PENDANT LA MIGRATION :
+- Migre fichier par fichier (events/, commands/, structures/), pas tout en une fois.
+- Convertis uniquement la SYNTAXE discord.js v13 → v14 (Intents.FLAGS → GatewayIntentBits, Permissions.FLAGS → PermissionFlagsBits, MessageEmbed → EmbedBuilder, MessageActionRow → ActionRowBuilder, MessageButton → ButtonBuilder, MessageSelectMenu → StringSelectMenuBuilder, .addField → .addFields, etc.)
+- NE CHANGE PAS la logique métier, les noms de commandes, les permissions effectives, ou le comportement des fonctionnalités existantes.
+- Porte une attention particulière aux intents et partials pour que le cache des membres (guild.members.cache) continue de fonctionner comme avant (important pour anti-raid, logs de join/leave, etc.).
+- Pour chaque système existant (anti-raid, tickets, logs, gestion de films, gestion de coins, autorole, blacklist, etc.), vérifie après migration que le code compile et que la logique est intacte.
+
+À LA FIN :
+- Donne-moi un résumé de tous les fichiers modifiés.
+- Donne-moi la liste des points à tester manuellement en priorité (les systèmes les plus susceptibles d'avoir un comportement changé).
+- Confirme que le bot démarre sans erreur avant de me dire que c'est terminé.
+
+Ne supprime aucune fonctionnalité existante. En cas de doute sur une conversion, garde un commentaire // TODO: à vérifier plutôt que de deviner.

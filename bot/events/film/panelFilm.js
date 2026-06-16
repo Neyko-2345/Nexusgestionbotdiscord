@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageButton, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 const DEFAULT_CATS = [
     { value: 'comedie',          label: 'Comédie'         },
@@ -69,19 +69,19 @@ function buildFilmEmbed(film, footer, client, guildId) {
         ? film.contenu.map(c => `[Épisode **${c.episode}**](${c.lien})`).join('\n')
         : '*Aucun épisode disponible*';
 
-    const embed = new Discord.MessageEmbed()
+    const embed = new Discord.EmbedBuilder()
         .setTitle(title)
         .setColor(color)
-        .setFooter(footer);
+        .setFooter({ text: footer });
 
     if (cfg.description) {
         embed.setDescription(applyTemplate(cfg.description, templateVars));
-        embed.addField('⚖️ Épisodes / Liens', episodes);
+        embed.addFields({ name: '⚖️ Épisodes / Liens', value: episodes });
     } else {
         embed
-            .addField('🎙️ Genre(s)',          genreStr,                                   true)
-            .addField('🧸 Description',        film.description || '*Aucune description*', true)
-            .addField('⚖️ Épisodes / Liens',   episodes);
+            .addFields({ name: '🎙️ Genre(s)', value: genreStr, inline: true })
+            .addFields({ name: '🧸 Description', value: film.description || '*Aucune description*', inline: true })
+            .addFields({ name: '⚖️ Épisodes / Liens', value: episodes });
     }
 
     if (film.image) embed.setImage(film.image);
@@ -101,7 +101,7 @@ module.exports = {
             const modal = new Discord.Modal()
                 .setTitle('🔎 Rechercher un film')
                 .setCustomId('modal_film_search');
-            modal.addComponents(new MessageActionRow().addComponents(
+            modal.addComponents(new ActionRowBuilder().addComponents(
                 new Discord.TextInputComponent()
                     .setLabel('🍿 Titre du film / série')
                     .setCustomId('film_search_input')
@@ -120,7 +120,7 @@ module.exports = {
                 .setTitle('💡 Suggérer un film / série')
                 .setCustomId('modal_film_suggest');
             modal.addComponents(
-                new MessageActionRow().addComponents(
+                new ActionRowBuilder().addComponents(
                     new Discord.TextInputComponent()
                         .setLabel('🍿 Titre du film / série')
                         .setCustomId('suggest_titre')
@@ -128,7 +128,7 @@ module.exports = {
                         .setPlaceholder('Ex: Avatar 3')
                         .setRequired(true)
                 ),
-                new MessageActionRow().addComponents(
+                new ActionRowBuilder().addComponents(
                     new Discord.TextInputComponent()
                         .setLabel('✏️ Genre')
                         .setCustomId('suggest_genre')
@@ -136,7 +136,7 @@ module.exports = {
                         .setPlaceholder('Ex: Science-Fiction')
                         .setRequired(true)
                 ),
-                new MessageActionRow().addComponents(
+                new ActionRowBuilder().addComponents(
                     new Discord.TextInputComponent()
                         .setLabel('📝 Description (optionnelle)')
                         .setCustomId('suggest_desc')
@@ -158,7 +158,7 @@ module.exports = {
             // Limite Discord : max 25 options dans un select menu
             const catsToShow = cats.slice(0, 25);
 
-            const select = new MessageSelectMenu()
+            const select = new StringSelectMenuBuilder()
                 .setCustomId('catalogue_cat_select')
                 .setPlaceholder('Choisir une catégorie...')
                 .addOptions(catsToShow.map(c => {
@@ -167,11 +167,11 @@ module.exports = {
                 }));
 
             return interaction.reply({
-                embeds: [new Discord.MessageEmbed()
+                embeds: [new Discord.EmbedBuilder()
                     .setTitle('📋 Catalogue — Choisir une catégorie')
                     .setDescription(`**${films.length}** film(s)/série(s) disponible(s)`)
-                    .setColor('#5865F2').setFooter(footer)],
-                components: [new MessageActionRow().addComponents(select)],
+                    .setColor('#5865F2').setFooter({ text: footer })],
+                components: [new ActionRowBuilder().addComponents(select)],
                 ephemeral: true
             });
         }
@@ -199,8 +199,8 @@ module.exports = {
             client.db.set(suggestKey, { ...suggestData, status: isAccept ? 'accepted' : 'refused', reviewedBy: interaction.user.id });
 
             const statusStr    = isAccept ? '✅ Acceptée' : '❌ Refusée';
-            const updatedEmbed = new Discord.MessageEmbed()
-                .setAuthor(`${suggestData.username}`, suggestData.avatar || undefined)
+            const updatedEmbed = new Discord.EmbedBuilder()
+                .setAuthor({ name: `${suggestData.username}`, iconURL: suggestData.avatar || undefined })
                 .setTitle(`💡 Suggestion — ${statusStr}`)
                 .setColor(isAccept ? '#57F287' : '#ED4245')
                 .setDescription(
@@ -219,7 +219,7 @@ module.exports = {
                 if (filmChanId) {
                     const filmChan = interaction.guild.channels.cache.get(filmChanId);
                     if (filmChan) {
-                        filmChan.send({ embeds: [new Discord.MessageEmbed()
+                        filmChan.send({ embeds: [new Discord.EmbedBuilder()
                             .setTitle(`🍿 ${suggestData.titre}`)
                             .setDescription(
                                 `✅ **Suggestion acceptée !**\n\n` +
@@ -227,7 +227,7 @@ module.exports = {
                                 (suggestData.desc ? `📝 **Description :** ${suggestData.desc}\n` : '') +
                                 `\n*Suggéré par <@${suggestData.userId}> — accepté par ${interaction.user}*`
                             )
-                            .setColor('#57F287').setFooter(footer).setTimestamp()
+                            .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
                         ]}).catch(() => {});
                     }
                 }
@@ -247,16 +247,16 @@ module.exports = {
             const regex   = new RegExp(titre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
             const resultat = films.find(f => regex.test(f.nom));
             if (!resultat) {
-                return interaction.reply({ embeds: [new Discord.MessageEmbed()
+                return interaction.reply({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('🍿 Aucun résultat')
                     .setDescription(`Aucun film trouvé pour **\`${titre}\`**`)
-                    .setColor('#ED4245').setFooter(footer)
+                    .setColor('#ED4245').setFooter({ text: footer })
                 ], ephemeral: true });
             }
 
             const embed = buildFilmEmbed(resultat, footer, client, guildId);
             const row   = resultat.contenu?.[0]?.lien
-                ? new MessageActionRow().addComponents(new MessageButton().setLabel('🍿 Regarder').setStyle('LINK').setURL(resultat.contenu[0].lien))
+                ? new ActionRowBuilder().addComponents(new ButtonBuilder().setLabel('🍿 Regarder').setStyle(Discord.ButtonStyle.Link).setURL(resultat.contenu[0].lien))
                 : null;
 
             await interaction.reply({ embeds: [embed], components: row ? [row] : [], ephemeral: true });
@@ -269,7 +269,7 @@ module.exports = {
                     const genres = getFilmGenres(resultat);
                     const cats   = getCategories(client, guildId);
                     const genre  = genres.map(g => cats.find(c => c.value === g)?.label || g).join(', ') || 'Non renseigné';
-                    logChan.send({ embeds: [new Discord.MessageEmbed()
+                    logChan.send({ embeds: [new Discord.EmbedBuilder()
                         .setTitle('🔎 Recherche — Résultat trouvé')
                         .setDescription(
                             `**Film :** ${resultat.nom}\n` +
@@ -277,7 +277,7 @@ module.exports = {
                             `**Recherché par :** ${interaction.user} (\`${interaction.user.tag}\`)\n` +
                             `**Terme de recherche :** \`${titre}\``
                         )
-                        .setColor('#5865F2').setFooter(footer).setTimestamp()
+                        .setColor('#5865F2').setFooter({ text: footer }).setTimestamp()
                     ]}).catch(() => {});
                 }
             }
@@ -299,8 +299,8 @@ module.exports = {
                 return interaction.reply({ content: `❌ Salon de suggestions introuvable (ID: \`${suggestChannelId}\`). Contactez un owner.`, ephemeral: true });
             }
 
-            const suggestEmbed = new Discord.MessageEmbed()
-                .setAuthor(`${interaction.user.tag}`, interaction.user.displayAvatarURL({ dynamic: true }))
+            const suggestEmbed = new Discord.EmbedBuilder()
+                .setAuthor({ name: `${interaction.user.tag}`, iconURL: interaction.user.displayAvatarURL({ dynamic: true }) })
                 .setTitle('💡 Nouvelle suggestion de film')
                 .setColor('#5865F2')
                 .setDescription(
@@ -309,11 +309,11 @@ module.exports = {
                     (desc ? `📝 **Description :** ${desc}` : '')
                 )
                 .setTimestamp()
-                .setFooter(footer);
+                .setFooter({ text: footer });
 
-            const actionRow = new MessageActionRow().addComponents(
-                new MessageButton().setCustomId('film_suggest_accept').setLabel('✅ Accepter').setStyle('SUCCESS'),
-                new MessageButton().setCustomId('film_suggest_refuse').setLabel('❌ Refuser').setStyle('DANGER'),
+            const actionRow = new ActionRowBuilder().addComponents(
+                new ButtonBuilder().setCustomId('film_suggest_accept').setLabel('✅ Accepter').setStyle(Discord.ButtonStyle.Success),
+                new ButtonBuilder().setCustomId('film_suggest_refuse').setLabel('❌ Refuser').setStyle(Discord.ButtonStyle.Danger),
             );
 
             const sentMsg = await logsChan.send({ embeds: [suggestEmbed], components: [actionRow] });
@@ -332,7 +332,7 @@ module.exports = {
         // ─────────────────────────────────────────────
         // SELECT MENU : Catalogue par catégorie
         // ─────────────────────────────────────────────
-        if (interaction.isSelectMenu() && interaction.customId === 'catalogue_cat_select') {
+        if (interaction.isStringSelectMenu() && interaction.customId === 'catalogue_cat_select') {
             const catValue   = interaction.values[0];
             const cats       = getCategories(client, guildId);
             const cat        = cats.find(c => c.value === catValue);
@@ -343,10 +343,10 @@ module.exports = {
 
             if (filmsInCat.length === 0) {
                 return interaction.update({
-                    embeds: [new Discord.MessageEmbed()
+                    embeds: [new Discord.EmbedBuilder()
                         .setTitle(cat?.label || catValue)
                         .setDescription('Aucun film dans cette catégorie.')
-                        .setColor('#ED4245').setFooter(footer)],
+                        .setColor('#ED4245').setFooter({ text: footer })],
                     components: []
                 });
             }
@@ -355,7 +355,7 @@ module.exports = {
             const pages = [];
             for (let i = 0; i < filmsInCat.length; i += ITEMS) pages.push(filmsInCat.slice(i, i + ITEMS));
 
-            const buildPage = (p) => new Discord.MessageEmbed()
+            const buildPage = (p) => new Discord.EmbedBuilder()
                 .setTitle(`${cat?.label || catValue} — ${filmsInCat.length} film(s)${pages.length > 1 ? ` (page ${p + 1}/${pages.length})` : ''}`)
                 .setDescription(pages[p].map((f, i) => {
                     const genres = getFilmGenres(f);
@@ -365,16 +365,16 @@ module.exports = {
                         : '';
                     return `**${p * ITEMS + i + 1}.** ${f.nom}${genreStr ? ` *(${genreStr})*` : ''}\n*${f.description || 'Aucune description'}*`;
                 }).join('\n\n'))
-                .setColor('#5865F2').setFooter(footer);
+                .setColor('#5865F2').setFooter({ text: footer });
 
             if (pages.length === 1) {
                 return interaction.update({ embeds: [buildPage(0)], components: [] });
             }
 
             let page = 0;
-            const buildNavRow = (p) => new MessageActionRow().addComponents(
-                new MessageButton().setCustomId('cat_prev').setLabel('◀').setStyle('SECONDARY').setDisabled(p === 0),
-                new MessageButton().setCustomId('cat_next').setLabel('▶').setStyle('SECONDARY').setDisabled(p >= pages.length - 1)
+            const buildNavRow = (p) => new ActionRowBuilder().addComponents(
+                new ButtonBuilder().setCustomId('cat_prev').setLabel('◀').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p === 0),
+                new ButtonBuilder().setCustomId('cat_next').setLabel('▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= pages.length - 1)
             );
 
             await interaction.update({ embeds: [buildPage(0)], components: [buildNavRow(0)] });

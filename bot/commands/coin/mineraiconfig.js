@@ -59,7 +59,7 @@ module.exports = {
         }
 
         if (sub === 'list') {
-            const embed = new Discord.MessageEmbed().setTitle('⛏️ Minerais configurés').setColor(color).setFooter(footer)
+            const embed = new Discord.EmbedBuilder().setTitle('⛏️ Minerais configurés').setColor(color).setFooter({ text: footer })
                 .setDescription(minerais.map(m => `${m.emoji} **${m.name}** — ${m.value} coins, chance: ${m.chance}/10`).join('\n'));
             return message.channel.send({ embeds: [embed] });
         }

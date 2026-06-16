@@ -44,10 +44,10 @@ module.exports = {
                         const lvlCh  = message.guild.channels.cache.get(levelUpChannel) || message.channel
                         const reward = client.db.get(`xp_level_reward_${curLvl}_${guildId}`) || 0
                         if (reward > 0) client.db.add(`coin_hand_${userId}_${guildId}`, reward)
-                        lvlCh.send({ embeds: [new Discord.MessageEmbed()
+                        lvlCh.send({ embeds: [new Discord.EmbedBuilder()
                             .setColor(color)
                             .setDescription(`🎉 ${message.author} vient de passer au niveau **${curLvl}** !${reward > 0 ? ` +${reward} ${coinEmoji}` : ''}`)
-                            .setFooter(footer)
+                            .setFooter({ text: footer })
                         ]}).catch(() => {})
                     }
                 }
@@ -86,19 +86,19 @@ module.exports = {
                 const isFilmCmd    = cmd.category === 'film' && !cmd.ownerOnly
 
                 if (isCoinCmd && coinChannels.length > 0 && !coinChannels.includes(message.channel.id)) {
-                    return message.channel.send({ embeds: [new Discord.MessageEmbed()
+                    return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                         .setColor('#F1C40F')
                         .setTitle('💰 Salon incorrect')
                         .setDescription(`Cette commande n'est disponible que dans les salons **Coin** configurés.\n\nDemandez à un owner de vous indiquer le bon salon.`)
-                        .setFooter(footer)
+                        .setFooter({ text: footer })
                     ]}).catch(() => {})
                 }
                 if (isFilmCmd && filmChannels.length > 0 && !filmChannels.includes(message.channel.id)) {
-                    return message.channel.send({ embeds: [new Discord.MessageEmbed()
+                    return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                         .setColor('#5865F2')
                         .setTitle('🎬 Salon incorrect')
                         .setDescription(`Cette commande n'est disponible que dans les salons **Film** configurés.\n\nUtilisez le panel film dans le bon salon.`)
-                        .setFooter(footer)
+                        .setFooter({ text: footer })
                     ]}).catch(() => {})
                 }
             }

@@ -28,14 +28,14 @@ module.exports = {
 
         await channel.permissionOverwrites.edit(message.guild.roles.everyone, { VIEW_CHANNEL: false });
 
-        const embed = new Discord.MessageEmbed()
-            .setColor(color).setFooter(footer)
+        const embed = new Discord.EmbedBuilder()
+            .setColor(color).setFooter({ text: footer })
             .setDescription(`✅ ${channel} est maintenant **invisible** pour tout le monde.\nFaites \`${prefix}unhide\` pour le rendre visible à nouveau.`)
             .setTimestamp();
         message.channel.send({ embeds: [embed] });
 
-        const logsEmbed = new Discord.MessageEmbed()
-            .setColor(color).setFooter(footer)
+        const logsEmbed = new Discord.EmbedBuilder()
+            .setColor(color).setFooter({ text: footer })
             .setDescription(`${message.author} a rendu ${channel} invisible`)
             .setTimestamp();
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [logsEmbed] });

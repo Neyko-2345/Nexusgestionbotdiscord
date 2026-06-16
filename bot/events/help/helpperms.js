@@ -3,7 +3,7 @@ const Discord = require('discord.js');
 module.exports = {
     name: 'interactionCreate',
     run: async (client, interaction) => {
-        if (!interaction.isSelectMenu()) return;
+        if (!interaction.isStringSelectMenu()) return;
         if (interaction.customId !== 'selecthelpperms') return;
 
         const color = client.db.get(`color_${interaction.guildId}`) || client.color;
@@ -39,10 +39,10 @@ module.exports = {
         if (current.length > 0) chunks.push(current);
         if (chunks.length === 0) chunks.push(['Aucune commande.']);
 
-        const pages = chunks.map((ch, i) => new Discord.MessageEmbed()
+        const pages = chunks.map((ch, i) => new Discord.EmbedBuilder()
             .setTitle(`${label}${chunks.length > 1 ? ` (${i + 1}/${chunks.length})` : ''}`)
             .setDescription(`*${cmds.length} commande(s) assignée(s)*\n\n${ch.join('\n\n')}`)
-            .setColor(color).setFooter(footer)
+            .setColor(color).setFooter({ text: footer })
         );
 
         interaction.update({ embeds: [pages[0]], components: [] });

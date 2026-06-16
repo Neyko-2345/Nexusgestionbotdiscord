@@ -53,7 +53,7 @@ for (const [id, member] of members) {
     }
 }
 
-    let Embed = new Discord.MessageEmbed()
+    let Embed = new Discord.EmbedBuilder()
     .setColor(color)
     .setTitle(`Statistiques vocales de ${message.guild.name}`)
     .setDescription(`

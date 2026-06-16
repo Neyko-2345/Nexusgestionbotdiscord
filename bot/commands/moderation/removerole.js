@@ -24,8 +24,8 @@ module.exports = {
 
         await member.roles.remove(role);
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor(color).setFooter(footer)
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor(color).setFooter({ text: footer })
             .setDescription(`✅ Rôle <@&${role.id}> retiré à ${member}.`)
             .setTimestamp()
         ]});

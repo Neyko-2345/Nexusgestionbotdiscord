@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageSelectMenu, MessageButton } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder } = require('discord.js');
 
 const SUPER_OWNER_ID = '594718632966357022';
 
@@ -15,8 +15,8 @@ module.exports = {
     ],
     run: async (client, message, args, color, prefix, footer) => {
         if (message.author.id !== SUPER_OWNER_ID) {
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
-                .setColor('#ED4245').setFooter(footer)
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#ED4245').setFooter({ text: footer })
                 .setDescription(`❌ Cette commande est réservée au propriétaire principal du bot.`)
             ]});
         }
@@ -37,12 +37,12 @@ module.exports = {
             { label: '🔄 RESET TOTAL (comme nouveau joueur)', value: 'full' },
         ];
 
-        const menu = new MessageSelectMenu().setCustomId('reset_select').setPlaceholder('Choisir ce à quoi réinitialiser...').addOptions(options);
-        const row  = new MessageActionRow().addComponents(menu);
+        const menu = new StringSelectMenuBuilder().setCustomId('reset_select').setPlaceholder('Choisir ce à quoi réinitialiser...').addOptions(options);
+        const row  = new ActionRowBuilder().addComponents(menu);
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle('🔄 Panel de Reset — Super Owner')
-            .setColor('#ED4245').setFooter(footer)
+            .setColor('#ED4245').setFooter({ text: footer })
             .setDescription(
                 `Cible : **${targetLabel}**\n\n` +
                 `⚠️ Action **irréversible**. Sélectionnez ce à réinitialiser, puis confirmez via formulaire.`
@@ -59,7 +59,7 @@ module.exports = {
             const modal = new Discord.Modal()
                 .setTitle('⚠️ Confirmer le Reset')
                 .setCustomId('reset_confirm_modal');
-            modal.addComponents(new MessageActionRow().addComponents(
+            modal.addComponents(new ActionRowBuilder().addComponents(
                 new Discord.TextInputComponent()
                     .setCustomId('reset_confirmation')
                     .setLabel('Tapez CONFIRMER pour valider')
@@ -76,8 +76,8 @@ module.exports = {
             const confirm = mi.fields.getTextInputValue('reset_confirmation').trim();
             if (confirm !== 'CONFIRMER') {
                 await msg.edit({ components: [] }).catch(() => {});
-                return mi.reply({ embeds: [new Discord.MessageEmbed()
-                    .setColor('#ED4245').setDescription(`❌ Confirmation incorrecte — réinitialisation annulée.`).setFooter(footer)
+                return mi.reply({ embeds: [new Discord.EmbedBuilder()
+                    .setColor('#ED4245').setDescription(`❌ Confirmation incorrecte — réinitialisation annulée.`).setFooter({ text: footer })
                 ], ephemeral: true });
             }
 
@@ -120,9 +120,9 @@ module.exports = {
             }
 
             await msg.edit({ components: [] }).catch(() => {});
-            await mi.reply({ embeds: [new Discord.MessageEmbed()
+            await mi.reply({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('✅ Réinitialisation effectuée')
-                .setColor('#57F287').setFooter(footer).setTimestamp()
+                .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
                 .setDescription(`Type : **${resetType}** | Cible : **${targetLabel}**`)
             ]});
         });

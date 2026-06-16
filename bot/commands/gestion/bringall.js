@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 const {bot} = require('../../structures/client'); 
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 module.exports = {
     name: "bringall",
@@ -38,7 +38,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         
     if (channelInput.type !== 'GUILD_VOICE') return;
 
-        const channels = message.guild.channels.cache.filter(ch => ch.id !== channelInput.id && ch.isText() && ch.members.size > 0)
+        const channels = message.guild.channels.cache.filter(ch => ch.id !== channelInput.id && ch.isTextBased() && ch.members.size > 0)
         for await(const [_, channel] of channels)
             for await(const [_, member] of channel.members) {
                 await member.voice.setChannel(channelInput, `Bringall by ${message.author.tag}`).catch(() => {

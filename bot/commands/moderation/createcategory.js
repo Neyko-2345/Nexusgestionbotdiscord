@@ -22,8 +22,8 @@ module.exports = {
 
         const cat = await message.guild.channels.create(name, { type: 'GUILD_CATEGORY', reason: `Créé par ${message.author.tag}` });
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor(color).setFooter(footer)
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor(color).setFooter({ text: footer })
             .setDescription(`✅ Catégorie **${cat.name}** créée avec succès.`)
             .setTimestamp()
         ]});

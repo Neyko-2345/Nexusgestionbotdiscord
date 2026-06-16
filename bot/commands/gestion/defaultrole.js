@@ -68,13 +68,13 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             }
 
             if (roles.length > 0) {
-                let Embed = new Discord.MessageEmbed()
+                let Embed = new Discord.EmbedBuilder()
                     .setColor(color)
                     .setTitle(`Join roles`)
                     .setDescription(`Il y a actuellement **${roles.length}** joinrole
 
 ${roles.length <= 0 ? "Aucun" : roles.map(ru => `<@&${ru}>`).join("\n")}`)
-                    .setFooter(footer)
+                    .setFooter({ text: footer })
                 message.channel.send({ embeds: [Embed] })
             }
         }

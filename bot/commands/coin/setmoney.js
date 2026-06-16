@@ -22,8 +22,8 @@ module.exports = {
         const dbKey = monnaie === 'coin' ? `coin_hand_${target.id}_${guildId}` : `coin_${monnaie}_${target.id}_${guildId}`;
         client.db.set(dbKey, amount);
 
-        message.channel.send({ embeds: [new Discord.MessageEmbed()
-            .setColor('#5865F2').setFooter(footer).setTimestamp()
+        message.channel.send({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#5865F2').setFooter({ text: footer }).setTimestamp()
             .setDescription(`✅ Solde de ${target} fixé à **${amount}** ${monnaie}.`)
         ]});
     }

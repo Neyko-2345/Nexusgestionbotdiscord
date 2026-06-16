@@ -32,7 +32,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
     let banlist = await (await message.guild.bans.fetch()).map(u => `${u.user.tag} : \`${u.reason || 'Aucune raison'}\``).join('\n');
     if (banlist.length < 0) return message.channel.send(`Aucun utilisateur banni.`);
 
-    let embed = new Discord.MessageEmbed()
+    let embed = new Discord.EmbedBuilder()
     .setColor(color)
     .setTitle(`Liste des utilisateurs bannis`)
     .setDescription(`Il y a ${await (await message.guild.bans.fetch()).size} utilisateur(s) banni(s).

@@ -20,8 +20,8 @@ module.exports = {
         client.db.subtract(`coin_hand_${userId}_${guildId}`, amount);
         teams[idx].bank = (teams[idx].bank || 0) + amount;
         client.db.set(`teams_${guildId}`, teams);
-        message.reply({ embeds: [new Discord.MessageEmbed()
-            .setColor('#F1C40F').setFooter(footer).setTimestamp()
+        message.reply({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
             .setDescription(`✅ Vous avez déposé **${amount} ${coinEmoji}** dans la banque de la team **${teams[idx].name}**.\nBanque de la team : **${teams[idx].bank} ${coinEmoji}**`)
         ]});
     }

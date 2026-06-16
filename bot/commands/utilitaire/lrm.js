@@ -40,11 +40,11 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        let members = role.members.map(m=>m.user).join("\n");
        let count = role.members.size;
 
-       let embed = new Discord.MessageEmbed()
+       let embed = new Discord.EmbedBuilder()
        .setTitle("Liste des membres du rôle")
        .setDescription(`**Il y a ${count} personnes possédant le rôle ${role}**\n\n${members}`)
        .setColor(color)
-       .setFooter(`${footer}`);
+       .setFooter({ text: `${footer}` });
 
        message.channel.send({embeds : [embed]}); 
     }

@@ -41,7 +41,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             });
             if (!res.ok) return message.channel.send(`Cet utilisateur n'existe pas ou est introuvable.`);
             const uzer = await res.json();
-            let Embed = new Discord.MessageEmbed()
+            let Embed = new Discord.EmbedBuilder()
             .setTitle(`Informations sur ${uzer.username}`)      
             .setDescription(`**${uzer.username}#${uzer.discriminator}**
 **Pseudo:** ${uzer.username}
@@ -49,7 +49,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 **ID:** ${uzer.id}
 `)
             .setColor(color)
-            .setFooter(footer)
+            .setFooter({ text: footer })
             .setThumbnail(`https://cdn.discordapp.com/avatars/${uzer.id}/${uzer.avatar}.webp?size=1024`)
             .setTimestamp();
             message.channel.send({ embeds: [Embed] });

@@ -1,5 +1,5 @@
 const Discord = require('discord.js');
-const { MessageActionRow, MessageSelectMenu } = require('discord.js');
+const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 const ALL_CATEGORIES = [
     { key: 'antiraid',    label: '🛡️ Anti-Raid',     cats: ['antiraid'] },
@@ -26,29 +26,29 @@ module.exports = {
             || client.db.get(`owner_${message.author.id}`) === true;
 
         if (!isOwner) return message.channel.send({ embeds: [
-            new Discord.MessageEmbed()
+            new Discord.EmbedBuilder()
                 .setColor('#e74c3c')
                 .setDescription(`❌ Cette commande est réservée aux **owners** du bot.`)
-                .setFooter(footer)
+                .setFooter({ text: footer })
         ]});
 
         const guildId = message.guild.id;
 
-        const row = new MessageActionRow().addComponents(
-            new MessageSelectMenu()
+        const row = new ActionRowBuilder().addComponents(
+            new StringSelectMenuBuilder()
                 .setCustomId('helpall_cat_select')
                 .setPlaceholder('Sélectionner une catégorie...')
                 .addOptions(ALL_CATEGORIES.map(c => ({ label: c.label, value: c.key })))
         );
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle('📖 NΞXUS — Aide complète (Owners)')
             .setDescription(
                 `Sélectionnez une catégorie pour voir toutes les commandes avec leur description.\n\n` +
                 ALL_CATEGORIES.map(c => `**${c.label}**`).join('\n') +
                 `\n\n*\`${prefix}helpall\` — commandes et descriptions complètes*`
             )
-            .setColor(color).setFooter(footer);
+            .setColor(color).setFooter({ text: footer });
 
         const msg = await message.channel.send({ embeds: [embed], components: [row] });
         client.db.set(`helpall_author_${guildId}_${msg.id}`, message.author.id);

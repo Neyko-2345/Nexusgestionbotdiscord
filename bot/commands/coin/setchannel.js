@@ -19,9 +19,9 @@ module.exports = {
                 const chId = client.db.get(`special_channel_${t}_${guildId}`);
                 return `**${t}** — ${chId ? `<#${chId}>` : 'non configuré'}`;
             });
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('📺 Salons spéciaux')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription(lines.join('\n'))
             ]});
         }

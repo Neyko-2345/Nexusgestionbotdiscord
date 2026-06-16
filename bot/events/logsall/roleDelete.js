@@ -6,10 +6,10 @@ module.exports = {
         if (!chanId) return;
         const chan = role.guild.channels.cache.get(chanId);
         if (!chan) return;
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle(`🗑️ Rôle supprimé`)
             .setDescription(`**Nom :** ${role.name}\n**ID :** \`${role.id}\``)
-            .setColor('#ED4245').setTimestamp().setFooter(client.footer);
+            .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer });
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

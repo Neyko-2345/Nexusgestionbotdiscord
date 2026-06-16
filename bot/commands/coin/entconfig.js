@@ -36,9 +36,9 @@ module.exports = {
         const sub       = args[0];
 
         if (!sub) {
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('⚙️ EntConfig — Options disponibles')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription(module.exports.usage.map(u => `\`${prefix}${u}\``).join('\n'))
             ]});
         }
@@ -64,9 +64,9 @@ module.exports = {
 
         if (sub === 'listemployees') {
             const employees = client.db.get(`ent_employees_${guildId}`) || [];
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('👥 Employés configurés')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription(employees.length > 0
                     ? employees.map(e => `\`${e.id}\` **${e.name}** — ${e.price} ${coinEmoji} | +${e.gain}/h | Salaire: ${e.salary}/j | Durée: ${e.duration}j`).join('\n')
                     : 'Aucun employé.')
@@ -93,9 +93,9 @@ module.exports = {
 
         if (sub === 'listcoffre') {
             const coffres = client.db.get(`ent_coffre_config_${guildId}`) || [];
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🏦 Coffres configurés')
-                .setColor(color).setFooter(footer)
+                .setColor(color).setFooter({ text: footer })
                 .setDescription(coffres.length > 0
                     ? coffres.map(c => `**Rank ${c.rank}** — Capacité: ${c.capacity} ${coinEmoji} | Prix: ${c.price} ${coinEmoji}`).join('\n')
                     : 'Aucun coffre.')

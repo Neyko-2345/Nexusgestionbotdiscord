@@ -27,17 +27,15 @@ module.exports = {
         if (!sub || sub === 'list') {
             const shopItems  = client.db.get(`shop_items_${guildId}`)      || [];
             const cshopItems = client.db.get(`convertshop_items_${guildId}`) || [];
-            return message.channel.send({ embeds: [new Discord.MessageEmbed()
+            return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🛒 Items configurés')
-                .setColor(color).setFooter(footer)
-                .addField(`Shop Normal (${shopItems.length})`,
-                    shopItems.length > 0
+                .setColor(color).setFooter({ text: footer })
+                .addFields({ name: `Shop Normal (${shopItems.length})`, value: shopItems.length > 0
                         ? shopItems.map(i => `\`${i.id}\` **${i.name}** — ${i.price} ${coinEmoji}`).join('\n')
-                        : 'Vide', false)
-                .addField(`ConvertShop ✨ (${cshopItems.length})`,
-                    cshopItems.length > 0
+                        : 'Vide', inline: false })
+                .addFields({ name: `ConvertShop ✨ (${cshopItems.length})`, value: cshopItems.length > 0
                         ? cshopItems.map(i => `\`${i.id}\` **${i.name}** — ${i.price} ✨`).join('\n')
-                        : 'Vide', false)
+                        : 'Vide', inline: false })
             ]});
         }
 

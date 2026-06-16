@@ -20,7 +20,7 @@ module.exports = {
             { name: 'Élite',  cost: 500, power: 10 },
         ];
 
-        const embed = new Discord.MessageEmbed()
+        const embed = new Discord.EmbedBuilder()
             .setTitle(`⚔️ Armée — ${team.name}`)
             .setDescription(
                 `**Troupes actuelles : ${team.army || 0}**\n` +
@@ -29,7 +29,7 @@ module.exports = {
                 armyRanks.map(r => `${r.name} — ${r.cost} ${coinEmoji}/troupe — Puissance: ${r.power}`).join('\n') +
                 `\n\nPour recruter : \`${client.db.get(`prefix_${guildId}`) || '&'}tbuy army <type> <nb>\``
             )
-            .setColor('#F1C40F').setFooter(footer).setTimestamp();
+            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
         message.channel.send({ embeds: [embed] });
     }
 };
