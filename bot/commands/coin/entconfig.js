@@ -1,5 +1,14 @@
 const Discord = require('discord.js');
 
+const COFFRE_LEVELS_DEFAULT = [
+    { rank: 1, capacity: 5000,   price: 0,     image: 'https://i.postimg.cc/rwFHZ99J/niveau1.png' },
+    { rank: 2, capacity: 7500,   price: 1000,  image: 'https://i.postimg.cc/25gX6NfN/niveau3.png' },
+    { rank: 3, capacity: 10000,  price: 2500,  image: 'https://i.postimg.cc/cCS9R7Hm/niveau10.png' },
+    { rank: 4, capacity: 25000,  price: 5000,  image: 'https://i.postimg.cc/DfrY2Njs/niveau11.png' },
+    { rank: 5, capacity: 50000,  price: 10000, image: 'https://i.postimg.cc/PrdVNM0G/niveau12.png' },
+    { rank: 6, capacity: 200000, price: 20000, image: 'https://i.postimg.cc/Yq8nFWwS/niveau15.png' },
+];
+
 module.exports = {
     name: "entconfig",
     aliases: ["entrepriseconfig", "configent"],
@@ -67,12 +76,8 @@ module.exports = {
         if (sub === 'addcoffre') {
             const [, capacite, prix] = args;
             if (!capacite || !prix) return message.reply(`Usage : \`${prefix}entconfig addcoffre <capacite> <prix>\``);
-            const coffres = client.db.get(`ent_coffre_config_${guildId}`) || [
-                { rank: 1, capacity: 5000,   price: 0     },
-                { rank: 2, capacity: 20000,  price: 2000  },
-                { rank: 3, capacity: 100000, price: 10000 },
-            ];
-            coffres.push({ capacity: parseInt(capacite), price: parseInt(prix) });
+            const coffres = client.db.get(`ent_coffre_config_${guildId}`) || JSON.parse(JSON.stringify(COFFRE_LEVELS_DEFAULT));
+            coffres.push({ capacity: parseInt(capacite), price: parseInt(prix), image: null });
             coffres.sort((a, b) => a.price - b.price);
             coffres.forEach((c, i) => c.rank = i + 1);
             client.db.set(`ent_coffre_config_${guildId}`, coffres);

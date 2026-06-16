@@ -132,10 +132,14 @@ module.exports = {
             const bar  = Math.round((coffre / maxCap) * 10);
             const barStr = `${'▓'.repeat(bar)}${'░'.repeat(10 - bar)} ${Math.round((coffre / maxCap) * 100)}%`;
 
+            // Fallback image: cherche dans COFFRE_LEVELS si la config custom n'a pas d'image
+            const imageUrl = curData.image
+                || (COFFRE_LEVELS.find(c => c.rank === curRank) || {}).image
+                || null;
+
             const embed = new Discord.MessageEmbed()
                 .setTitle(`🏦 Coffre — ${entData.name || 'Entreprise'}`)
                 .setColor('#F1C40F').setFooter(footer).setTimestamp()
-                .setImage(curData.image)
                 .setDescription(
                     `**Niveau ${curRank}/6**\n` +
                     `${coffre.toLocaleString()} / ${maxCap.toLocaleString()} ${coinEmoji}\n\n` +
@@ -144,6 +148,7 @@ module.exports = {
                         ? `⬆️ Prochain niveau (Rank ${nextData.rank}) : **${nextData.capacity.toLocaleString()} ${coinEmoji}** — Coût : **${nextData.price.toLocaleString()} ${coinEmoji}**`
                         : `✅ Coffre au **niveau maximum** !`)
                 );
+            if (imageUrl) embed.setImage(imageUrl);
             return embed;
         };
 
