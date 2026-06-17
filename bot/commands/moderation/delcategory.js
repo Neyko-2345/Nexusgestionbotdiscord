@@ -26,7 +26,7 @@ module.exports = {
         await cat.delete(`Supprimé par ${message.author.tag}`);
 
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor(color).setFooter({ text: footer })
+            .setColor(color)
             .setDescription(`✅ Catégorie **${catName}** supprimée.`)
             .setTimestamp()
         ]});

@@ -46,7 +46,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        .addFields({ name: `Humains (${count})`, value: `${admins}` })
        .addFields({ name: `Bots (${countbot})`, value: `${adminsbot}` })
        .setColor(color)
-       .setFooter({ text: `${footer}` });
+       ;
 
        message.channel.send({embeds : [embed]}); 
     }

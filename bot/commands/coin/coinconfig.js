@@ -71,7 +71,7 @@ module.exports = {
 
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('⚙️ Coinconfig — Configuration Globale')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .addFields({ name: '💰 Daily', value: `Montant : **${dailyAmt} ${coinEmoji}** | Cooldown : **${dailyCd}h**`, inline: true })
                 .addFields({ name: '💼 Work', value: `**${workMin}–${workMax} ${coinEmoji}** | Cooldown : **${workCd}min**`, inline: true })
                 .addFields({ name: '🦹 Rob', value: `Succès : **${robSuccess}%** | Cooldown : **${robCd}min** | Amende : **${robFineMin}–${robFineMax} ${coinEmoji}**`, inline: false })
@@ -88,7 +88,7 @@ module.exports = {
         if (sub === 'help') {
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('⚙️ Coinconfig — Toutes les commandes')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(module.exports.usage.map(u => `\`${prefix}${u}\``).join('\n'))
             ]});
         }
@@ -166,7 +166,7 @@ module.exports = {
             const fMax = client.db.get(`rob_fine_max_${guildId}`) || 70;
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🦹 Config Rob')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(
                     `Succès : **${robSuccess}%**\nCooldown : **${robCd}min**\nAmende échec : **${fMin}–${fMax} ${coinEmoji}**\n\n` +
                     `\`${prefix}coinconfig rob success <0-100>\`\n\`${prefix}coinconfig rob cooldown <minutes>\`\n\`${prefix}coinconfig rob fine <min> <max>\``
@@ -261,7 +261,7 @@ module.exports = {
             const lvlLines = Object.entries(levels).sort((a,b)=>parseInt(a)-parseInt(b)).map(([l,x]) => `Niv. **${l}** → ${x} XP`).join('\n');
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🌟 Config XP')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(
                     `Gain par message : **0–${gainMsg}** XP\nSalon level up : ${lvlCh ? `<#${lvlCh}>` : 'actuel'}\n\n${lvlLines}\n\n` +
                     `\`${prefix}coinconfig xp level <niveau> <xp_requis>\`\n\`${prefix}coinconfig xp gain <max_par_message>\``
@@ -307,7 +307,7 @@ module.exports = {
             }
             if (action === 'list') {
                 return message.channel.send({ embeds: [new Discord.EmbedBuilder()
-                    .setTitle('🛒 Articles du shop').setColor(color).setFooter({ text: footer })
+                    .setTitle('🛒 Articles du shop').setColor(color)
                     .setDescription(shopItems.length > 0
                         ? shopItems.map(i => `${i.emoji} **${i.name}** — ${i.price} ${coinEmoji}\n*${i.description}*`).join('\n\n')
                         : 'Aucun article.')
@@ -383,7 +383,7 @@ module.exports = {
 
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🌿 Config Illégal')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(
                     `🌱 **Cultivateur** — Niveau XP requis : **${cultLvl}**\n` +
                     `🧹 **Blanchisseur** — Niveau XP requis : **${blanchLvl}**\n` +

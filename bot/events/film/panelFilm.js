@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 const DEFAULT_CATS = [
@@ -71,8 +72,7 @@ function buildFilmEmbed(film, footer, client, guildId) {
 
     const embed = new Discord.EmbedBuilder()
         .setTitle(title)
-        .setColor(color)
-        .setFooter({ text: footer });
+        .setColor(color);
 
     if (cfg.description) {
         embed.setDescription(applyTemplate(cfg.description, templateVars));
@@ -166,14 +166,14 @@ module.exports = {
                     return { label: `${c.label} (${count})`, value: c.value };
                 }));
 
-            return interaction.reply({
+            return interaction.reply(v2({
                 embeds: [new Discord.EmbedBuilder()
                     .setTitle('📋 Catalogue — Choisir une catégorie')
                     .setDescription(`**${films.length}** film(s)/série(s) disponible(s)`)
-                    .setColor('#5865F2').setFooter({ text: footer })],
+                    .setColor('#5865F2')],
                 components: [new ActionRowBuilder().addComponents(select)],
                 ephemeral: true
-            });
+            }));
         }
 
         // ─────────────────────────────────────────────
@@ -211,7 +211,7 @@ module.exports = {
                 )
                 .setTimestamp();
 
-            await interaction.update({ embeds: [updatedEmbed], components: [] });
+            await interaction.update(v2({ embeds: [updatedEmbed], components: [] }));
 
             if (isAccept) {
                 const filmChannels = client.db.get(`film_channels_${guildId}`) || [];
@@ -227,7 +227,7 @@ module.exports = {
                                 (suggestData.desc ? `📝 **Description :** ${suggestData.desc}\n` : '') +
                                 `\n*Suggéré par <@${suggestData.userId}> — accepté par ${interaction.user}*`
                             )
-                            .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
+                            .setColor('#57F287').setTimestamp()
                         ]}).catch(() => {});
                     }
                 }
@@ -250,7 +250,7 @@ module.exports = {
                 return interaction.reply({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('🍿 Aucun résultat')
                     .setDescription(`Aucun film trouvé pour **\`${titre}\`**`)
-                    .setColor('#ED4245').setFooter({ text: footer })
+                    .setColor('#ED4245')
                 ], ephemeral: true });
             }
 
@@ -259,7 +259,7 @@ module.exports = {
                 ? new ActionRowBuilder().addComponents(new ButtonBuilder().setLabel('🍿 Regarder').setStyle(Discord.ButtonStyle.Link).setURL(resultat.contenu[0].lien))
                 : null;
 
-            await interaction.reply({ embeds: [embed], components: row ? [row] : [], ephemeral: true });
+            await interaction.reply(v2({ embeds: [embed], components: row ? [row] : [], ephemeral: true }));
 
             // Log de la recherche (si configuré)
             const logRecherches = client.db.get(`logs.recherches_${guildId}`);
@@ -277,7 +277,7 @@ module.exports = {
                             `**Recherché par :** ${interaction.user} (\`${interaction.user.tag}\`)\n` +
                             `**Terme de recherche :** \`${titre}\``
                         )
-                        .setColor('#5865F2').setFooter({ text: footer }).setTimestamp()
+                        .setColor('#5865F2').setTimestamp()
                     ]}).catch(() => {});
                 }
             }
@@ -308,15 +308,14 @@ module.exports = {
                     `✏️ **Genre :** ${genre}\n` +
                     (desc ? `📝 **Description :** ${desc}` : '')
                 )
-                .setTimestamp()
-                .setFooter({ text: footer });
+                .setTimestamp();
 
             const actionRow = new ActionRowBuilder().addComponents(
                 new ButtonBuilder().setCustomId('film_suggest_accept').setLabel('✅ Accepter').setStyle(Discord.ButtonStyle.Success),
                 new ButtonBuilder().setCustomId('film_suggest_refuse').setLabel('❌ Refuser').setStyle(Discord.ButtonStyle.Danger),
             );
 
-            const sentMsg = await logsChan.send({ embeds: [suggestEmbed], components: [actionRow] });
+            const sentMsg = await logsChan.send(v2({ embeds: [suggestEmbed], components: [actionRow] }));
 
             client.db.set(`film_suggest_${sentMsg.id}_${guildId}`, {
                 titre, genre, desc,
@@ -342,13 +341,13 @@ module.exports = {
             const filmsInCat = films.filter(f => getFilmGenres(f).includes(catValue));
 
             if (filmsInCat.length === 0) {
-                return interaction.update({
+                return interaction.update(v2({
                     embeds: [new Discord.EmbedBuilder()
                         .setTitle(cat?.label || catValue)
                         .setDescription('Aucun film dans cette catégorie.')
-                        .setColor('#ED4245').setFooter({ text: footer })],
+                        .setColor('#ED4245')],
                     components: []
-                });
+                }));
             }
 
             const ITEMS = 10;
@@ -365,10 +364,10 @@ module.exports = {
                         : '';
                     return `**${p * ITEMS + i + 1}.** ${f.nom}${genreStr ? ` *(${genreStr})*` : ''}\n*${f.description || 'Aucune description'}*`;
                 }).join('\n\n'))
-                .setColor('#5865F2').setFooter({ text: footer });
+                .setColor('#5865F2');
 
             if (pages.length === 1) {
-                return interaction.update({ embeds: [buildPage(0)], components: [] });
+                return interaction.update(v2({ embeds: [buildPage(0)], components: [] }));
             }
 
             let page = 0;
@@ -377,14 +376,14 @@ module.exports = {
                 new ButtonBuilder().setCustomId('cat_next').setLabel('▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= pages.length - 1)
             );
 
-            await interaction.update({ embeds: [buildPage(0)], components: [buildNavRow(0)] });
+            await interaction.update(v2({ embeds: [buildPage(0)], components: [buildNavRow(0)] }));
 
             const col = interaction.message.createMessageComponentCollector({ time: 60000 });
             col.on('collect', async i => {
                 if (i.user.id !== interaction.user.id) return i.reply({ content: 'Ce menu ne vous appartient pas.', ephemeral: true });
                 if (i.customId === 'cat_prev') page = Math.max(0, page - 1);
                 if (i.customId === 'cat_next') page = Math.min(pages.length - 1, page + 1);
-                await i.update({ embeds: [buildPage(page)], components: [buildNavRow(page)] });
+                await i.update(v2({ embeds: [buildPage(page)], components: [buildNavRow(page)] }));
             });
             col.on('end', () => interaction.message.edit({ components: [] }).catch(() => {}));
         }

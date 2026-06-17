@@ -47,7 +47,6 @@ module.exports = {
         .addFields({ name: "Permission 5", value: perm_5.length > 0 ? perm_5.map(r => `<@&${r}>`).join("\n") : "Aucune" })
         .addFields({ name: "Permission ticket", value: perm_ticket.length > 0 ? perm_ticket.map(r => `<@&${r}>`).join("\n") : "Aucune" })
         .addFields({ name: "Permission giveaway", value: perm_giveaway.length > 0 ? perm_giveaway.map(r => `<@&${r}>`).join("\n") : "Aucune" })
-        .setFooter({ text: footer })
 
 
         message.channel.send({embeds : [embed]});

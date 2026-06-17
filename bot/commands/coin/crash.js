@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
@@ -33,13 +34,13 @@ module.exports = {
                 `Potentiel : **${Math.floor(amount * multiplier)} ${coinEmoji}**\n\n` +
                 `Appuyez sur **Cash Out** avant que ça crash !`
             )
-            .setColor('#FEE75C').setFooter({ text: footer });
+            .setColor('#FEE75C');
 
         const buildRow = () => new ActionRowBuilder().addComponents(
             new ButtonBuilder().setCustomId('crash_cashout').setLabel(`💰 Cash Out (x${multiplier.toFixed(2)})`).setStyle(Discord.ButtonStyle.Success)
         );
 
-        const msg = await message.channel.send({ embeds: [buildEmbed()], components: [buildRow()] });
+        const msg = await message.channel.send(v2({ embeds: [buildEmbed()], components: [buildRow()] }));
         const col = msg.createMessageComponentCollector({ time: 30000 });
 
         const interval = setInterval(async () => {
@@ -51,13 +52,13 @@ module.exports = {
                 col.stop();
                 client.db.subtract(`coin_hand_${userId}_${guildId}`, Math.min(amount, client.db.get(`coin_hand_${userId}_${guildId}`) || 0));
                 const newTotal = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
-                msg.edit({ embeds: [new Discord.EmbedBuilder()
+                msg.edit(v2({ embeds: [new Discord.EmbedBuilder()
                     .setTitle(`💥 CRASH à x${crashAt} !`)
                     .setDescription(`Le jeu a crashé à **x${crashAt}** !\n\nVous avez perdu **${amount} ${coinEmoji}**.\nEn main : **${newTotal} ${coinEmoji}**`)
-                    .setColor('#ED4245').setFooter({ text: footer }).setTimestamp()
-                ], components: [] }).catch(() => {});
+                    .setColor('#ED4245').setTimestamp()
+                ], components: [] })).catch(() => {});
             } else {
-                msg.edit({ embeds: [buildEmbed()], components: [buildRow()] }).catch(() => {});
+                msg.edit(v2({ embeds: [buildEmbed()], components: [buildRow()] })).catch(() => {});
             }
         }, 1500);
 
@@ -71,15 +72,15 @@ module.exports = {
             const net      = gain - amount;
             client.db.add(`coin_hand_${userId}_${guildId}`, net);
             const newTotal = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
-            await i.update({ embeds: [new Discord.EmbedBuilder()
+            await i.update(v2({ embeds: [new Discord.EmbedBuilder()
                 .setTitle(`✅ Cash Out à x${multiplier.toFixed(2)} !`)
                 .setDescription(
                     `Vous avez cashé à **x${multiplier.toFixed(2)}** !\n` +
                     `+**${net} ${coinEmoji}** → En main : **${newTotal} ${coinEmoji}**\n` +
                     `*(Le jeu aurait crashé à x${crashAt})*`
                 )
-                .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
-            ], components: [] });
+                .setColor('#57F287').setTimestamp()
+            ], components: [] }));
         });
         col.on('end', () => { clearInterval(interval); if (!crashed && !cashedOut) msg.edit({ components: [] }).catch(() => {}); });
     }

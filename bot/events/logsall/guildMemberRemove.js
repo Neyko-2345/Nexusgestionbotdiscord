@@ -12,7 +12,7 @@ module.exports = {
             .setTitle(`📤 Membre parti`)
             .setDescription(`${member.user} (\`${member.user.id}\`) a quitté le serveur`)
             .addFields({ name: 'Membres total', value: `${guild.memberCount}`, inline: true })
-            .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer });
+            .setColor('#ED4245').setTimestamp();
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

@@ -44,7 +44,7 @@ module.exports = {
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
             .setTitle('🏆 Top 10 — Plus riches du serveur')
             .setDescription(lines.length > 0 ? lines.join('\n') : 'Aucune donnée disponible.')
-            .setColor('#FEE75C').setFooter({ text: footer }).setTimestamp()
+            .setColor('#FEE75C').setTimestamp()
         ]});
     }
 };

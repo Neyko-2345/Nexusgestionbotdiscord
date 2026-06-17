@@ -29,7 +29,7 @@ module.exports = {
 
         const embed = new Discord.EmbedBuilder()
             .setTitle(`⚔️ Team — ${team.name}`)
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .setColor('#F1C40F').setTimestamp()
             .addFields({ name: 'ID', value: `\`${team.id}\``, inline: true })
             .addFields({ name: 'Réputation', value: `⭐ ${team.rep   || 0}`, inline: true })
             .addFields({ name: 'Banque', value: `💰 ${team.bank  || 0} ${coinEmoji}`, inline: true })

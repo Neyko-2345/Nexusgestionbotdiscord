@@ -1,0 +1,32 @@
+D'abord une grosse modif, je veut que tu supprime le footer ".gg/n2xus" sur chaque embed envoyer par le bot ou il est présent oublie aucun embed.
+
+
+
+Maintenant place au plus gros et immortant maintenant que le bot est en discord.js v14, je veux que tu utilises Components V2 donc que tu l'ajoute le creer etc ou un autre truc si c'est se que il faut mais je pense que c'est Component V2 , pour réorganiser visuellement les messages qui contiennent des embeds ET des boutons les place dans les embed et ajouter des trais de separation disponible avec component v2 normalement etc etc pause moi des question si tu en a besoin etc etc . 
+
+OBJECTIF :
+Pour CHAQUE commande/event ou autre du bot qui envoie un embed accompagné d'un ou plusieurs boutons (ActionRow), transforme le message pour utiliser Components V2 (ContainerBuilder) afin que les boutons soient visuellement intégrés dans le même bloc que l'embed, avec un séparateur juste avant les boutons.
+
+RÈGLES STRICTES :
+- NE CHANGE PAS le label des boutons
+- NE CHANGE PAS la couleur/style des boutons (ButtonStyle)
+- NE CHANGE PAS le customId des boutons
+- NE CHANGE PAS la logique des interactions (collectors, interactionCreate, etc.)
+- NE CHANGE PAS le contenu texte des embeds (titre, description, fields, footer, image, couleur)
+- NE SUPPRIME aucune fonctionnalité existante
+
+CE QUI CHANGE UNIQUEMENT :
+- La structure du message : embed + ActionRow séparés → ContainerBuilder avec le contenu de l'embed converti en TextDisplayBuilder/components + SeparatorBuilder + boutons à la fin
+- Ordre dans le container : contenu de l'embed en haut → séparateur (SeparatorSpacingSize.Large) → boutons → footer si présent
+- Ajouter le flag obligatoire : flags: MessageFlags.IsComponentsV2 sur chaque message concerné
+
+POUR CHAQUE FICHIER MODIFIÉ :
+1. Identifie d'abord tous les endroits où un embed est envoyé AVEC des boutons
+2. Convertis uniquement ceux-là (laisse les embeds sans boutons en EmbedBuilder classique)
+3. Vérifie que le message modifié compile et que la logique d'interaction (bouton cliqué → action) fonctionne toujours
+
+À LA FIN :
+- Donne-moi la liste de tous les fichiers modifiés
+- Donne-moi la liste des commandes à tester en priorité pour bien voir que tu a pas fait n'importe quoi 
+- Confirme qu'aucun collector / interactionCreate n'a été modifié dans sa logique
+- Verifie que il y a aucun probleme tu a bien respecter toute les regles aucun bug etc . 

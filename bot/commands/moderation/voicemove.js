@@ -51,7 +51,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
         .setDescription(`${message.author} a déplacé ${user} du channel vocal (${userVoiceChannel}) vers le channel vocal (${channel})`)
         .setTimestamp({ format: "DD/MM/YYYY - HH:mm:ss" })
-        .setFooter({ text: footer })
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
 
     }

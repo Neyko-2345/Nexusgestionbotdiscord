@@ -24,7 +24,7 @@ module.exports = {
             .setAuthor({ name: `${member.user.tag}`, iconURL: member.user.displayAvatarURL() })
             .setTitle(`🎤 Activité vocale`)
             .setDescription(action)
-            .setColor('#5865F2').setTimestamp().setFooter({ text: client.footer });
+            .setColor('#5865F2').setTimestamp();
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

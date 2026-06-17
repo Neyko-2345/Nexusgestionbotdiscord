@@ -48,7 +48,6 @@ module.exports = {
         .setDescription(`${executor} a tenté d'ajouter un bot sur le serveur nommé \`${member.user.tag}\`
 Il a été sanctionné d'un \`${sanction || "derank"}\``)
         .setTimestamp()
-        .setFooter({ text: client.footer })
         .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
 
         let pingraid = client.db.get(`pingraid_${guild.id}`)

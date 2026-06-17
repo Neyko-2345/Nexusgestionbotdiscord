@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const STYLE_MAP = {
@@ -27,14 +28,14 @@ module.exports = {
             || client.config.buyers.includes(message.author.id)
             || client.db.get(`owner_${message.author.id}`) === true;
         if (!isOwner) return message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#ED4245').setFooter({ text: footer })
+            .setColor('#ED4245')
             .setDescription('❌ Seuls les owners peuvent afficher le panel films.')
         ]});
 
         const filmChannels = client.db.get(`film_channels_${guildId}`) || [];
         if (filmChannels.length > 0 && !filmChannels.includes(message.channel.id)) {
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#5865F2').setFooter({ text: footer })
+                .setColor('#5865F2')
                 .setTitle('🎬 Salon incorrect')
                 .setDescription(`La commande \`${prefix}panel\` ne peut s'utiliser que dans le salon Film configuré.`)
             ]});
@@ -82,13 +83,6 @@ module.exports = {
 
         if (panelTitle) embed.setTitle(panelTitle);
 
-        // Footer : supprimé si false, sinon défaut ou valeur custom
-        if (panelCfg.footer !== false) {
-            const footerText = panelCfg.footer || footer;
-            const footerIcon = panelCfg.footer_icon === false ? null : (panelCfg.footer_icon || null);
-            embed.setFooter({ text: footerText, iconURL: footerIcon || undefined });
-        }
-
         // thumbnail / image : false = supprimé (falsy → aucun appel)
         if (panelCfg.thumbnail) embed.setThumbnail(panelCfg.thumbnail);
         if (panelCfg.image)     embed.setImage(panelCfg.image);
@@ -99,6 +93,6 @@ module.exports = {
             makeBtn('panel_film_catalogue','📋 Catalogue',  'PRIMARY'),
         );
 
-        message.channel.send({ embeds: [embed], components: [row] });
+        message.channel.send(v2({ embeds: [embed], components: [row] }));
     }
 };

@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
@@ -26,7 +27,7 @@ module.exports = {
                     `⚔️ Page 6 — Armée & guerres\n\n` +
                     `*Utilisez les boutons ci-dessous pour naviguer.*`
                 )
-                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 1/6` }),
+                .setColor('#FEE75C'),
 
             new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Créer & Gérer (2/6)')
@@ -44,7 +45,7 @@ module.exports = {
                     `**Supprimer**\n` +
                     `\`${p}tdelete\` — Dissoudre la team (fondateur uniquement, confirmation requise)`
                 )
-                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 2/6` }),
+                .setColor('#FEE75C'),
 
             new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Grades & Rôles (3/6)')
@@ -61,7 +62,7 @@ module.exports = {
                     `\`${p}tpromote @membre\` — Promouvoir en co-fondateur\n` +
                     `\`${p}tdemote @membre\` — Rétrograder en membre`
                 )
-                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 3/6` }),
+                .setColor('#FEE75C'),
 
             new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Banque & Économie (4/6)')
@@ -79,7 +80,7 @@ module.exports = {
                     `\`${p}trep\` — Convertir des coins de la banque en points de réputation\n` +
                     `> Taux : \`2 000 coins\` = **1 point de réputation** (fondateur/co-fondateur uniquement)`
                 )
-                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 4/6` }),
+                .setColor('#FEE75C'),
 
             new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Réputation & Classement (5/6)')
@@ -96,7 +97,7 @@ module.exports = {
                     `> Elle reflète l'investissement à long terme de la team.\n` +
                     `> Elle ne peut pas être perdue sauf en guerre.`
                 )
-                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 5/6` }),
+                .setColor('#FEE75C'),
 
             new Discord.EmbedBuilder()
                 .setTitle('📖 Guide des Teams — Armée & Guerres (6/6)')
@@ -115,7 +116,7 @@ module.exports = {
                     `\`${p}tarmy\` — Voir votre armée actuelle\n\n` +
                     `💡 *Astuce : accumulez de la réputation via \`${p}trep\` avant d'attaquer !*`
                 )
-                .setColor('#FEE75C').setFooter({ text: `${footer} • Page 6/6` }),
+                .setColor('#FEE75C'),
         ];
 
         let page = 0;
@@ -124,12 +125,12 @@ module.exports = {
             new ButtonBuilder().setCustomId('tguide_next').setLabel('Suivant ▶').setStyle(Discord.ButtonStyle.Primary).setDisabled(p >= pages.length - 1)
         );
 
-        const msg = await message.channel.send({ embeds: [pages[0]], components: [buildRow(0)] });
+        const msg = await message.channel.send(v2({ embeds: [pages[0]], components: [buildRow(0)] }));
         const col = msg.createMessageComponentCollector({ filter: i => i.user.id === message.author.id, time: 180000 });
         col.on('collect', async i => {
             if (i.customId === 'tguide_prev') page = Math.max(0, page - 1);
             if (i.customId === 'tguide_next') page = Math.min(pages.length - 1, page + 1);
-            await i.update({ embeds: [pages[page]], components: [buildRow(page)] });
+            await i.update(v2({ embeds: [pages[page]], components: [buildRow(page)] }));
         });
         col.on('end', () => msg.edit({ components: [] }).catch(() => {}));
     }

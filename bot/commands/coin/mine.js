@@ -35,7 +35,7 @@ module.exports = {
         const wagonUses = client.db.get(`wagon_uses_${userId}_${guildId}`) || 0;
         if (wagonUses <= 0) {
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#ED4245').setFooter({ text: footer })
+                .setColor('#ED4245')
                 .setDescription(`❌ Vous n'avez plus de **${wagonName}** !\nAchetez-en un dans \`${P}shop\`.`)
             ]});
         }
@@ -67,7 +67,7 @@ module.exports = {
                 const m = Math.floor(remaining / 60000);
                 const s = Math.floor((remaining % 60000) / 1000);
                 return message.channel.send({ embeds: [new Discord.EmbedBuilder()
-                    .setColor('#ED4245').setFooter({ text: footer })
+                    .setColor('#ED4245')
                     .setTitle(`${wagonEmoji} ${wagonName} en rechargement…`)
                     .setDescription(`Votre **${wagonName}** recharge ses charges !\nRevenez dans **${m}m ${s}s** (**${MAX_CHARGES} charges** disponibles).`)
                 ]});
@@ -114,7 +114,7 @@ module.exports = {
         }
 
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .setColor('#F1C40F').setTimestamp()
             .setTitle(`${wagonEmoji} Mine — ${found.emoji} ${found.name}`)
             .setDescription(
                 `Vous avez miné et trouvé : **${found.emoji} ${found.name}** !\n` +

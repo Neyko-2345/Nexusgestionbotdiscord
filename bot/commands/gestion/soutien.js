@@ -69,7 +69,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             .setColor(color)
             .setTitle(`Soutien`)
             .setDescription(`${soutien.map((s, i) => `${i+1} - \`${s.texte}\` => <@&${s.role}>`).join("\n")}`)
-            .setFooter({ text: footer })
 
             message.channel.send({ embeds: [Embed] })
         }

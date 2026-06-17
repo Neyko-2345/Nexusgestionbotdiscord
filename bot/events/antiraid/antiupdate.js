@@ -117,7 +117,6 @@ module.exports = {
     .setDescription(`${executor} a tenté de modifier le serveur 
 Il a été sanctionné d'un \`${sanction || "derank"}\``)
     .setTimestamp()
-    .setFooter({ text: client.footer })
     .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
 
 

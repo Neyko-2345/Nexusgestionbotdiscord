@@ -49,7 +49,6 @@ module.exports = {
         .setDescription(`${executor} a tenté d'envoyer un message contenant @everyone.
 Il a été sanctionné d'un \`${sanction || "derank"}\``)
         .setTimestamp()
-        .setFooter({ text: client.footer })
         .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
 
 

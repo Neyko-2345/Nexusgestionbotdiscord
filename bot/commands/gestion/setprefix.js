@@ -17,7 +17,7 @@ module.exports = {
         client.db.set(`prefix_${message.guild.id}`, newPrefix);
 
         message.reply({ embeds: [new Discord.EmbedBuilder()
-            .setColor(color).setFooter({ text: footer }).setTimestamp()
+            .setColor(color).setTimestamp()
             .setDescription(`✅ Prefix changé en \`${newPrefix}\``)
         ]});
     }

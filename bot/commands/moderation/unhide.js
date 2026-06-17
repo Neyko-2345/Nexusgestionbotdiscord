@@ -35,13 +35,13 @@ module.exports = {
         }
 
         const embed = new Discord.EmbedBuilder()
-            .setColor(color).setFooter({ text: footer })
+            .setColor(color)
             .setDescription(`✅ ${channel} est à nouveau **visible**.`)
             .setTimestamp();
         message.channel.send({ embeds: [embed] });
 
         const logsEmbed = new Discord.EmbedBuilder()
-            .setColor(color).setFooter({ text: footer })
+            .setColor(color)
             .setDescription(`${message.author} a remis ${channel} visible`)
             .setTimestamp();
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [logsEmbed] });

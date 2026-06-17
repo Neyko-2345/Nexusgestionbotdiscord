@@ -41,7 +41,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        .setTitle("Boosters")
        .setDescription(`**Il y a ${message.guild.members.cache.filter(m => m.premiumSince).size} boosters**\n\n${boosters}`)
        .setColor(color)
-       .setFooter({ text: `${footer}` }); 
+       ; 
 
         message.channel.send({embeds : [embed]}); 
     }

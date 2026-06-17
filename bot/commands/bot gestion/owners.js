@@ -28,7 +28,6 @@ module.exports = {
     .setColor(color)
     .setTitle(`Owners`)
     .setDescription(wl)
-    .setFooter({ text: footer })
     message.channel.send({ embeds: [embed] });
 
     } else if(args[0] === "clear") {

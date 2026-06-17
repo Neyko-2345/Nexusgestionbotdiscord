@@ -16,14 +16,14 @@ module.exports = {
                     .setTitle(`🚀 Nouveau Boost!`)
                     .setDescription(`${newMember.user} vient de booster le serveur ! Merci ! 💜`)
                     .setThumbnail(newMember.user.displayAvatarURL({ dynamic: true }))
-                    .setColor('#FF73FA').setTimestamp().setFooter({ text: client.footer });
+                    .setColor('#FF73FA').setTimestamp();
                 guild.channels.cache.get(boostChan)?.send({ embeds: [embed] });
             }
             if (wasBooster && !isBooster) {
                 const embed = new Discord.EmbedBuilder()
                     .setTitle(`💔 Boost retiré`)
                     .setDescription(`${newMember.user} a retiré son boost du serveur.`)
-                    .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer });
+                    .setColor('#ED4245').setTimestamp();
                 guild.channels.cache.get(boostChan)?.send({ embeds: [embed] });
             }
         }
@@ -38,14 +38,14 @@ module.exports = {
                 const embed = new Discord.EmbedBuilder()
                     .setTitle(`🎭 Rôle(s) ajouté(s)`)
                     .setDescription(`${newMember.user} a reçu : ${addedRoles.map(r => `<@&${r.id}>`).join(', ')}`)
-                    .setColor('#57F287').setTimestamp().setFooter({ text: client.footer });
+                    .setColor('#57F287').setTimestamp();
                 guild.channels.cache.get(roleChan)?.send({ embeds: [embed] });
             }
             if (removedRoles.size > 0) {
                 const embed = new Discord.EmbedBuilder()
                     .setTitle(`🎭 Rôle(s) retiré(s)`)
                     .setDescription(`${newMember.user} a perdu : ${removedRoles.map(r => `<@&${r.id}>`).join(', ')}`)
-                    .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer });
+                    .setColor('#ED4245').setTimestamp();
                 guild.channels.cache.get(roleChan)?.send({ embeds: [embed] });
             }
         }
@@ -66,7 +66,7 @@ module.exports = {
                 const embed = new Discord.EmbedBuilder()
                     .setTitle(`⬆️ Rank attribué`)
                     .setDescription(`${newMember.user} a reçu le rank **${rank?.name || addedRank.name}**`)
-                    .setColor('#FEE75C').setTimestamp().setFooter({ text: client.footer });
+                    .setColor('#FEE75C').setTimestamp();
                 guild.channels.cache.get(rankLogsChan)?.send({ embeds: [embed] });
             }
             if (removedRank) {
@@ -74,7 +74,7 @@ module.exports = {
                 const embed = new Discord.EmbedBuilder()
                     .setTitle(`⬇️ Rank retiré`)
                     .setDescription(`${newMember.user} a perdu le rank **${rank?.name || removedRank.name}**`)
-                    .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer });
+                    .setColor('#ED4245').setTimestamp();
                 guild.channels.cache.get(rankLogsChan)?.send({ embeds: [embed] });
             }
         }

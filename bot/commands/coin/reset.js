@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder } = require('discord.js');
 
 const SUPER_OWNER_ID = '594718632966357022';
@@ -16,7 +17,7 @@ module.exports = {
     run: async (client, message, args, color, prefix, footer) => {
         if (message.author.id !== SUPER_OWNER_ID) {
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#ED4245').setFooter({ text: footer })
+                .setColor('#ED4245')
                 .setDescription(`❌ Cette commande est réservée au propriétaire principal du bot.`)
             ]});
         }
@@ -42,13 +43,13 @@ module.exports = {
 
         const embed = new Discord.EmbedBuilder()
             .setTitle('🔄 Panel de Reset — Super Owner')
-            .setColor('#ED4245').setFooter({ text: footer })
+            .setColor('#ED4245')
             .setDescription(
                 `Cible : **${targetLabel}**\n\n` +
                 `⚠️ Action **irréversible**. Sélectionnez ce à réinitialiser, puis confirmez via formulaire.`
             );
 
-        const msg = await message.channel.send({ embeds: [embed], components: [row] });
+        const msg = await message.channel.send(v2({ embeds: [embed], components: [row] }));
         const col = msg.createMessageComponentCollector({ time: 60000, max: 1 });
 
         col.on('collect', async i => {
@@ -77,7 +78,7 @@ module.exports = {
             if (confirm !== 'CONFIRMER') {
                 await msg.edit({ components: [] }).catch(() => {});
                 return mi.reply({ embeds: [new Discord.EmbedBuilder()
-                    .setColor('#ED4245').setDescription(`❌ Confirmation incorrecte — réinitialisation annulée.`).setFooter({ text: footer })
+                    .setColor('#ED4245').setDescription(`❌ Confirmation incorrecte — réinitialisation annulée.`)
                 ], ephemeral: true });
             }
 
@@ -122,7 +123,7 @@ module.exports = {
             await msg.edit({ components: [] }).catch(() => {});
             await mi.reply({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('✅ Réinitialisation effectuée')
-                .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
+                .setColor('#57F287').setTimestamp()
                 .setDescription(`Type : **${resetType}** | Cible : **${targetLabel}**`)
             ]});
         });

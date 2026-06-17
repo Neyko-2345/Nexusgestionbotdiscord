@@ -21,7 +21,7 @@ module.exports = {
             });
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🎭 Rôles requis')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(lines.join('\n'))
             ]});
         }

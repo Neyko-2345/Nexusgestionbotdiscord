@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
@@ -23,11 +24,11 @@ module.exports = {
             new ButtonBuilder().setCustomId('pfc_ciseaux').setLabel('✂️ Ciseaux').setStyle(Discord.ButtonStyle.Secondary),
         );
 
-        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder()
+        const msg = await message.channel.send(v2({ embeds: [new Discord.EmbedBuilder()
             .setTitle('🎮 Pierre Feuille Ciseaux')
             .setDescription(`Mise : **${amount} ${coinEmoji}**\nChoisissez votre coup !`)
-            .setColor('#F1C40F').setFooter({ text: footer })
-        ], components: [row] });
+            .setColor('#F1C40F')
+        ], components: [row] }));
 
         const col = msg.createMessageComponentCollector({ time: 30000, max: 1 });
         col.on('collect', async i => {
@@ -59,10 +60,10 @@ module.exports = {
                 embedColor = '#FEE75C';
             }
 
-            await i.update({ embeds: [new Discord.EmbedBuilder()
+            await i.update(v2({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🎮 Pierre Feuille Ciseaux — Résultat')
-                .setDescription(desc).setColor(embedColor).setFooter({ text: footer }).setTimestamp()
-            ], components: [] });
+                .setDescription(desc).setColor(embedColor).setTimestamp()
+            ], components: [] }));
         });
         col.on('end', c => { if (c.size === 0) msg.edit({ components: [] }).catch(() => {}); });
     }

@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder } = require('discord.js');
 
 module.exports = {
@@ -32,15 +33,15 @@ module.exports = {
                 `**Taux de conversion :** \`${repCost} ${coinEmoji}\` = **1 point de réputation**\n\n` +
                 `Cliquez sur **Convertir** pour ouvrir le formulaire.`
             )
-            .setColor('#FEE75C').setFooter({ text: footer }).setTimestamp();
+            .setColor('#FEE75C').setTimestamp();
 
-        const msg = await message.channel.send({ embeds: [embed], components: [new ActionRowBuilder().addComponents(
+        const msg = await message.channel.send(v2({ embeds: [embed], components: [new ActionRowBuilder().addComponents(
             new Discord.ButtonBuilder()
                 .setCustomId('trep_open')
                 .setLabel('⭐ Convertir des coins en rép')
                 .setStyle(Discord.ButtonStyle.Primary)
                 .setDisabled(bank < repCost)
-        )] });
+        )] }));
 
         const btn = await msg.awaitMessageComponent({ filter: i => i.user.id === userId && i.customId === 'trep_open', time: 60000 }).catch(() => null);
         if (!btn) return msg.edit({ components: [] }).catch(() => {});
@@ -95,7 +96,7 @@ module.exports = {
                 `Coût : **${cost} ${coinEmoji}** retirés de la banque.\n\n` +
                 `Réputation totale : **${(freshTeam.rep || 0) + amount}** ⭐`
             )
-            .setColor('#FEE75C').setFooter({ text: footer })
+            .setColor('#FEE75C')
         ]});
     }
 };

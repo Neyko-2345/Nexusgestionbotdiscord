@@ -72,7 +72,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         let Embed = new Discord.EmbedBuilder()
         .setColor(colorz)
         .setTitle("Couleur du serveur mis à jour.")
-        .setFooter({ text: client.footer })
 
         message.channel.send({ embeds: [Embed] });
       

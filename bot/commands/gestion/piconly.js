@@ -72,7 +72,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                     .setDescription(`Il y a actuellement **${channels.length}** channels photo
 
 <#${channels.join("\n")}>`)
-                    .setFooter({ text: footer })
                 message.channel.send({ embeds: [Embed] })
             }
         }

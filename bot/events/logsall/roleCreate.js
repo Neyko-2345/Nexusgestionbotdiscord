@@ -9,7 +9,7 @@ module.exports = {
         const embed = new Discord.EmbedBuilder()
             .setTitle(`🏷️ Rôle créé`)
             .setDescription(`**Nom :** ${role.name}\n**ID :** \`${role.id}\`\n**Couleur :** \`${role.hexColor}\``)
-            .setColor('#57F287').setTimestamp().setFooter({ text: client.footer });
+            .setColor('#57F287').setTimestamp();
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

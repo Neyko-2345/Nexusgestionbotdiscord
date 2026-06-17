@@ -16,13 +16,13 @@ module.exports = {
                 .setTitle(`🚀 Nouveau Boost !`)
                 .setDescription(`${newMember.user} a boosté le serveur ! 💜`)
                 .setThumbnail(newMember.user.displayAvatarURL({ dynamic: true }))
-                .setColor('#FF73FA').setTimestamp().setFooter({ text: client.footer })
+                .setColor('#FF73FA').setTimestamp()
             ]}).catch(() => {});
         } else if (wasBooster && !isBooster) {
             chan.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle(`💔 Boost retiré`)
                 .setDescription(`${newMember.user} a retiré son boost.`)
-                .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer })
+                .setColor('#ED4245').setTimestamp()
             ]}).catch(() => {});
         }
 
@@ -34,7 +34,7 @@ module.exports = {
                 .setAuthor({ name: `${newMember.user.tag}`, iconURL: newMember.user.displayAvatarURL() })
                 .setTitle(`🎭 Rôle(s) ajouté(s)`)
                 .setDescription(`${newMember.user} → ${addedRoles.map(r => `<@&${r.id}>`).join(', ')}`)
-                .setColor('#57F287').setTimestamp().setFooter({ text: client.footer })
+                .setColor('#57F287').setTimestamp()
             ]}).catch(() => {});
         }
         if (removedRoles.size > 0) {
@@ -42,7 +42,7 @@ module.exports = {
                 .setAuthor({ name: `${newMember.user.tag}`, iconURL: newMember.user.displayAvatarURL() })
                 .setTitle(`🎭 Rôle(s) retiré(s)`)
                 .setDescription(`${newMember.user} a perdu : ${removedRoles.map(r => `<@&${r.id}>`).join(', ')}`)
-                .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer })
+                .setColor('#ED4245').setTimestamp()
             ]}).catch(() => {});
         }
     }

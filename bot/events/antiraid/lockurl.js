@@ -61,7 +61,6 @@ module.exports = {
                 .setDescription(`${executor} a tenté de changer l'url du serveur en : \`discord.gg/${newGuild.vanityURLCode}\`
             Il a été sanctionné d'un \`${sanction || "derank"}\``)
                 .setTimestamp()
-                .setFooter({ text: client.footer })
                 .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
             
             
@@ -90,7 +89,6 @@ module.exports = {
                 .setDescription(`${executor} a tenté de changer l'url du serveur en : \`discord.gg/${newGuild.vanityURLCode}\`
             Il a été sanctionné d'un \`${sanction || "derank"}\``)
                 .setTimestamp()
-                .setFooter({ text: client.footer })
                 .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
             
             

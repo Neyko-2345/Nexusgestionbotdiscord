@@ -74,7 +74,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                     .setDescription(`Il y a actuellement **${roles.length}** joinrole
 
 ${roles.length <= 0 ? "Aucun" : roles.map(ru => `<@&${ru}>`).join("\n")}`)
-                    .setFooter({ text: footer })
                 message.channel.send({ embeds: [Embed] })
             }
         }

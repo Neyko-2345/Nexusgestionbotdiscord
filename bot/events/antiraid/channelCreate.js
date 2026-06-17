@@ -51,7 +51,6 @@ module.exports = {
         .setDescription(`${executor} a tenté de créer un channel nommé \`${channel.name}\`
 Il a été sanctionné d'un \`${sanction || "derank"}\``)
         .setTimestamp()
-        .setFooter({ text: client.footer })
         .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
 
 

@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 module.exports = {
@@ -20,11 +21,11 @@ module.exports = {
             value: String(idx)
         }));
         const menu = new StringSelectMenuBuilder().setCustomId('fire_select').setPlaceholder('Choisir un employé à licencier...').addOptions(options);
-        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder()
+        const msg = await message.channel.send(v2({ embeds: [new Discord.EmbedBuilder()
             .setTitle('👥 Licencier un employé')
-            .setColor('#ED4245').setFooter({ text: footer })
+            .setColor('#ED4245')
             .setDescription(active.map((e,i) => `**${i+1}.** ${e.name} — +${e.gain}/h`).join('\n'))
-        ], components: [new ActionRowBuilder().addComponents(menu)] });
+        ], components: [new ActionRowBuilder().addComponents(menu)] }));
 
         const col = msg.createMessageComponentCollector({ time: 30000, max: 1 });
         col.on('collect', async i => {
@@ -39,9 +40,9 @@ module.exports = {
                 return true;
             });
             client.db.set(`ent_${userId}_${guildId}`, updatedEnt);
-            await i.update({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#F1C40F').setFooter({ text: footer }).setDescription(`✅ **${emp.name}** licencié.`)
-            ], components: [] });
+            await i.update(v2({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#F1C40F').setDescription(`✅ **${emp.name}** licencié.`)
+            ], components: [] }));
         });
         col.on('end', c => { if (c.size === 0) msg.edit({ components: [] }).catch(() => {}); });
     }

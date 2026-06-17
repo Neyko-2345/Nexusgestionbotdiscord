@@ -33,7 +33,7 @@ module.exports = {
             client.db.add(`rep_${target.id}_${guildId}`, 1);
             const newRep = client.db.get(`rep_${target.id}_${guildId}`) || 0;
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+                .setColor('#F1C40F').setTimestamp()
                 .setDescription(`⭐ ${message.author} a donné **+1 réputation** à ${target} !\nRéputation totale : **${newRep}**`)
             ]});
         }
@@ -43,7 +43,7 @@ module.exports = {
             teams[teamIdx].rep = (teams[teamIdx].rep || 0) + 1;
             client.db.set(`teams_${guildId}`, teams);
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+                .setColor('#F1C40F').setTimestamp()
                 .setDescription(`⭐ ${message.author} a donné **+1 réputation** à la team **${team.name}** !\nRéputation totale : **${teams[teamIdx].rep}**`)
             ]});
         }

@@ -20,7 +20,7 @@ module.exports = {
 
         return message.reply({ embeds: [new Discord.EmbedBuilder()
             .setTitle('🔔 Notifications Entreprise')
-            .setColor(newVal ? '#57F287' : '#ED4245').setFooter({ text: footer }).setTimestamp()
+            .setColor(newVal ? '#57F287' : '#ED4245').setTimestamp()
             .setDescription(
                 `Notifications ${newVal ? '✅ **activées**' : '❌ **désactivées**'}.\n\n` +
                 `${newVal

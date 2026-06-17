@@ -39,7 +39,7 @@ module.exports = {
                     ? lines.join('\n') + `\n\n💰 **Valeur totale : ${totalValue} ${coinEmoji}**\n*Vendez avec \`${prefix}sellminerais\`*`
                     : `Aucun minerai. Utilisez \`${prefix}mine\` pour miner !`
             )
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
+            .setColor('#F1C40F').setTimestamp();
         message.channel.send({ embeds: [embed] });
     }
 };

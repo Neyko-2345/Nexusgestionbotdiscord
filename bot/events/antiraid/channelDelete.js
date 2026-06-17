@@ -88,7 +88,7 @@ channel.clone({
         .setDescription(`${executor} a tenté de supprimer un channel nommé \`${channel.name}\`
 Il a été sanctionné d'un \`${sanction || "derank"}\``)
         .setTimestamp()
-        .setFooter({ text: `${client.user.username}#${client.user.discriminator}`, iconURL: client.user.displayAvatarURL() })
+        
         .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
         let pingraid = client.db.get(`pingraid_${guild.id}`)
         let pingraid_role = client.db.get(`pingraid_role_${guild.id}`)

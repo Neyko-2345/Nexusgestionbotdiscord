@@ -18,7 +18,7 @@ module.exports = {
 
         client.db.set(`color_${message.guild.id}`, newColor);
         message.reply({ embeds: [new Discord.EmbedBuilder()
-            .setColor(newColor).setFooter({ text: footer }).setTimestamp()
+            .setColor(newColor).setTimestamp()
             .setDescription(`✅ Couleur des embeds changée en \`${newColor}\``)
         ]});
     }

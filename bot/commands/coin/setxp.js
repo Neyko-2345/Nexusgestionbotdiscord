@@ -26,7 +26,7 @@ module.exports = {
             const active = client.db.get(`xp_active_${guildId}`) !== false;
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('📊 Config XP')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .addFields({ name: 'Statut', value: active ? '✅ Actif' : '❌ Désactivé', inline: true })
                 .addFields({ name: 'XP/message', value: String(msgGain), inline: true })
                 .addFields({ name: 'XP/min vocal', value: String(vocalGain), inline: true })
@@ -72,7 +72,7 @@ module.exports = {
             const levels = client.db.get(`xp_levels_${guildId}`) || { 1: 0, 2: 100, 3: 250, 4: 500, 5: 1000 };
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🏅 Paliers de niveaux')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(Object.entries(levels).sort((a,b) => a[0]-b[0]).map(([l, x]) => `Niveau **${l}** — ${x} XP`).join('\n'))
             ]});
         }

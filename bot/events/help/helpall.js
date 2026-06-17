@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 const ALL_CATEGORIES = [
@@ -31,7 +32,7 @@ function buildPagedEmbed(cmds, prefix, color, footer, title) {
     return chunks.map((ch, i) => new Discord.EmbedBuilder()
         .setTitle(`${title}${chunks.length > 1 ? ` (${i + 1}/${chunks.length})` : ''}`)
         .setDescription(`*<> = obligatoire, [] = facultatif*\n\n${ch.join('\n\n')}`)
-        .setColor(color).setFooter({ text: footer })
+        .setColor(color)
     );
 }
 
@@ -69,8 +70,8 @@ module.exports = {
                     `Sélectionnez une catégorie pour voir toutes les commandes avec leur description.\n\n` +
                     ALL_CATEGORIES.map(c => `**${c.label}**`).join('\n')
                 )
-                .setColor(color).setFooter({ text: footer });
-            return interaction.update({ embeds: [embed], components: [row] });
+                .setColor(color);
+            return interaction.update(v2({ embeds: [embed], components: [row] }));
         }
 
         // Sélection de catégorie
@@ -92,7 +93,7 @@ module.exports = {
                 return new ActionRowBuilder().addComponents(btns);
             };
 
-            await interaction.update({ embeds: [pages[0]], components: [buildRow(0)] });
+            await interaction.update(v2({ embeds: [pages[0]], components: [buildRow(0)] }));
 
             const col = interaction.message.createMessageComponentCollector({ time: 120000 });
             col.on('collect', async i => {
@@ -111,12 +112,12 @@ module.exports = {
                             `Sélectionnez une catégorie pour voir toutes les commandes avec leur description.\n\n` +
                             ALL_CATEGORIES.map(c => `**${c.label}**`).join('\n')
                         )
-                        .setColor(color).setFooter({ text: footer });
-                    return i.update({ embeds: [backEmbed], components: [backRow] });
+                        .setColor(color);
+                    return i.update(v2({ embeds: [backEmbed], components: [backRow] }));
                 }
                 if (i.customId.startsWith('helpall_prev_')) page = Math.max(0, page - 1);
                 if (i.customId.startsWith('helpall_next_')) page = Math.min(pages.length - 1, page + 1);
-                await i.update({ embeds: [pages[page]], components: [buildRow(page)] });
+                await i.update(v2({ embeds: [pages[page]], components: [buildRow(page)] }));
             });
             col.on('end', () => interaction.message.edit({ components: [] }).catch(() => {}));
         }

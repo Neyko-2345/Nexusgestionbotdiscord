@@ -49,7 +49,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 **ID:** ${uzer.id}
 `)
             .setColor(color)
-            .setFooter({ text: footer })
             .setThumbnail(`https://cdn.discordapp.com/avatars/${uzer.id}/${uzer.avatar}.webp?size=1024`)
             .setTimestamp();
             message.channel.send({ embeds: [Embed] });

@@ -52,7 +52,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                 .setTitle(`Snipe pdp`)
                 .addFields({ name: `Statut de snipe pdp`, value: client.db.get(`show_pic_${message.guild.id}`) ? `Activé` : `Désactivé` })
                 .addFields({ name: `Salon de snipe pdp`, value: `${"<#" + client.db.get(`show_pic_${message.guild.id}`) + ">" || "Aucun"}` })	
-                .setFooter({ text: footer })
                 message.channel.send({ embeds: [Embed] })
             }
 

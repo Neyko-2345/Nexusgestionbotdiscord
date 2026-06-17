@@ -33,7 +33,7 @@ module.exports = {
         const embed = new Discord.EmbedBuilder()
             .setTitle(`💰 Portefeuille de ${target.user.username}`)
             .setThumbnail(target.user.displayAvatarURL({ dynamic: true }))
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .setColor('#F1C40F').setTimestamp()
             .addFields({ name: `${coinEmoji} ${coinName}`, value: `En main : **${hand}**\nEn banque : **${bank}**\nTotal : **${hand + bank}**`, inline: true })
             .addFields({ name: `Autres monnaies`, value: `${bronzeEmoji} ${bronzeName} : **${bronze}**\n${silverEmoji} ${silverName} : **${silver}**\n${goldEmoji} ${goldName} : **${gold}**\n${celestialEmoji} ${celestialName} : **${celestial}**`, inline: true });
         message.channel.send({ embeds: [embed] });

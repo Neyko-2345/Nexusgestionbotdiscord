@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 const COFFRE_LEVELS = [
@@ -73,7 +74,7 @@ module.exports = {
                     const chanMention  = coinChannels.length > 0 ? `<#${coinChannels[0]}>` : 'votre salon coin';
                     message.author.send({ embeds: [new Discord.EmbedBuilder()
                         .setTitle('🏦 Coffre d\'entreprise plein !')
-                        .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+                        .setColor('#F1C40F').setTimestamp()
                         .setDescription(
                             `Le coffre de **${entData.name || 'votre entreprise'}** est plein (**${maxCap.toLocaleString()} ${coinEmoji}**).\n\n` +
                             `**Que faire ?**\n• Retirez les coins : faites \`${prefix}entreprise\` → **🏦 Coffre** → **💸 Retirer** dans ${chanMention}\n` +
@@ -111,7 +112,7 @@ module.exports = {
 
             return new Discord.EmbedBuilder()
                 .setTitle(`🏢 ${entData.name || 'Mon Entreprise'}`)
-                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+                .setColor('#F1C40F').setTimestamp()
                 .setThumbnail('https://images-ext-1.discordapp.net/external/ywA3gdNwM223KsvLtf5elleWL93ADtRGTt-d4fvRff4/https/play-lh.googleusercontent.com/XMpaHMNeySpMO8MAGmkMd0GB0E27hjsai5uKAushFMf8SYcJ_xucp5WUQ2x-ACOUZJ-i')
                 .addFields({ name: '💰 Coffre', value: `${coffre.toLocaleString()} / ${maxCap.toLocaleString()} ${coinEmoji} (Rank ${curRank}/6)`, inline: false })
                 .addFields({ name: '📊 Dépenses', value: `-${totalSalary}/j`, inline: true })
@@ -139,7 +140,7 @@ module.exports = {
 
             const embed = new Discord.EmbedBuilder()
                 .setTitle(`🏦 Coffre — ${entData.name || 'Entreprise'}`)
-                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+                .setColor('#F1C40F').setTimestamp()
                 .setDescription(
                     `**Niveau ${curRank}/6**\n` +
                     `${coffre.toLocaleString()} / ${maxCap.toLocaleString()} ${coinEmoji}\n\n` +
@@ -166,7 +167,7 @@ module.exports = {
 
             return new Discord.EmbedBuilder()
                 .setTitle('⬆️ Améliorer le coffre')
-                .setColor('#F1C40F').setFooter({ text: footer })
+                .setColor('#F1C40F')
                 .setDescription(
                     `**Vos coins en main :** ${(client.db.get(`coin_hand_${userId}_${guildId}`) || 0).toLocaleString()} ${coinEmoji}\n\n` +
                     lines + `\n\n` +
@@ -214,7 +215,7 @@ module.exports = {
         );
 
         // ── Envoi initial ──
-        const msg = await message.channel.send({ embeds: [buildMainEmbed()], components: [mainRow] });
+        const msg = await message.channel.send(v2({ embeds: [buildMainEmbed()], components: [mainRow] }));
         const col = msg.createMessageComponentCollector({ time: 180000 });
 
         col.on('collect', async i => {
@@ -225,7 +226,7 @@ module.exports = {
                 const coffreConf = getCoffreConf();
                 return i.reply({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('📖 Guide Entreprise')
-                    .setColor('#F1C40F').setFooter({ text: footer })
+                    .setColor('#F1C40F')
                     .setDescription(
                         `**Bienvenue dans le système Entreprise !**\n\n` +
                         `Une entreprise génère automatiquement des ${coinEmoji} pendant votre absence.\n\n` +
@@ -251,12 +252,12 @@ module.exports = {
 
             // ── Afficher le coffre ──
             if (i.customId === 'ent_coffre') {
-                return i.update({ embeds: [buildCoffreEmbed()], components: [coffreRow()] });
+                return i.update(v2({ embeds: [buildCoffreEmbed()], components: [coffreRow()] }));
             }
 
             // ── Retour menu principal ──
             if (i.customId === 'ent_back') {
-                return i.update({ embeds: [buildMainEmbed()], components: [mainRow] });
+                return i.update(v2({ embeds: [buildMainEmbed()], components: [mainRow] }));
             }
 
             // ── Retirer du coffre ──
@@ -293,21 +294,21 @@ module.exports = {
 
                     await mi.reply({ embeds: [new Discord.EmbedBuilder()
                         .setTitle('💸 Retrait effectué !')
-                        .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
+                        .setColor('#57F287').setTimestamp()
                         .setDescription(`**+${amount.toLocaleString()} ${coinEmoji}** retirés du coffre → votre main.\nCoffre restant : **${freshEnt.coffre.toLocaleString()} ${coinEmoji}**`)
                     ]});
 
-                    await msg.edit({ embeds: [buildCoffreEmbed()], components: [coffreRow()] }).catch(() => {});
+                    await msg.edit(v2({ embeds: [buildCoffreEmbed()], components: [coffreRow()] })).catch(() => {});
                 } catch {}
                 return;
             }
 
             // ── Afficher l'interface d'amélioration ──
             if (i.customId === 'ent_upgrade') {
-                return i.update({
+                return i.update(v2({
                     embeds: [buildUpgradeEmbed()],
                     components: [buildUpgradeSelectRow(), upgradeBackRow]
-                });
+                }));
             }
 
             // ── Achat d'un coffre ──
@@ -344,7 +345,7 @@ module.exports = {
                 // Rafraîchir la liste + envoyer confirmation
                 await i.reply({ embeds: [new Discord.EmbedBuilder()
                     .setTitle(`✅ Coffre Rank ${selectedRank} acheté !`)
-                    .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
+                    .setColor('#57F287').setTimestamp()
                     .setImage(selectedData.image)
                     .setDescription(
                         `Nouvelle capacité : **${selectedData.capacity.toLocaleString()} ${coinEmoji}**\n` +
@@ -353,10 +354,10 @@ module.exports = {
                 ], ephemeral: true });
 
                 // Mettre à jour l'embed de la liste
-                await msg.edit({
+                await msg.edit(v2({
                     embeds: [buildUpgradeEmbed()],
                     components: [buildUpgradeSelectRow(), upgradeBackRow]
-                }).catch(() => {});
+                })).catch(() => {});
             }
         });
 

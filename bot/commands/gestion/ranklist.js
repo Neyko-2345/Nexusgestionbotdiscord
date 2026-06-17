@@ -21,7 +21,7 @@ module.exports = {
 
         const embed = new Discord.EmbedBuilder()
             .setTitle(`📋 Ranks disponibles — ${message.guild.name}`)
-            .setColor(color).setFooter({ text: footer }).setTimestamp();
+            .setColor(color).setTimestamp();
 
         if (ranks.length === 0) {
             embed.setDescription(`Aucun rank configuré.\nUtilisez \`${prefix}rankcreate <nom> <@role1> [@role2...] <commande1> [commande2...]\` pour en créer un.`);

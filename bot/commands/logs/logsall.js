@@ -30,7 +30,7 @@ module.exports = {
                     `🔗 Invitations créées/expirées\n🔧 Modifications du serveur\n🎤 Activité vocale\n\n` +
                     `*\`${prefix}logsall on #salon\` — Activer | \`${prefix}logsall off\` — Désactiver*`
                 )
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
             ]});
         }
 
@@ -46,7 +46,7 @@ module.exports = {
                     `🎭 Rôles membres • 🏷️ Rôles serveur\n` +
                     `📣 Salons • 🔗 Invitations • 🔧 Serveur • 🎤 Vocal`
                 )
-                .setColor('#57F287').setFooter({ text: footer })
+                .setColor('#57F287')
             ]});
         }
 

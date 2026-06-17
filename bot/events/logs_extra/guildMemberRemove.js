@@ -14,8 +14,7 @@ module.exports = {
                 .setDescription(`${member.user.tag} (\`${member.user.id}\`) a quitté le serveur`)
                 .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
                 .addFields({ name: 'Membres total', value: `${guild.memberCount}`, inline: true })
-                .setColor('#ED4245').setTimestamp()
-                .setFooter({ text: client.footer });
+                .setColor('#ED4245').setTimestamp();
             guild.channels.cache.get(leaveChan)?.send({ embeds: [embed] });
         }
     }

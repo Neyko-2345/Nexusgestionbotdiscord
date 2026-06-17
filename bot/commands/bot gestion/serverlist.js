@@ -37,7 +37,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
     .setColor(color)
     .setTitle(`Liste des serveurs`)
     .setDescription(`${guilds.map((g, i) => `${i+1} - ${g.name} : [${g.memberCount} membres]`).join('\n')}`)
-    .setFooter({ text: footer })
 
     message.channel.send({ embeds: [embed] })
 

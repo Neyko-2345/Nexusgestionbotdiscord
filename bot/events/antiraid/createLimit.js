@@ -38,7 +38,6 @@ module.exports = {
             .setTitle(`Antiraid : Creation limit (${guild.name})`)
             .setDescription(`${member.user.tag} a rejoint mais il a été kick car son compte a été créé trop récemment`)
             .setTimestamp()
-            .setFooter({ text: client.footer })
             .setAuthor({ name: `${member.user.tag} (${member.user.id})`, iconURL: member.user.displayAvatarURL() })
             let pingraid = client.db.get(`pingraid_${guild.id}`)
             let pingraid_role = client.db.get(`pingraid_role_${guild.id}`)

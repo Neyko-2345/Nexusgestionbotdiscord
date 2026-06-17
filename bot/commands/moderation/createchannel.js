@@ -28,13 +28,13 @@ module.exports = {
         });
 
         const embed = new Discord.EmbedBuilder()
-            .setColor(color).setFooter({ text: footer })
+            .setColor(color)
             .setDescription(`✅ Salon ${chan} créé avec succès.`)
             .setTimestamp();
         message.channel.send({ embeds: [embed] });
 
         const logsEmbed = new Discord.EmbedBuilder()
-            .setColor(color).setFooter({ text: footer }).setTimestamp()
+            .setColor(color).setTimestamp()
             .setDescription(`${message.author} a créé le salon ${chan}`);
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [logsEmbed] });
     }

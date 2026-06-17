@@ -1,5 +1,6 @@
 const Discord = require('discord.js');
 
+const { v2 } = require('../../utils/v2');
 module.exports = {
     name: 'interactionCreate',
     run: async (client, interaction) => {
@@ -42,9 +43,9 @@ module.exports = {
         const pages = chunks.map((ch, i) => new Discord.EmbedBuilder()
             .setTitle(`${label}${chunks.length > 1 ? ` (${i + 1}/${chunks.length})` : ''}`)
             .setDescription(`*${cmds.length} commande(s) assignée(s)*\n\n${ch.join('\n\n')}`)
-            .setColor(color).setFooter({ text: footer })
+            .setColor(color)
         );
 
-        interaction.update({ embeds: [pages[0]], components: [] });
+        interaction.update(v2({ embeds: [pages[0]], components: [] }));
     }
 };

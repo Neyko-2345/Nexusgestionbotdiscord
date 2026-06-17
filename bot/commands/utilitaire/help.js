@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder } = require('discord.js');
 
 const COIN_SUBCATS = [
@@ -28,7 +29,6 @@ module.exports = {
                 new Discord.EmbedBuilder()
                     .setColor('#e74c3c')
                     .setDescription(`❌ Cette commande n'est disponible que dans le salon **Coin** configuré par les owners.\n\nConfigurer le salon : \`${prefix}coinconfig salon add #salon\``)
-                    .setFooter({ text: footer })
             ]});
         }
 
@@ -40,7 +40,7 @@ module.exports = {
                 .setDescription(cmd.description || 'Aucune description.')
                 .addFields({ name: 'Utilisation', value: cmd.usage?.map(u => `\`${prefix}${u}\``).join('\n') || `\`${prefix}${cmd.name}\`` })
                 .addFields({ name: 'Aliases', value: cmd.aliases?.length ? cmd.aliases.map(a => `\`${prefix}${a}\``).join(', ') : 'Aucun', inline: true })
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
             ]});
         }
 
@@ -58,9 +58,9 @@ module.exports = {
                 COIN_SUBCATS.map(s => `**${s.label}**`).join('\n') +
                 `\n\n*\`${prefix}help [commande]\` pour les détails d'une commande*`
             )
-            .setColor('#F1C40F').setFooter({ text: footer });
+            .setColor('#F1C40F');
 
-        const msg = await message.channel.send({ embeds: [embed], components: [row] });
+        const msg = await message.channel.send(v2({ embeds: [embed], components: [row] }));
         client.db.set(`help_author_${guildId}_${msg.id}`, message.author.id);
     }
 };

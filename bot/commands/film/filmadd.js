@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder } = require('discord.js');
 
 const DEFAULT_CATEGORIES = [
@@ -35,7 +36,7 @@ module.exports = {
             || client.config.buyers.includes(message.author.id)
             || client.db.get(`owner_${message.author.id}`) === true;
         if (!isOwner) return message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#ED4245').setFooter({ text: footer })
+            .setColor('#ED4245')
             .setDescription('❌ Seuls les owners peuvent ajouter des films.')
         ]});
 
@@ -97,18 +98,18 @@ module.exports = {
                     `\n\n*Séparez plusieurs genres par \`, \` : ex: \`action, thriller\`*\n` +
                     `*\`${prefix}filmconfig categories\` pour gérer les catégories*`
                 )
-                .setColor('#5865F2').setFooter({ text: footer })
+                .setColor('#5865F2')
             ]});
 
-            const sent = await message.reply({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#5865F2').setFooter({ text: footer })
+            const sent = await message.reply(v2({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#5865F2')
                 .setDescription('📋 Cliquez sur **Ouvrir le formulaire** pour ajouter un film.')
             ], components: [new ActionRowBuilder().addComponents(
                 new Discord.ButtonBuilder()
                     .setCustomId('filmadd_open')
                     .setLabel('📋 Ouvrir le formulaire')
                     .setStyle(Discord.ButtonStyle.Primary)
-            )]});
+            )]}));
 
             const btn = await sent.awaitMessageComponent({
                 filter: i => i.user.id === message.author.id && i.customId === 'filmadd_open',
@@ -140,7 +141,7 @@ module.exports = {
                 await sent.edit({ components: [] }).catch(() => {});
                 infoMsg.delete().catch(() => {});
                 return mi.reply({ embeds: [new Discord.EmbedBuilder()
-                    .setColor('#ED4245').setFooter({ text: footer })
+                    .setColor('#ED4245')
                     .setDescription(
                         `❌ Genre(s) invalide(s) : ${invalid.map(g => `\`${g}\``).join(', ')}\n` +
                         `Catégories valides : ${freshCats.map(c => `\`${c.value}\``).join(', ')}`
@@ -165,7 +166,7 @@ module.exports = {
                 return mi.reply({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('🎬 Épisode ajouté')
                     .setDescription(`Épisode **${episode}** ajouté à **${titre}**.`)
-                    .setColor('#57F287').setFooter({ text: footer })
+                    .setColor('#57F287')
                 ]});
             }
 
@@ -192,7 +193,7 @@ module.exports = {
                     (genresList.length > 1 ? `*Ce film apparaîtra dans ${genresList.length} catégories.*` : '')
                 )
                 .addFields({ name: '📝 Description', value: description, inline: false })
-                .setColor('#57F287').setFooter({ text: `Ajouté par ${message.author.tag}` });
+                .setColor('#57F287');
             if (image) successEmbed.setImage(image);
 
             await mi.reply({ embeds: [successEmbed] });
@@ -205,7 +206,7 @@ module.exports = {
                     const logEmbed = new Discord.EmbedBuilder()
                         .setTitle(`🍿 Nouveau film — ${genreLabels}`)
                         .setDescription(`**${titre}** ajouté par **${message.author.tag}**\n> ${description}`)
-                        .setColor('#5865F2').setFooter({ text: `Ajouté par ${message.author.tag}` });
+                        .setColor('#5865F2');
                     if (image) logEmbed.setImage(image);
                     logChan.send({ embeds: [logEmbed] }).catch(() => {});
                 }

@@ -37,7 +37,6 @@ const m = await message.channel.send(`Chargement...`)
 const Embed = new Discord.EmbedBuilder()
 .addFields({ name: '**Ping**', value: `${Math.round((m.createdTimestamp - message.createdTimestamp) - 40)}ms`, inline: true })
 .addFields({ name: '**Latence**', value: `${Math.round((m.createdTimestamp - message.createdTimestamp) / 2)}ms`, inline: true })
-.setFooter({ text: footer })
 .setColor(color)
 await m.edit({ embeds: [Embed], content: "Chargement terminé"})
        

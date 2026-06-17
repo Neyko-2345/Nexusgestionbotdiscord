@@ -33,7 +33,6 @@ if(!staff.includes(message.author.id) && !client.config.buyers.includes(message.
 if (pass === false) return message.channel.send(`Vous n'avez pas la permission d'utiliser cette commande.`)
 const Embed = new Discord.EmbedBuilder()
 .setDescription(`[Cliquez ici pour rejoindre le serveur support](https://discord.gg/${client.link})`)
-.setFooter({ text: footer })
 .setColor(color)
 await message.reply({ embeds: [Embed]})
 

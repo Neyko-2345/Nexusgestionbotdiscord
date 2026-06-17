@@ -43,7 +43,7 @@ module.exports = {
         client.db.add(`coin_hand_${userId}_${guildId}`, totalValue);
 
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
+            .setColor('#57F287').setTimestamp()
             .setTitle('💰 Vente de minerais')
             .setDescription(lines.join('\n') + `\n\n**Total encaissé : ${totalValue} ${coinEmoji}**`)
         ]});

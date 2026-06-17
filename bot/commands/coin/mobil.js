@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder } = require('discord.js');
 
 const MOBIL_IMAGE = 'https://media.discordapp.net/attachments/1249042420163674153/1250157045064138752/unknown.png?ex=6669eafa&is=6668997a&hm=96bb9583b5917950ad70c9294ec713787492481dc93af8547588a40c6c8d842b&=&format=webp&quality=lossless&width=590&height=1180';
@@ -43,7 +44,7 @@ module.exports = {
                     `🌟 Niveau XP : **${level}**\n` +
                     `🏷️ Capacité : **${capLabel}**`
                 )
-                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
+                .setColor('#F1C40F').setTimestamp();
         };
 
         const buildSelectRow = () => {
@@ -75,7 +76,7 @@ module.exports = {
             new ButtonBuilder().setCustomId('sell_cancel').setLabel('✖ Annuler').setStyle(Discord.ButtonStyle.Danger),
         );
 
-        const msg = await message.channel.send({ embeds: [buildEmbed()], components: [buildSelectRow()] });
+        const msg = await message.channel.send(v2({ embeds: [buildEmbed()], components: [buildSelectRow()] }));
         const col = msg.createMessageComponentCollector({ time: 180000 });
 
         col.on('collect', async i => {
@@ -84,7 +85,7 @@ module.exports = {
             // ── Boutons de vente ──
             if (i.isButton()) {
                 if (i.customId === 'sell_cancel') {
-                    return i.update({ embeds: [buildEmbed()], components: [buildSelectRow()] });
+                    return i.update(v2({ embeds: [buildEmbed()], components: [buildSelectRow()] }));
                 }
                 const curDrugs = client.db.get(`illegal_drugs_${userId}_${guildId}`) || 0;
                 const curPrice = client.db.get(`illegal_drug_price_${guildId}`) || 500;
@@ -95,17 +96,17 @@ module.exports = {
                 if (i.customId === 'sell_all') amount = curDrugs;
 
                 if (amount <= 0 || curDrugs <= 0) {
-                    return i.update({ embeds: [new Discord.EmbedBuilder().setColor('#ED4245').setDescription(`❌ Vous n'avez aucune drogue à vendre.`)], components: [buildSelectRow()] });
+                    return i.update(v2({ embeds: [new Discord.EmbedBuilder().setColor('#ED4245').setDescription(`❌ Vous n'avez aucune drogue à vendre.`)], components: [buildSelectRow()] }));
                 }
                 const gain = amount * curPrice;
                 client.db.subtract(`illegal_drugs_${userId}_${guildId}`, amount);
                 client.db.add(`coin_hand_${userId}_${guildId}`, gain);
 
-                return i.update({ embeds: [new Discord.EmbedBuilder()
+                return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('📞 Vente effectuée !')
                     .setDescription(`Vous avez vendu **${amount}** drogue(s) pour **${gain} ${coinEmoji}** !\n\n${buildEmbed().description}`)
-                    .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
-                ], components: [buildSelectRow()] });
+                    .setColor('#57F287').setTimestamp()
+                ], components: [buildSelectRow()] }));
             }
 
             // ── Select menu ──
@@ -116,25 +117,25 @@ module.exports = {
             const curLevel = getUserLevel(client, userId, guildId);
 
             if (choice === 'bourse') {
-                await i.update({ embeds: [buildEmbed()], components: [buildSelectRow()] });
+                await i.update(v2({ embeds: [buildEmbed()], components: [buildSelectRow()] }));
                 return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('📈 Bourse des Drogues')
                     .setDescription(`Prix actuel de la drogue : **${curPrice} ${coinEmoji}**\n*Le prix change toutes les heures.*`)
-                    .setColor('#F1C40F').setFooter({ text: footer })
+                    .setColor('#F1C40F')
                 ]}).then(m => setTimeout(() => m.delete().catch(() => {}), 15000));
             }
 
             if (choice === 'drogues') {
-                await i.update({ embeds: [buildEmbed()], components: [buildSelectRow()] });
+                await i.update(v2({ embeds: [buildEmbed()], components: [buildSelectRow()] }));
                 return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('💊 Stock de drogues')
                     .setDescription(`Vous avez **${curDrugs}** drogue(s) en stock.\nValeur estimée : **${curDrugs * curPrice} ${coinEmoji}**`)
-                    .setColor('#F1C40F').setFooter({ text: footer })
+                    .setColor('#F1C40F')
                 ]}).then(m => setTimeout(() => m.delete().catch(() => {}), 15000));
             }
 
             if (choice === 'donner') {
-                if (curDrugs <= 0) return i.update({ embeds: [buildEmbed()], components: [buildSelectRow()] });
+                if (curDrugs <= 0) return i.update(v2({ embeds: [buildEmbed()], components: [buildSelectRow()] }));
                 const modal = new Discord.Modal()
                     .setTitle('📱 Donner des drogues')
                     .setCustomId('mobil_donner');
@@ -165,78 +166,78 @@ module.exports = {
                 client.db.subtract(`illegal_drugs_${userId}_${guildId}`, amount);
                 client.db.add(`illegal_drugs_${targetMember.id}_${guildId}`, amount);
                 await mi.reply({ content: `✅ Vous avez donné **${amount}** drogue(s) à ${targetMember}.`, ephemeral: true });
-                await msg.edit({ embeds: [buildEmbed()], components: [buildSelectRow()] }).catch(() => {});
+                await msg.edit(v2({ embeds: [buildEmbed()], components: [buildSelectRow()] })).catch(() => {});
                 return;
             }
 
             if (choice === 'vendre') {
                 if (curCap !== 'blanchisseur') {
-                    return i.update({ embeds: [new Discord.EmbedBuilder()
+                    return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                         .setTitle('📞 Vendre des drogues')
                         .setDescription(`❌ Vous devez être **Blanchisseur** pour vendre des drogues.\nChoisissez cette capacité dans \`${prefix}mobil\`.`)
-                        .setColor('#ED4245').setFooter({ text: footer })
-                    ], components: [buildSelectRow()] });
+                        .setColor('#ED4245')
+                    ], components: [buildSelectRow()] }));
                 }
                 if (curDrugs <= 0) {
-                    return i.update({ embeds: [new Discord.EmbedBuilder()
+                    return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                         .setTitle('📞 Vendre des drogues')
                         .setDescription(`❌ Vous n'avez aucune drogue à vendre.`)
-                        .setColor('#ED4245').setFooter({ text: footer })
-                    ], components: [buildSelectRow()] });
+                        .setColor('#ED4245')
+                    ], components: [buildSelectRow()] }));
                 }
 
-                return i.update({ embeds: [new Discord.EmbedBuilder()
+                return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('📞 Vendre des drogues')
                     .setDescription(
                         `💊 Stock : **${curDrugs}** drogues\n` +
                         `💵 Prix unitaire : **${curPrice} ${coinEmoji}**\n\n` +
                         `Choisissez la quantité à vendre :`
                     )
-                    .setColor('#F1C40F').setFooter({ text: footer })
-                ], components: [buildSellRow(curDrugs)] });
+                    .setColor('#F1C40F')
+                ], components: [buildSellRow(curDrugs)] }));
             }
 
             if (choice === 'cultivateur') {
                 const minLvl = client.db.get(`illegal_cult_min_level_${guildId}`) ?? 2;
                 if (curLevel < minLvl) {
-                    return i.update({ embeds: [new Discord.EmbedBuilder()
+                    return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                         .setTitle('🌱 Devenir Cultivateur')
                         .setDescription(`❌ Vous êtes niveau **${curLevel}** mais il vous faut au minimum le **niveau ${minLvl}**.`)
-                        .setColor('#ED4245').setFooter({ text: footer })
-                    ], components: [buildSelectRow()] });
+                        .setColor('#ED4245')
+                    ], components: [buildSelectRow()] }));
                 }
                 client.db.set(`illegal_capacity_${userId}_${guildId}`, 'cultivateur');
-                return i.update({ embeds: [new Discord.EmbedBuilder()
+                return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('🌱 Félicitations !')
                     .setDescription(`Vous êtes maintenant **Cultivateur** !\nUtilisez \`${prefix}recolt\` pour récolter des drogues.`)
-                    .setColor('#57F287').setFooter({ text: footer })
-                ], components: [] });
+                    .setColor('#57F287')
+                ], components: [] }));
             }
 
             if (choice === 'blanchisseur') {
                 const minLvl = client.db.get(`illegal_blanch_min_level_${guildId}`) ?? 3;
                 if (curLevel < minLvl) {
-                    return i.update({ embeds: [new Discord.EmbedBuilder()
+                    return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                         .setTitle('🧹 Devenir Blanchisseur')
                         .setDescription(`❌ Vous êtes niveau **${curLevel}** mais il vous faut au minimum le **niveau ${minLvl}**.`)
-                        .setColor('#ED4245').setFooter({ text: footer })
-                    ], components: [buildSelectRow()] });
+                        .setColor('#ED4245')
+                    ], components: [buildSelectRow()] }));
                 }
                 client.db.set(`illegal_capacity_${userId}_${guildId}`, 'blanchisseur');
-                return i.update({ embeds: [new Discord.EmbedBuilder()
+                return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('🧹 Félicitations !')
                     .setDescription(`Vous êtes maintenant **Blanchisseur** !\nVous pouvez vendre des drogues via \`${prefix}mobil\` → Contactes.`)
-                    .setColor('#57F287').setFooter({ text: footer })
-                ], components: [] });
+                    .setColor('#57F287')
+                ], components: [] }));
             }
 
             if (choice === 'demission') {
                 client.db.delete(`illegal_capacity_${userId}_${guildId}`);
-                return i.update({ embeds: [new Discord.EmbedBuilder()
+                return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('🚪 Démission')
                     .setDescription(`Vous avez quitté votre capacité **${curCap}**.\nVous pouvez en choisir une nouvelle via \`${prefix}mobil\`.`)
-                    .setColor('#F1C40F').setFooter({ text: footer })
-                ], components: [] });
+                    .setColor('#F1C40F')
+                ], components: [] }));
             }
         });
 

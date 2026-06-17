@@ -23,7 +23,7 @@ module.exports = {
         client.db.set(dbKey, amount);
 
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#5865F2').setFooter({ text: footer }).setTimestamp()
+            .setColor('#5865F2').setTimestamp()
             .setDescription(`✅ Solde de ${target} fixé à **${amount}** ${monnaie}.`)
         ]});
     }

@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { bot } = require('../../structures/client');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
@@ -30,15 +31,15 @@ module.exports = {
             new ButtonBuilder().setCustomId('cr_cancel').setLabel('❌ Annuler').setStyle(Discord.ButtonStyle.Secondary)
         );
         const who = target === 'all' ? '**TOUS les membres**' : `${target}`;
-        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#ED4245').setFooter({ text: footer })
+        const msg = await message.channel.send(v2({ embeds: [new Discord.EmbedBuilder()
+            .setColor('#ED4245')
             .setDescription(`⚠️ Vous allez réinitialiser **${type}** de ${who}.\nCette action est **irréversible**. Confirmer ?`)
-        ], components: [row] });
+        ], components: [row] }));
 
         const col = msg.createMessageComponentCollector({ time: 30000, max: 1 });
         col.on('collect', async i => {
             if (i.user.id !== message.author.id) return i.reply({ content: 'Ce menu ne vous appartient pas.', ephemeral: true });
-            if (i.customId === 'cr_cancel') return i.update({ embeds: [new Discord.EmbedBuilder().setColor('#57F287').setDescription('Annulé.')], components: [] });
+            if (i.customId === 'cr_cancel') return i.update(v2({ embeds: [new Discord.EmbedBuilder().setColor('#57F287').setDescription('Annulé.')], components: [] }));
 
             const monnaies = ['coin_hand', 'coin_bank', 'coin_bronze', 'coin_silver', 'coin_gold', 'coin_celestial'];
             const targets = target === 'all' ? [...message.guild.members.cache.keys()] : [target.id];
@@ -52,10 +53,10 @@ module.exports = {
                 }
             }
 
-            i.update({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
+            i.update(v2({ embeds: [new Discord.EmbedBuilder()
+                .setColor('#57F287').setTimestamp()
                 .setDescription(`✅ Réinitialisation **${type}** effectuée pour ${who}.`)
-            ], components: [] });
+            ], components: [] }));
         });
     }
 };

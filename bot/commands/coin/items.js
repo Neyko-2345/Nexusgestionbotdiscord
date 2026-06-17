@@ -29,7 +29,7 @@ module.exports = {
             const cshopItems = client.db.get(`convertshop_items_${guildId}`) || [];
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🛒 Items configurés')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .addFields({ name: `Shop Normal (${shopItems.length})`, value: shopItems.length > 0
                         ? shopItems.map(i => `\`${i.id}\` **${i.name}** — ${i.price} ${coinEmoji}`).join('\n')
                         : 'Vide', inline: false })

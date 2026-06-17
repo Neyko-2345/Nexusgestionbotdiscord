@@ -43,7 +43,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        .setColor(color)
        .setTitle(`${searchResults.title}`)
        .setDescription(`${searchResults.extract}`)
-       .setFooter({ text: footer })
        message.reply({ embeds: [embed] });
     }
 }

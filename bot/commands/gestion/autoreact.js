@@ -70,7 +70,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                     .setDescription(`Il y a actuellement **${autoreact.length}** channels autoreact
 
 ${autoreact.map(r => `<#${r.channel}> : ${r.emoji}`).join("\n")}`)
-                    .setFooter({ text: footer })
                 message.channel.send({ embeds: [Embed] })
             }
         }

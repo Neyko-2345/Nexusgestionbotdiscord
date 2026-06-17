@@ -20,7 +20,7 @@ module.exports = {
             .setTitle(`🔧 Serveur modifié`)
             .setDescription(changes.join('\n'))
             .setThumbnail(newGuild.iconURL({ dynamic: true }))
-            .setColor('#FEE75C').setTimestamp().setFooter({ text: client.footer });
+            .setColor('#FEE75C').setTimestamp();
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

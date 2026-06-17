@@ -60,7 +60,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 
         
         .setTimestamp()
-        .setFooter({ text: footer })
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
 
 

@@ -31,7 +31,7 @@ module.exports = {
         if (!sub) {
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('⚙️ TConfig — Options')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(module.exports.usage.map(u => `\`${prefix}${u}\``).join('\n'))
             ]});
         }
@@ -66,7 +66,7 @@ module.exports = {
             const ranks = client.db.get(`team_ranks_${guildId}`) || ['Membre', 'Officier', 'Co-fondateur', 'Fondateur'];
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('⚔️ Rangs de team')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(ranks.map((r, i) => `**${i + 1}.** ${r}`).join('\n'))
             ]});
         }
@@ -122,7 +122,7 @@ module.exports = {
             const locks = client.db.get(`team_locks_${guildId}`) || [];
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🔒 Cadenas disponibles')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(locks.length > 0
                     ? locks.map(l => `\`${l.id}\` **${l.name}** — ${l.cost} ${coinEmoji} | Puissance: ${l.power} | Durée: ${l.duration}h`).join('\n')
                     : 'Aucun cadenas.')

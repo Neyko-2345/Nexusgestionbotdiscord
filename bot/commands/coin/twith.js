@@ -25,7 +25,7 @@ module.exports = {
         client.db.set(`teams_${guildId}`, teams);
         client.db.add(`coin_hand_${userId}_${guildId}`, amount);
         message.reply({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .setColor('#F1C40F').setTimestamp()
             .setDescription(`✅ **${amount} ${coinEmoji}** retirés de la banque de **${team.name}** vers votre main.`)
         ]});
     }

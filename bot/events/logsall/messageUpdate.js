@@ -13,7 +13,7 @@ module.exports = {
             .setTitle(`✏️ Message modifié`)
             .setDescription(`**Salon :** ${newMessage.channel}\n**Avant :** ${oldMessage.content || '*vide*'}\n**Après :** ${newMessage.content || '*vide*'}`)
             .setURL(newMessage.url)
-            .setColor('#FEE75C').setTimestamp().setFooter({ text: client.footer });
+            .setColor('#FEE75C').setTimestamp();
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

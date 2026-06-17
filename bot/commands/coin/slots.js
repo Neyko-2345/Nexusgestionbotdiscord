@@ -44,8 +44,7 @@ module.exports = {
                 `[ ${r[0]} | ${r[1]} | ${r[2]} ]\n\n${result}\n` +
                 `Misé : **${amount} ${coinEmoji}** → Gagné : **${gain} ${coinEmoji}**\n` +
                 `En main : **${newTotal} ${coinEmoji}**`
-            )
-            .setFooter({ text: footer }).setTimestamp()
+            ).setTimestamp()
         ]});
     }
 };

@@ -83,7 +83,6 @@ const embed = new Discord.EmbedBuilder()
     .addFields({ name: `**Roles (${rolesGuild.length}):**`, value: `${rolemap}`, inline: false })
     .addFields({ name: `**Membres (${total}):**`, value: `Humains: ${humains}\nBots: ${bots}\nTotal: ${total}`, inline: true })
     .setThumbnail(message.guild.iconURL())
-    .setFooter({ text: client.user.username })
     .setImage(message.guild.bannerURL({size: 1024}))
     .setTimestamp();
 

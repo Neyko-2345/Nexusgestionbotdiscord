@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
@@ -52,9 +53,9 @@ module.exports = {
         const embed = new Discord.EmbedBuilder()
             .setTitle('📦 Colis lancé !')
             .setDescription(`${message.author} a lancé un colis contenant **${amount} ${emojiMap[monnaie]} ${nameMap[monnaie]}** !\n\n**Le premier qui clique reçoit tout !**`)
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
+            .setColor('#F1C40F').setTimestamp();
 
-        const msg = await targetChannel.send({ embeds: [embed], components: [row] });
+        const msg = await targetChannel.send(v2({ embeds: [embed], components: [row] }));
 
         if (targetChannel.id !== message.channel.id) {
             message.reply(`✅ Colis envoyé dans ${targetChannel} !`);
@@ -72,22 +73,22 @@ module.exports = {
             const dbKey = monnaie === 'coin' ? `coin_hand_${i.user.id}_${guildId}` : `coin_${monnaie}_${i.user.id}_${guildId}`;
             client.db.add(dbKey, amount);
 
-            await i.update({
+            await i.update(v2({
                 embeds: [new Discord.EmbedBuilder()
                     .setTitle('📦 Colis réclamé !')
                     .setDescription(`${i.user} a ouvert le colis et reçu **${amount} ${emojiMap[monnaie]} ${nameMap[monnaie]}** !`)
-                    .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
+                    .setColor('#57F287').setTimestamp()
                 ],
                 components: []
-            });
+            }));
         });
         col.on('end', collected => {
             if (collected.size === 0) {
-                msg.edit({ components: [], embeds: [new Discord.EmbedBuilder()
+                msg.edit(v2({ components: [], embeds: [new Discord.EmbedBuilder()
                     .setTitle('📦 Colis expiré')
                     .setDescription(`Personne n'a réclamé le colis de **${amount} ${emojiMap[monnaie]}** !`)
-                    .setColor('#ED4245').setFooter({ text: footer })
-                ]}).catch(() => {});
+                    .setColor('#ED4245')
+                ]})).catch(() => {});
             }
         });
     }

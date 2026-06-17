@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
@@ -18,7 +19,7 @@ module.exports = {
             // Page 1 — Bot Protect
             new Discord.EmbedBuilder()
                 .setTitle('📚 Guide NΞXUS — 1/3 : Bot Protect')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription([
                     '**🛡️ Anti-Raid**',
                     `\`${P}antiraid on/off\` — Activer/désactiver l'antiraid`,
@@ -63,7 +64,7 @@ module.exports = {
             // Page 2 — Bot Coin
             new Discord.EmbedBuilder()
                 .setTitle('📚 Guide NΞXUS — 2/3 : Bot Coin')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription([
                     '**⚠️ Config minimale avant ouverture au public :**',
                     `\`${P}coinconfig salon add #salon\` — Définir le salon coin (obligatoire)`,
@@ -107,7 +108,7 @@ module.exports = {
             // Page 3 — Bot Film
             new Discord.EmbedBuilder()
                 .setTitle('📚 Guide NΞXUS — 3/3 : Bot Film')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription([
                     '**⚠️ Config minimale avant ouverture au public :**',
                     `\`${P}filmconfig salon add #salon\` — Définir le salon film (pour \`${P}helpfilms\`)`,
@@ -147,14 +148,14 @@ module.exports = {
             new ButtonBuilder().setCustomId('guide_next').setLabel('Suivant ▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= pages.length - 1)
         );
 
-        const msg = await message.channel.send({ embeds: [pages[0]], components: [buildRow(0)] });
+        const msg = await message.channel.send(v2({ embeds: [pages[0]], components: [buildRow(0)] }));
         const col = msg.createMessageComponentCollector({ time: 300000 });
         col.on('collect', async i => {
             if (i.user.id !== message.author.id) return i.reply({ content: 'Ce menu ne vous appartient pas.', ephemeral: true });
-            if (i.customId === 'guide_close') { col.stop(); return i.update({ embeds: [pages[page]], components: [] }); }
+            if (i.customId === 'guide_close') { col.stop(); return i.update(v2({ embeds: [pages[page]], components: [] })); }
             if (i.customId === 'guide_prev') page = Math.max(0, page - 1);
             if (i.customId === 'guide_next') page = Math.min(pages.length - 1, page + 1);
-            await i.update({ embeds: [pages[page]], components: [buildRow(page)] });
+            await i.update(v2({ embeds: [pages[page]], components: [buildRow(page)] }));
         });
         col.on('end', () => msg.edit({ components: [] }).catch(() => {}));
     }

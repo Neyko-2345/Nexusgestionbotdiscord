@@ -20,13 +20,13 @@ module.exports = {
         const role = message.mentions.roles.first() || message.guild.roles.cache.get(args[0]);
         if (!role) return message.reply(`Veuillez mentionner un rôle.`);
 
-        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder().setColor(color).setFooter({ text: footer }).setDescription(`⏳ Attribution de <@&${role.id}> à tous les membres...`)] });
+        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder().setColor(color).setDescription(`⏳ Attribution de <@&${role.id}> à tous les membres...`)] });
         let count = 0;
         await message.guild.members.fetch();
         for (const [, member] of message.guild.members.cache) {
             if (member.user.bot) continue;
             try { await member.roles.add(role); count++; } catch (e) {}
         }
-        msg.edit({ embeds: [new Discord.EmbedBuilder().setColor(color).setFooter({ text: footer }).setDescription(`✅ Rôle <@&${role.id}> donné à **${count}** membres.`).setTimestamp()] });
+        msg.edit({ embeds: [new Discord.EmbedBuilder().setColor(color).setDescription(`✅ Rôle <@&${role.id}> donné à **${count}** membres.`).setTimestamp()] });
     }
 };

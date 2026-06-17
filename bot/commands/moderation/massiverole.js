@@ -52,7 +52,6 @@ let Embed = new Discord.EmbedBuilder()
 .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
 .setDescription(`${message.author} a ajouté le rôle ${role.name} à tous les membres du serveur.`)
 .setTimestamp()
-.setFooter({ text: footer })
 message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
 
 

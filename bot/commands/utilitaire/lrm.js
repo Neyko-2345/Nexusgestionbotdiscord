@@ -44,7 +44,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        .setTitle("Liste des membres du rôle")
        .setDescription(`**Il y a ${count} personnes possédant le rôle ${role}**\n\n${members}`)
        .setColor(color)
-       .setFooter({ text: `${footer}` });
+       ;
 
        message.channel.send({embeds : [embed]}); 
     }

@@ -73,7 +73,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                     .setDescription(`Il y a actuellement **${channels.length}** channels ghostjoin
 
 ${channels.length <= 0 ? "Aucun" : channels.map(channel => `<#${channel}>`).join("\n")}`)
-                    .setFooter({ text: footer })
                 message.channel.send({ embeds: [Embed] })
             }
         }

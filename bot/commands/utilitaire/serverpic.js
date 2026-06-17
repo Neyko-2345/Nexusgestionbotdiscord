@@ -39,7 +39,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
          .setColor(color)
          .setTitle(`${message.guild.name}`)
          .setImage(server_avatar)
-         .setFooter({ text: footer })
 
          message.channel.send({ embeds: [Embed] })
 

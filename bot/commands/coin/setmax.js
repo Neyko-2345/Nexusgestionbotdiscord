@@ -19,7 +19,7 @@ module.exports = {
             const lines = types.map(t => `**${t}** — max: ${client.db.get(`max_${t}_${guildId}`) ?? 'illimité'}`);
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('📏 Limites maximales')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(lines.join('\n'))
             ]});
         }

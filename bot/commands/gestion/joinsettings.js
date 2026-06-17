@@ -67,7 +67,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 \`${prefix}help joinchannel\`
 \`${prefix}help joinrole\`
 \`${prefix}help var welcome\``)
-        .setFooter({ text: footer })
 
     message.channel.send({ embeds: [Embed] })
 

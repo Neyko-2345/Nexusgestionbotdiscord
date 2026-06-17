@@ -58,14 +58,14 @@ module.exports = {
             if (logCh) {
                 const ch = message.guild.channels.cache.get(logCh);
                 if (ch) ch.send({ embeds: [new Discord.EmbedBuilder()
-                    .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+                    .setColor('#F1C40F').setTimestamp()
                     .setDescription(`🛒 ${message.author} a acheté **${item.name}** pour **${item.price} ${coinEmoji}**. Livraison manuelle requise.`)
                 ]}).catch(() => {});
             }
         }
 
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .setColor('#F1C40F').setTimestamp()
             .setDescription(`✅ Vous avez acheté **${item.emoji || '🛒'} ${item.name}** pour **${item.price} ${coinEmoji}** !${item.type === 'entreprise' ? `\nVotre entreprise a été créée ! Consultez \`${prefix}entreprise\`.` : ''}`)
         ]});
     }

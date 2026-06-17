@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js');
 
 const ALL_CATEGORIES = [
@@ -29,7 +30,6 @@ module.exports = {
             new Discord.EmbedBuilder()
                 .setColor('#e74c3c')
                 .setDescription(`❌ Cette commande est réservée aux **owners** du bot.`)
-                .setFooter({ text: footer })
         ]});
 
         const guildId = message.guild.id;
@@ -48,9 +48,9 @@ module.exports = {
                 ALL_CATEGORIES.map(c => `**${c.label}**`).join('\n') +
                 `\n\n*\`${prefix}helpall\` — commandes et descriptions complètes*`
             )
-            .setColor(color).setFooter({ text: footer });
+            .setColor(color);
 
-        const msg = await message.channel.send({ embeds: [embed], components: [row] });
+        const msg = await message.channel.send(v2({ embeds: [embed], components: [row] }));
         client.db.set(`helpall_author_${guildId}_${msg.id}`, message.author.id);
     }
 };

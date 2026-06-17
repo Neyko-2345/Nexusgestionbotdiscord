@@ -10,7 +10,7 @@ module.exports = {
         const embed = new Discord.EmbedBuilder()
             .setTitle(`🔗 Invitation expirée / supprimée`)
             .setDescription(`**Code :** \`${invite.code}\`\n**Salon :** ${invite.channel}`)
-            .setColor('#ED4245').setTimestamp().setFooter({ text: client.footer });
+            .setColor('#ED4245').setTimestamp();
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

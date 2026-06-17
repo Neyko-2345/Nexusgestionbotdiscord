@@ -89,7 +89,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                 .setDescription(`\`${badwords.join("\n")}\`
 
 **Statut : **\`${client.db.get(`badw_${message.guild.id}`) === true ? "Activé" : "Désactivé"}\``)
-                .setFooter({ text: footer })
             
             message.channel.send({ embeds: [embed] })
 

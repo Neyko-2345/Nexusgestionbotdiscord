@@ -46,7 +46,7 @@ module.exports = {
         const embed = new Discord.EmbedBuilder()
             .setTitle(`👤 Profil de ${target.user.username}`)
             .setThumbnail(target.user.displayAvatarURL({ dynamic: true }))
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .setColor('#F1C40F').setTimestamp()
             .addFields({ name: `${coinEmoji} ${coinName}`, value: `En main : **${hand}** | En banque : **${bank}**\nTotal : **${hand + bank}**`, inline: false })
             .addFields({ name: 'Autres monnaies', value: `${bronzeEmoji} ${bronzeName} : **${bronze}** | ${silverEmoji} ${silverName} : **${silver}**\n${goldEmoji} ${goldName} : **${gold}** | ${celestialEmoji} ${celestialName} : **${celestial}**`, inline: false })
             .addFields({ name: '🌟 Niveau / XP', value: `Niveau **${level}** — ${xp} XP${nextXp ? ` (prochain niveau à ${nextXp} XP)` : ' (niveau max)'}`, inline: false });

@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const DEFAULT_SHOP = [
@@ -29,7 +30,7 @@ module.exports = {
         const buildEmbed = (p) => {
             const embed = new Discord.EmbedBuilder()
                 .setTitle(`🛒 Shop${pages.length > 1 ? ` — page ${p+1}/${pages.length}` : ''}`)
-                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
+                .setColor('#F1C40F').setTimestamp();
             pages[p].forEach(item => {
                 embed.addFields({ name: `${item.emoji} ${item.name} — ${item.price} ${coinEmoji}`, value: item.description, inline: false });
             });
@@ -41,12 +42,12 @@ module.exports = {
             new ButtonBuilder().setCustomId('shop_next').setLabel('▶').setStyle(Discord.ButtonStyle.Secondary).setDisabled(p >= pages.length - 1)
         );
 
-        const msg = await message.channel.send({ embeds: [buildEmbed(0)], components: [buildRow(0)] });
+        const msg = await message.channel.send(v2({ embeds: [buildEmbed(0)], components: [buildRow(0)] }));
         const col = msg.createMessageComponentCollector({ time: 60000 });
         col.on('collect', async i => {
             if (i.user.id !== message.author.id) return i.reply({ content: 'Ce menu ne vous appartient pas.', ephemeral: true });
-            if (i.customId === 'shop_prev') { page = Math.max(0, page - 1); await i.update({ embeds: [buildEmbed(page)], components: [buildRow(page)] }); }
-            if (i.customId === 'shop_next') { page = Math.min(pages.length - 1, page + 1); await i.update({ embeds: [buildEmbed(page)], components: [buildRow(page)] }); }
+            if (i.customId === 'shop_prev') { page = Math.max(0, page - 1); await i.update(v2({ embeds: [buildEmbed(page)], components: [buildRow(page)] })); }
+            if (i.customId === 'shop_next') { page = Math.min(pages.length - 1, page + 1); await i.update(v2({ embeds: [buildEmbed(page)], components: [buildRow(page)] })); }
             if (i.customId === 'shop_buy') {
                 await i.reply({ content: `Pour acheter, utilisez \`${prefix}buy <nom_article>\``, ephemeral: true });
             }

@@ -1,4 +1,5 @@
 const Discord = require('discord.js'); 
+const { v2 } = require('../../utils/v2');
 const {bot} = require('../../structures/client');
 
 module.exports = {
@@ -113,7 +114,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         let embed = new Discord.EmbedBuilder()
         .setTitle("** **") 
 
-        message.reply({embeds: [embed], components: [row, row2]}).then((msgembed) => {
+        message.reply(v2({embeds: [embed], components: [row, row2]})).then((msgembed) => {
 
         const collector = message.channel.createMessageComponentCollector({filter: m => m.member.user.id === message.author.id, time: 0, componentType: Discord.ComponentType.StringSelect}); 
 
@@ -244,7 +245,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                         collected2.first().delete(); 
                         if(collected2.first().content === "aucun"){
                             message.delete(); 
-                            embed.setFooter({ text: `${collected.first().content}` })
+                            embed
                             msgembed.edit({embeds: [embed]}); 
                         } else {
                             let image = collected2.first().attachments.first()?.url; 
@@ -252,7 +253,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                                 message.channel.send("Image ou lien invalide"); 
                                 message.delete(); 
                             }
-                            embed.setFooter({ text: `${collected.first().content}`, iconURL: image })
+                            embed
                             msgembed.edit({embeds: [embed]}); 
                         }
                     }).catch(err => message.channel.send("Vous avez pris trop de temps pour répondre"))
@@ -276,7 +277,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                             message.channel.send("Image invalide"); 
                             message.delete(); 
                         }
-                        embed.setFooter({ text: `${collected.first().content}`, iconURL: image })
+                        embed
                         msgembed.edit({embeds: [embed]}); 
                     }
                     }).catch(err => message.channel.send("Vous avez pris trop de temps pour répondre"))

@@ -18,7 +18,6 @@ module.exports = {
                 new Discord.EmbedBuilder()
                     .setColor('#5865F2')
                     .setDescription(`❌ Cette commande n'est disponible que dans le salon **Film** configuré.\n\nConfigurez le salon : \`${prefix}filmconfig salon add #salon\``)
-                    .setFooter({ text: footer })
             ]});
         }
 
@@ -26,7 +25,7 @@ module.exports = {
 
         const embed = new Discord.EmbedBuilder()
             .setTitle('🎬 Bot Film — Comment ça marche ?')
-            .setColor('#5865F2').setFooter({ text: footer })
+            .setColor('#5865F2')
             .setDescription(
                 `Le Bot Film fonctionne via un **panel interactif**.\n\n` +
                 `**🍿 Pour les membres :**\n` +

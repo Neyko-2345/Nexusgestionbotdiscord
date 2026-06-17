@@ -44,7 +44,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
                 .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
                 .setDescription(`${message.author} a récréé un channel (nouveau salon : ${c})`)
                 .setTimestamp()
-                .setFooter({ text: footer })
                 message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
     
             })

@@ -16,7 +16,7 @@ module.exports = {
                 `**Utilisations max :** ${invite.maxUses || '∞'}\n` +
                 `**Expire :** ${invite.expiresAt ? `<t:${Math.floor(invite.expiresAt.getTime() / 1000)}:R>` : 'Jamais'}`
             )
-            .setColor('#5865F2').setTimestamp().setFooter({ text: client.footer });
+            .setColor('#5865F2').setTimestamp();
         chan.send({ embeds: [embed] }).catch(() => {});
     }
 };

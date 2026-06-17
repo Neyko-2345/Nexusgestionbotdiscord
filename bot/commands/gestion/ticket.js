@@ -60,7 +60,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         let Embed = new Discord.EmbedBuilder()
         .setTitle(`${ticket_title || "Non défini"}`)
         .setDescription(`${ticket_description || "Non défini"}`)
-        .setFooter({ text: footer })
         .setColor(color)
 
         let m = await message.channel.send({ embeds: [Embed]})
@@ -72,7 +71,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             let Embed = new Discord.EmbedBuilder()
             .setTitle(`${args.slice(1).join(" ")}`)
             .setDescription(`${ticket_description || "Non défini"}`)
-            .setFooter({ text: footer })
             .setColor(color)
             await message.channel.send({ embeds: [Embed], content: `Voici comment le ticket sera affiché :`})
         } else if (description) {
@@ -80,7 +78,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             let Embed = new Discord.EmbedBuilder()
             .setTitle(`${ticket_title || "Non défini"}`)
             .setDescription(`${args.slice(1).join(" ")}`)
-            .setFooter({ text: footer })
             .setColor(color)
             await message.channel.send({ embeds: [Embed], content: `Voici comment le ticket sera affiché :`})
         } else if (react) {
@@ -88,7 +85,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             let Embed = new Discord.EmbedBuilder()
             .setTitle(`${ticket_title || "Non défini"}`)
             .setDescription(`${ticket_description || "Non défini"}`)
-            .setFooter({ text: footer })
             .setColor(color)
 
             let mm = await message.channel.send({ embeds: [Embed], content: `Voici comment le ticket sera affiché :`})
@@ -104,7 +100,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             let Embed = new Discord.EmbedBuilder()
             .setTitle(`Non défini`)
             .setDescription(`Non défini`)
-            .setFooter({ text: footer })
             .setColor(color)
             await message.channel.send({ embeds: [Embed], content: `Voici comment le ticket sera affiché :`})
         } else if (reset_title) {
@@ -112,7 +107,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             let Embed = new Discord.EmbedBuilder()
             .setTitle(`"Non défini`)
             .setDescription(`${ticket_description || "Non défini"}`)
-            .setFooter({ text: footer })
             .setColor(color)
             await message.channel.send({ embeds: [Embed], content: `Voici comment le ticket sera affiché :`})
         } else if (reset_description) {
@@ -120,7 +114,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             let Embed = new Discord.EmbedBuilder()
             .setTitle(`${ticket_title || "Non défini"}`)
             .setDescription(`Non défini`)
-            .setFooter({ text: footer })
             .setColor(color)
             await message.channel.send({ embeds: [Embed], content: `Voici comment le ticket sera affiché :`})
         } else if (reset_react) {
@@ -128,7 +121,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
             let Embed = new Discord.EmbedBuilder()
             .setTitle(`${ticket_title || "Non défini"}`)
             .setDescription(`${ticket_description || "Non défini"}`)
-            .setFooter({ text: footer })
             .setColor(color)
             let mm = await message.channel.send({ embeds: [Embed], content: `Voici comment le ticket sera affiché :`})
             await mm.react("📩")

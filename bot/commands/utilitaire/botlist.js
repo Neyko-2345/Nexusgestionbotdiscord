@@ -41,7 +41,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        .setTitle("Liste des bots")
        .setDescription(`**Il y a ${count} bots**\n\n${bots}`)
        .setColor(color)
-       .setFooter({ text: `${footer}` }); 
+       ; 
 
        message.channel.send({embeds : [embed]}); 
     }

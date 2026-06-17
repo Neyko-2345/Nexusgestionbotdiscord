@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const SUITS  = ['♠', '♥', '♦', '♣'];
@@ -54,7 +55,7 @@ module.exports = {
             if (result === 'bust') { embedColor = '#ED4245'; title = '🃏 Blackjack — BUST !'; }
             if (result === 'bj')   { embedColor = '#FFD700'; title = '🃏 BLACKJACK ! 🎉'; }
             return new Discord.EmbedBuilder()
-                .setTitle(title).setColor(embedColor).setFooter({ text: footer })
+                .setTitle(title).setColor(embedColor)
                 .addFields({ name: 'Votre main', value: `${playerCards.join(' ')} — Score : **${pScore}**`, inline: true })
                 .addFields({ name: 'Dealer', value: showDealer ? `${dealerCards.join(' ')} — Score : **${dScore}**` : `${dealerCards[0]} 🂠 — ?`, inline: true })
                 .addFields({ name: 'Mise', value: `**${amount} ${coinEmoji}**`, inline: false });
@@ -74,16 +75,16 @@ module.exports = {
             const newTotal = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
             const embed = buildEmbed(true, result);
             embed.addFields({ name: 'Résultat', value: `${gain >= 0 ? '+' : ''}${gain} ${coinEmoji} → En main : **${newTotal} ${coinEmoji}**`, inline: false });
-            if (i) await i.update({ embeds: [embed], components: [] });
-            else   await msg.edit({ embeds: [embed], components: [] });
+            if (i) await i.update(v2({ embeds: [embed], components: [] }));
+            else   await msg.edit(v2({ embeds: [embed], components: [] }));
         };
 
         if (handScore(playerCards) === 21) {
-            const msg = await message.channel.send({ embeds: [buildEmbed(true)], components: [] });
+            const msg = await message.channel.send(v2({ embeds: [buildEmbed(true)], components: [] }));
             return settle(null, 'bj');
         }
 
-        const msg = await message.channel.send({ embeds: [buildEmbed()], components: [buildRow()] });
+        const msg = await message.channel.send(v2({ embeds: [buildEmbed()], components: [buildRow()] }));
         const col = msg.createMessageComponentCollector({ time: 60000 });
 
         col.on('collect', async i => {
@@ -98,7 +99,7 @@ module.exports = {
                     const pS = handScore(playerCards), dS = handScore(dealerCards);
                     return settle(i, dS > 21 || pS > dS ? 'win' : pS < dS ? 'lose' : 'push');
                 }
-                await i.update({ embeds: [buildEmbed()], components: [buildRow()] });
+                await i.update(v2({ embeds: [buildEmbed()], components: [buildRow()] }));
 
             } else if (i.customId === 'bj_stand') {
                 col.stop();
@@ -116,7 +117,7 @@ module.exports = {
                     const newTotal = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
                     const embed = buildEmbed(true, 'bust');
                     embed.addFields({ name: 'Résultat', value: `-${amount * 2} ${coinEmoji} (double) → En main : **${newTotal} ${coinEmoji}**`, inline: false });
-                    return i.update({ embeds: [embed], components: [] });
+                    return i.update(v2({ embeds: [embed], components: [] }));
                 }
                 while (handScore(dealerCards) < 17) dealerCards.push(deck.pop());
                 const dS = handScore(dealerCards);
@@ -126,15 +127,15 @@ module.exports = {
                     const embed = buildEmbed(true, 'win');
                     embed.setTitle('🃏 Blackjack — GAGNÉ ! (x2)');
                     embed.addFields({ name: 'Résultat', value: `+${amount * 2} ${coinEmoji} (double) → En main : **${newTotal} ${coinEmoji}**`, inline: false });
-                    return i.update({ embeds: [embed], components: [] });
+                    return i.update(v2({ embeds: [embed], components: [] }));
                 } else if (pS < dS) {
                     client.db.subtract(`coin_hand_${userId}_${guildId}`, Math.min(amount * 2, curHand));
                     const newTotal = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
                     const embed = buildEmbed(true, 'lose');
                     embed.addFields({ name: 'Résultat', value: `-${amount * 2} ${coinEmoji} (double) → En main : **${newTotal} ${coinEmoji}**`, inline: false });
-                    return i.update({ embeds: [embed], components: [] });
+                    return i.update(v2({ embeds: [embed], components: [] }));
                 } else {
-                    return i.update({ embeds: [buildEmbed(true, 'push')], components: [] });
+                    return i.update(v2({ embeds: [buildEmbed(true, 'push')], components: [] }));
                 }
             }
         });

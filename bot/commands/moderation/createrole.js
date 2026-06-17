@@ -28,13 +28,13 @@ module.exports = {
         });
 
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor(role.hexColor || color).setFooter({ text: footer })
+            .setColor(role.hexColor || color)
             .setDescription(`✅ Rôle <@&${role.id}> créé avec succès.`)
             .setTimestamp()
         ]});
 
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor(color).setFooter({ text: footer }).setTimestamp()
+            .setColor(color).setTimestamp()
             .setDescription(`${message.author} a créé le rôle \`${role.name}\``)
         ]});
     }

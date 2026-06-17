@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const ITEMS = 5;
@@ -44,7 +45,7 @@ module.exports = {
                 .setTitle('🏆 Classement des Teams — Par Réputation')
                 .setDescription(lines.join('\n\n') || 'Aucune team.')
                 .setColor('#FEE75C')
-                .setFooter({ text: `Page ${page + 1}/${maxPages} • ${footer}` })
+                
                 .setTimestamp();
         };
 
@@ -56,13 +57,13 @@ module.exports = {
         if (maxPages === 1) return message.channel.send({ embeds: [buildPage(0)] });
 
         let page = 0;
-        const msg = await message.channel.send({ embeds: [buildPage(0)], components: [buildRow(0)] });
+        const msg = await message.channel.send(v2({ embeds: [buildPage(0)], components: [buildRow(0)] }));
         const col = msg.createMessageComponentCollector({ time: 120000 });
         col.on('collect', async i => {
             if (i.user.id !== message.author.id) return i.reply({ content: 'Ce menu ne vous appartient pas.', ephemeral: true });
             if (i.customId === 'ttop_prev') page = Math.max(0, page - 1);
             if (i.customId === 'ttop_next') page = Math.min(maxPages - 1, page + 1);
-            await i.update({ embeds: [buildPage(page)], components: [buildRow(page)] });
+            await i.update(v2({ embeds: [buildPage(page)], components: [buildRow(page)] }));
         });
         col.on('end', () => msg.edit({ components: [] }).catch(() => {}));
     }

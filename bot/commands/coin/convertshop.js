@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const LOG_CHANNEL_ID    = '1508451206446579874';
@@ -29,7 +30,7 @@ module.exports = {
 
         const buildEmbed = (p) => new Discord.EmbedBuilder()
             .setTitle(`${celestialEmoji} ${celestialName} Shop`)
-            .setColor('#FFD700').setFooter({ text: `Page ${p + 1}/${pages.length} | ${footer}` })
+            .setColor('#FFD700')
             .setDescription(
                 `Votre solde : **${getUserCelestial()} ${celestialEmoji}**\n\n` +
                 pages[p].map((item, i) =>
@@ -53,13 +54,13 @@ module.exports = {
             return rows;
         };
 
-        const msg = await message.channel.send({ embeds: [buildEmbed(page)], components: buildRow(page) });
+        const msg = await message.channel.send(v2({ embeds: [buildEmbed(page)], components: buildRow(page) }));
         const col = msg.createMessageComponentCollector({ time: 120000 });
 
         col.on('collect', async i => {
             if (i.user.id !== userId) return i.reply({ content: 'Ce shop ne vous appartient pas.', ephemeral: true });
-            if (i.customId === 'cshop_prev') { page--; return i.update({ embeds: [buildEmbed(page)], components: buildRow(page) }); }
-            if (i.customId === 'cshop_next') { page++; return i.update({ embeds: [buildEmbed(page)], components: buildRow(page) }); }
+            if (i.customId === 'cshop_prev') { page--; return i.update(v2({ embeds: [buildEmbed(page)], components: buildRow(page) })); }
+            if (i.customId === 'cshop_next') { page++; return i.update(v2({ embeds: [buildEmbed(page)], components: buildRow(page) })); }
 
             if (i.customId.startsWith('cshop_buy_')) {
                 const idx  = parseInt(i.customId.split('_')[2]);
@@ -81,7 +82,7 @@ module.exports = {
                 if (logChannel) {
                     logChannel.send({ embeds: [new Discord.EmbedBuilder()
                         .setTitle('🛒 Achat ConvertShop')
-                        .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+                        .setColor('#F1C40F').setTimestamp()
                         .setDescription(
                             `👤 **Acheteur :** ${i.user} (\`${i.user.tag}\`)\n` +
                             `📦 **Item :** ${item.emoji ? item.emoji + ' ' : ''}**${item.name}**\n` +
@@ -93,7 +94,7 @@ module.exports = {
 
                 return i.reply({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('✅ Achat confirmé !')
-                    .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
+                    .setColor('#57F287').setTimestamp()
                     .setDescription(
                         `${item.emoji ? item.emoji + ' ' : ''}**${item.name}** acheté pour **${item.price} ${celestialEmoji}** !\n\n` +
                         `📩 **Ouvrez un ticket <#${TICKET_CHANNEL_ID}> pour récupérer votre item !**`

@@ -42,7 +42,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
     .setColor(color)
     .setTitle(`Blrank`)
     .setDescription(wl)
-    .setFooter({ text: footer })
     message.channel.send({ embeds: [embed] });
 
     } 

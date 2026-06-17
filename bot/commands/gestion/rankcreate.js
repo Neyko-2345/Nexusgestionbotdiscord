@@ -48,7 +48,7 @@ module.exports = {
         }
 
         const embed = new Discord.EmbedBuilder()
-            .setColor(color).setFooter({ text: footer }).setTimestamp()
+            .setColor(color).setTimestamp()
             .setTitle(`✅ Rank créé`)
             .addFields({ name: 'Nom', value: name, inline: true })
             .addFields({ name: 'Ordre', value: `#${order}`, inline: true })

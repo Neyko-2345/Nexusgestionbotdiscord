@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
@@ -19,9 +20,9 @@ module.exports = {
             new ButtonBuilder().setCustomId('entdel_cancel').setLabel('❌ Annuler').setStyle(Discord.ButtonStyle.Secondary),
         );
 
-        const msg = await message.channel.send({ embeds: [new Discord.EmbedBuilder()
+        const msg = await message.channel.send(v2({ embeds: [new Discord.EmbedBuilder()
             .setTitle('⚠️ Supprimer votre entreprise')
-            .setColor('#ED4245').setFooter({ text: footer })
+            .setColor('#ED4245')
             .setDescription(
                 `Vous êtes sur le point de supprimer l'entreprise **${ent.name || 'Mon Entreprise'}**.\n\n` +
                 `**Cela supprimera définitivement :**\n` +
@@ -30,25 +31,25 @@ module.exports = {
                 `• Toutes les données associées\n\n` +
                 `⚠️ Cette action est **irréversible**.`
             )
-        ], components: [row] });
+        ], components: [row] }));
 
         const col = msg.createMessageComponentCollector({ time: 30000, max: 1 });
         col.on('collect', async i => {
             if (i.user.id !== userId) return i.reply({ content: 'Ce menu ne vous appartient pas.', ephemeral: true });
 
             if (i.customId === 'entdel_cancel') {
-                return i.update({ embeds: [new Discord.EmbedBuilder()
-                    .setColor('#57F287').setDescription('✅ Suppression annulée.').setFooter({ text: footer })
-                ], components: [] });
+                return i.update(v2({ embeds: [new Discord.EmbedBuilder()
+                    .setColor('#57F287').setDescription('✅ Suppression annulée.')
+                ], components: [] }));
             }
 
             if (i.customId === 'entdel_confirm') {
                 client.db.delete(`ent_${userId}_${guildId}`);
-                return i.update({ embeds: [new Discord.EmbedBuilder()
+                return i.update(v2({ embeds: [new Discord.EmbedBuilder()
                     .setTitle('🗑️ Entreprise supprimée')
-                    .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+                    .setColor('#F1C40F').setTimestamp()
                     .setDescription(`Votre entreprise a été supprimée.\nVous pouvez en racheter une dans \`${prefix}shop\`.`)
-                ], components: [] });
+                ], components: [] }));
             }
         });
         col.on('end', c => { if (c.size === 0) msg.edit({ components: [] }).catch(() => {}); });

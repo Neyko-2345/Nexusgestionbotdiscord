@@ -29,7 +29,7 @@ module.exports = {
                 armyRanks.map(r => `${r.name} — ${r.cost} ${coinEmoji}/troupe — Puissance: ${r.power}`).join('\n') +
                 `\n\nPour recruter : \`${client.db.get(`prefix_${guildId}`) || '&'}tbuy army <type> <nb>\``
             )
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
+            .setColor('#F1C40F').setTimestamp();
         message.channel.send({ embeds: [embed] });
     }
 };

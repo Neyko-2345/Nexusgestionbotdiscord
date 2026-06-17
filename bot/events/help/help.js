@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder } = require('discord.js');
 
 const COIN_SUBCATS = [
@@ -26,7 +27,7 @@ function buildPagedEmbed(cmds, prefix, footer, title) {
     return chunks.map((ch, i) => new Discord.EmbedBuilder()
         .setTitle(`${title}${chunks.length > 1 ? ` — page ${i + 1}/${chunks.length}` : ''}`)
         .setDescription(`*<> = obligatoire, [] = facultatif*\n\n${ch.join('\n\n')}`)
-        .setColor(BLUE).setFooter({ text: footer })
+        .setColor(BLUE)
     );
 }
 
@@ -42,7 +43,7 @@ function buildCoinSubMenu(prefix, color, footer) {
             COIN_SUBCATS.map(s => `**${s.label}**`).join('\n') +
             `\n\n*\`${prefix}help [commande]\` pour les détails d'une commande*`
         )
-        .setColor(color).setFooter({ text: footer });
+        .setColor(color);
     return { embed, components: [new ActionRowBuilder().addComponents(select)] };
 }
 
@@ -82,7 +83,7 @@ module.exports = {
                 return new ActionRowBuilder().addComponents(btns);
             };
 
-            await interaction.update({ embeds: [pages[0]], components: [buildPageRow(0)] });
+            await interaction.update(v2({ embeds: [pages[0]], components: [buildPageRow(0)] }));
 
             const col = interaction.message.createMessageComponentCollector({ time: 120000 });
             col.on('collect', async i => {
@@ -90,11 +91,11 @@ module.exports = {
                 if (i.customId === 'hp_back_coin') {
                     col.stop();
                     const { embed, components } = buildCoinSubMenu(prefix, color, footer);
-                    return i.update({ embeds: [embed], components });
+                    return i.update(v2({ embeds: [embed], components }));
                 }
                 if (i.customId === 'hp_prev') page = Math.max(0, page - 1);
                 if (i.customId === 'hp_next') page = Math.min(pages.length - 1, page + 1);
-                await i.update({ embeds: [pages[page]], components: [buildPageRow(page)] });
+                await i.update(v2({ embeds: [pages[page]], components: [buildPageRow(page)] }));
             });
             col.on('end', () => interaction.message.edit({ components: [] }).catch(() => {}));
         }

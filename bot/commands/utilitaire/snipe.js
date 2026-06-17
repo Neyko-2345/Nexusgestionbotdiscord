@@ -53,7 +53,7 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
        .setAuthor({name: `${author.tag}`, iconURL: author.avatarURL({dynamic : true})})
        .setDescription(`${msg}`)
        .setColor(color)
-       .setFooter({ text: `${footer}` })
+       
        .setImage(snipe.image)
 
        message.channel.send({embeds : [embed]}); 

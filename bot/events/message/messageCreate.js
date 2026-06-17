@@ -47,7 +47,6 @@ module.exports = {
                         lvlCh.send({ embeds: [new Discord.EmbedBuilder()
                             .setColor(color)
                             .setDescription(`🎉 ${message.author} vient de passer au niveau **${curLvl}** !${reward > 0 ? ` +${reward} ${coinEmoji}` : ''}`)
-                            .setFooter({ text: footer })
                         ]}).catch(() => {})
                     }
                 }
@@ -90,7 +89,6 @@ module.exports = {
                         .setColor('#F1C40F')
                         .setTitle('💰 Salon incorrect')
                         .setDescription(`Cette commande n'est disponible que dans les salons **Coin** configurés.\n\nDemandez à un owner de vous indiquer le bon salon.`)
-                        .setFooter({ text: footer })
                     ]}).catch(() => {})
                 }
                 if (isFilmCmd && filmChannels.length > 0 && !filmChannels.includes(message.channel.id)) {
@@ -98,7 +96,6 @@ module.exports = {
                         .setColor('#5865F2')
                         .setTitle('🎬 Salon incorrect')
                         .setDescription(`Cette commande n'est disponible que dans les salons **Film** configurés.\n\nUtilisez le panel film dans le bon salon.`)
-                        .setFooter({ text: footer })
                     ]}).catch(() => {})
                 }
             }

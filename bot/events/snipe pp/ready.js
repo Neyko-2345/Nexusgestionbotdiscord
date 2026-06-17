@@ -1,4 +1,5 @@
 const { Bot } = require('../../structures/client')
+const { v2 } = require('../../utils/v2');
 const randomstring = require('randomstring')
 const fs = require('fs')
 const Discord = require('discord.js')
@@ -27,7 +28,7 @@ module.exports = {
                         .setColor(client.db.get(`color_${guild.guildId}`) || client.color)
                         .setTitle(`${user.username}`)
                         .setImage(avatar)
-                        .setFooter({ text: `${client.footer}` })
+                        
                         const row = new ActionRowBuilder()
                         .addComponents(
                             new ButtonBuilder()
@@ -36,7 +37,7 @@ module.exports = {
                             .setStyle(Discord.ButtonStyle.Link),
                         );
 
-                        channel.send({ embeds: [Embed], components: [row] })
+                        channel.send(v2({ embeds: [Embed], components: [row] }))
 
 
                     }

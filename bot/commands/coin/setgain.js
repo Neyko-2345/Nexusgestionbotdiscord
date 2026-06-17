@@ -24,7 +24,7 @@ module.exports = {
             });
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('📊 Gains actuels')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(lines.join('\n'))
             ]});
         }

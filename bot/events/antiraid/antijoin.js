@@ -36,7 +36,6 @@ module.exports = {
             .setTitle(`Antiraid : Antijoin (${guild.name})`)
             .setDescription(`${member.user.tag} a rejoint mais il a été kick car l'antijoin est activé`)
             .setTimestamp()
-            .setFooter({ text: client.footer })
             .setAuthor({ name: `${member.user.tag} (${member.user.id})`, iconURL: member.user.displayAvatarURL() })
             let pingraid = client.db.get(`pingraid_${guild.id}`)
             let pingraid_role = client.db.get(`pingraid_role_${guild.id}`)

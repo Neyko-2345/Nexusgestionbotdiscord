@@ -52,7 +52,6 @@ module.exports = {
                 .setDescription(`${executor} a donné le rôle ${role} à ${newMember} alors qu'il est blrank
         Il a été sanctionné d'un \`${sanction || "derank"}\``)
                 .setTimestamp()
-                .setFooter({ text: client.footer })
                 .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
                 let pingraid = client.db.get(`pingraid_${guild.id}`)
                 let pingraid_role = client.db.get(`pingraid_role_${guild.id}`)
@@ -83,7 +82,6 @@ module.exports = {
             .setDescription(`${executor} a donné le rôle ${role} à ${newMember} alors qu'il est blrank
     Il a été sanctionné d'un \`${sanction || "derank"}\``)
             .setTimestamp()
-            .setFooter({ text: client.footer })
             .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
             let pingraid = client.db.get(`pingraid_${guild.id}`)
             let pingraid_role = client.db.get(`pingraid_role_${guild.id}`)

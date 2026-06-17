@@ -45,7 +45,7 @@ module.exports = {
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('👥 Employés — Configuration serveur')
                 .setDescription(lines + `\n\n*\`${prefix}empedit <id> <stat> <valeur>\` pour modifier*`)
-                .setColor('#F1C40F').setFooter({ text: footer })
+                .setColor('#F1C40F')
             ]});
         }
 
@@ -95,7 +95,7 @@ module.exports = {
 
         return message.reply({ embeds: [new Discord.EmbedBuilder()
             .setTitle(`✅ Employé modifié — ${emp.name}`)
-            .setColor('#57F287').setFooter({ text: footer }).setTimestamp()
+            .setColor('#57F287').setTimestamp()
             .setDescription(`**${stat}** : \`${oldVal}\` → \`${stat === 'minrank' ? emp.minCoffreRank : val}\``)
         ]});
     }

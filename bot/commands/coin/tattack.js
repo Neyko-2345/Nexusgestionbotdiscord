@@ -68,7 +68,7 @@ module.exports = {
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
             .setTitle('⚔️ Résultat d\'attaque')
             .setDescription(desc)
-            .setColor(win ? '#57F287' : '#ED4245').setFooter({ text: footer }).setTimestamp()
+            .setColor(win ? '#57F287' : '#ED4245').setTimestamp()
         ]});
     }
 };

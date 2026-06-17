@@ -81,7 +81,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 **blrank** : \`${client.db.get(`blrank.${message.guild.id}`) || "off"} - ${client.db.get(`sanction.blrank.${message.guild.id}`) || "derank"} - ${client.db.get(`blrank_type_${message.guild.id}`) || "danger"}\`
 **antiwebhook** : \`${client.db.get(`antiwebhook.${message.guild.id}`) || "off"} - ${client.db.get(`sanction.antiwebhook.${message.guild.id}`) || "derank"} - ${client.db.get(`antiwebhook_action_${message.guild.id}`) || "delete"}\`
 `, inline: true })
-       .setFooter({ text: footer })
 
         message.channel.send({ embeds: [Embed] })
     }
@@ -104,7 +103,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 **Lockurl vanity** : \`${client.db.get(`lockurl_vanity_${message.guild.id}`) || "aucun"}\``, inline: true })
         .addFields({ name: `__Modules de l'antiraid__ : ${modules.length+1} modules`, value: `${modules.map(m => `**${m}** : \`${client.db.get(`${m}.${message.guild.id}`) || "off"} - ${client.db.get(`sanction.${m}.${message.guild.id}`) || "derank"}\``).join('\n')}
 **blrank** : \`${client.db.get(`blrank.${message.guild.id}`) || "off"} - ${client.db.get(`sanction.blrank.${message.guild.id}`) || "derank"} - ${client.db.get(`type.blrank.${message.guild.id}`) || "danger"}\``, inline: true })
-        .setFooter({ text: footer })
 
         message.channel.send({ embeds: [Embed] })
     } else if (niveau === "off") {
@@ -123,7 +121,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 **Lockurl vanity** : \`${client.db.get(`lockurl_vanity_${message.guild.id}`) || "aucun"}\``, inline: true })
         .addFields({ name: `__Modules de l'antiraid__ : ${modules.length+1} modules`, value: `${modules.map(m => `**${m}** : \`${client.db.get(`${m}.${message.guild.id}`) || "off"} - ${client.db.get(`sanction.${m}.${message.guild.id}`) || "derank"}\``).join('\n')}
 **blrank** : \`${client.db.get(`blrank.${message.guild.id}`) || "off"} - ${client.db.get(`sanction.blrank.${message.guild.id}`) || "derank"} - ${client.db.get(`type.blrank.${message.guild.id}`) || "danger"}\``, inline: true })
-        .setFooter({ text: footer })
 
         message.channel.send({ embeds: [Embed] })
     } else if (niveau === "max") {
@@ -143,7 +140,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 **Lockurl vanity** : \`${client.db.get(`lockurl_vanity_${message.guild.id}`) || "aucun"}\``, inline: true })
         .addFields({ name: `__Modules de l'antiraid__ : ${modules.length+1} modules`, value: `${modules.map(m => `**${m}** : \`${client.db.get(`${m}.${message.guild.id}`) || "off"} - ${client.db.get(`sanction.${m}.${message.guild.id}`) || "derank"}\``).join('\n')}
 **blrank** : \`${client.db.get(`blrank.${message.guild.id}`) || "off"} - ${client.db.get(`sanction.blrank.${message.guild.id}`) || "derank"} - ${client.db.get(`type.blrank.${message.guild.id}`) || "danger"}\``, inline: true })
-        .setFooter({ text: footer })
 
         message.channel.send({ embeds: [Embed] })
     }

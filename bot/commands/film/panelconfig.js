@@ -31,7 +31,7 @@ module.exports = {
         if (!args.length) {
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('🎬 Configuration Panel Film')
-                .setColor(panelCfg.color || '#5865F2').setFooter({ text: footer })
+                .setColor(panelCfg.color || '#5865F2')
                 .setDescription(
                     `**Titre :** ${panelCfg.title       || '*(défaut)*'}\n` +
                     `**Description :** ${panelCfg.description ? '*(définie)*' : '*(défaut)*'}\n` +
@@ -103,7 +103,7 @@ module.exports = {
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
             .setTitle('✅ Panel mis à jour')
             .setDescription(changes.join('\n'))
-            .setColor(panelCfg.color || '#57F287').setFooter({ text: footer }).setTimestamp()
+            .setColor(panelCfg.color || '#57F287').setTimestamp()
         ]});
     }
 };

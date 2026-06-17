@@ -23,7 +23,7 @@ module.exports = {
         client.db.add(`coin_hand_${target.id}_${guildId}`, amount);
 
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .setColor('#F1C40F').setTimestamp()
             .setDescription(`✅ ${message.author} a envoyé **${amount} ${coinEmoji}** à ${target}.`)
         ]});
     }

@@ -10,7 +10,7 @@ module.exports = {
         const embed = new Discord.EmbedBuilder()
             .setTitle(`📣 Salon créé`)
             .setDescription(`**Nom :** #${channel.name}\n**Type :** ${channel.type}\n**ID :** \`${channel.id}\``)
-            .setColor('#57F287').setTimestamp().setFooter({ text: client.footer });
+            .setColor('#57F287').setTimestamp();
         logChan.send({ embeds: [embed] }).catch(() => {});
     }
 };

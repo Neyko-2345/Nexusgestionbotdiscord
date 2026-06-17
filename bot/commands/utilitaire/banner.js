@@ -42,7 +42,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
          .setColor(color)
          .setTitle(`${user.username}`)
          .setImage(bannerurl)
-         .setFooter({ text: footer })
 
          message.channel.send({ embeds: [Embed] });
 

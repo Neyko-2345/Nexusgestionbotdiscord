@@ -23,7 +23,7 @@ module.exports = {
         const newHand = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
         const newBank = client.db.get(`coin_bank_${userId}_${guildId}`) || 0;
         message.channel.send({ embeds: [new Discord.EmbedBuilder()
-            .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+            .setColor('#F1C40F').setTimestamp()
             .setDescription(`✅ Vous avez retiré **${amount} ${coinEmoji}** de la banque.\nMain : **${newHand} ${coinEmoji}** | Banque : **${newBank} ${coinEmoji}**`)
         ]});
     }

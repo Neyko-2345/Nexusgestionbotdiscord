@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 module.exports = {
@@ -54,7 +55,7 @@ module.exports = {
                     `${celestialEmoji} ${celestialName} : **${m.celestial}**\n\n` +
                     `*Cliquez un bouton puis entrez le montant à convertir*`
                 )
-                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp();
+                .setColor('#F1C40F').setTimestamp();
         };
 
         const buildRows = (m) => {
@@ -73,7 +74,7 @@ module.exports = {
             return [row1, row2];
         };
 
-        const msg = await message.channel.send({ embeds: [buildEmbed()], components: buildRows(getUserMoney()) });
+        const msg = await message.channel.send(v2({ embeds: [buildEmbed()], components: buildRows(getUserMoney()) }));
         const col = msg.createMessageComponentCollector({ time: 120000 });
 
         col.on('collect', async i => {
@@ -135,7 +136,7 @@ module.exports = {
             client.db.add(`${conv.toKey}_${userId}_${guildId}`, gained);
 
             await mi.reply({ content: `✅ Conversion effectuée : **-${actualSpend} ${conv.from}** → **+${gained} ${conv.to}**`, ephemeral: true });
-            await msg.edit({ embeds: [buildEmbed()], components: buildRows(getUserMoney()) }).catch(() => {});
+            await msg.edit(v2({ embeds: [buildEmbed()], components: buildRows(getUserMoney()) })).catch(() => {});
         });
 
         col.on('end', () => msg.edit({ components: [] }).catch(() => {}));

@@ -21,7 +21,7 @@ module.exports = {
             });
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('📝 Logs Coin configurés')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(lines.join('\n'))
             ]});
         }

@@ -32,14 +32,14 @@ module.exports = {
         }
 
         const embed = new Discord.EmbedBuilder()
-            .setColor(color).setFooter({ text: footer }).setTimestamp()
+            .setColor(color).setTimestamp()
             .setDescription(`✅ Le rank **${rank.name}** a été retiré à ${member}.`);
         message.channel.send({ embeds: [embed] });
 
         const rankLogsChan = client.db.get(`ranklogs_${message.guild.id}`);
         if (rankLogsChan) {
             const logEmbed = new Discord.EmbedBuilder()
-                .setColor(color).setFooter({ text: footer }).setTimestamp()
+                .setColor(color).setTimestamp()
                 .setDescription(`${message.author} a retiré le rank **${rank.name}** à ${member}`);
             message.guild.channels.cache.get(rankLogsChan)?.send({ embeds: [logEmbed] });
         }

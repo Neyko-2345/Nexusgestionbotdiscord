@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const {bot} = require('../../structures/client'); 
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
@@ -49,7 +50,6 @@ let messageID = messagez.id;
         .setColor(color)
         .setTitle(`Rôle ajouté`)
         .setDescription(`Le rôle ${role.name} a bien été ajouté au [message](https://discord.com/channels/${message.guild.id}/${channel.id}/${messageID}) avec l'émoji ${reaction}`)
-        .setFooter({ text: footer })
 
 
 
@@ -59,7 +59,7 @@ let messageID = messagez.id;
     } else if(type === "button"){
         let button = new ButtonBuilder()
         .setEmoji(reaction)
-        message.channel.send({ embeds: [Embed], components: [button] })
+        message.channel.send(v2({ embeds: [Embed], components: [button] }))
 
     }
 

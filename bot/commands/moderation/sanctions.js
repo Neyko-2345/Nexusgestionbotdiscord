@@ -39,7 +39,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
 
         let Embed = new Discord.EmbedBuilder()
         .setColor(color)
-        .setFooter({ text: footer })
         .setTitle(`Sanctions de ${user.user.username}`)
         .setDescription(sanctions.filter(s => s.user === user.user.id).map((sanction, i) => `**${i+1}**)
 **ID :** \`${sanction._id}\`

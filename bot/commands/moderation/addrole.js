@@ -50,7 +50,6 @@ if (pass === false) return message.channel.send(`Vous n'avez pas la permission d
         .setAuthor({ name: `${message.author.tag}`, iconURL: message.author.displayAvatarURL() })
         .setDescription(`${message.author} a ajouté le rôle ${role} à ${user.user.tag}`)
         .setTimestamp()
-        .setFooter({ text: footer })
         message.guild.channels.cache.get(client.db.get(`modlogs_${message.guild.id}`))?.send({ embeds: [Embed] })
 
 

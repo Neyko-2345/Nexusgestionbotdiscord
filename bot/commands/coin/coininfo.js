@@ -17,7 +17,7 @@ module.exports = {
 
         const embed = new Discord.EmbedBuilder()
             .setTitle('⚙️ Configuration Bot Coin')
-            .setColor(color).setFooter({ text: footer }).setTimestamp()
+            .setColor(color).setTimestamp()
             .addFields({ name: 'Daily', value: `${client.db.get(`coin_daily_amount_${guildId}`) || 100} coins`, inline: true })
             .addFields({ name: 'Work', value: `${client.db.get(`coin_work_min_${guildId}`) || 30} – ${client.db.get(`coin_work_max_${guildId}`) || 80} coins`, inline: true })
             .addFields({ name: 'Wagon', value: `${client.db.get(`wagon_max_uses_${guildId}`) || 10} utilisations`, inline: true })

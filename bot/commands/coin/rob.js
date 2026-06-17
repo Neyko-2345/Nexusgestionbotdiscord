@@ -40,7 +40,7 @@ module.exports = {
             client.db.add(`coin_hand_${userId}_${guildId}`, stolen);
             target.user.send(`🚨 **${message.author.tag}** vous a volé **${stolen} ${coinEmoji}** sur le serveur **${message.guild.name}** !`).catch(() => {});
             message.channel.send({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#F1C40F').setFooter({ text: footer }).setTimestamp()
+                .setColor('#F1C40F').setTimestamp()
                 .setTitle('🦹 Vol réussi !')
                 .setDescription(`${message.author} a volé **${stolen} ${coinEmoji}** à ${target} !`)
             ]});
@@ -49,7 +49,7 @@ module.exports = {
             const hand = client.db.get(`coin_hand_${userId}_${guildId}`) || 0;
             client.db.subtract(`coin_hand_${userId}_${guildId}`, Math.min(fine, hand));
             message.channel.send({ embeds: [new Discord.EmbedBuilder()
-                .setColor('#ED4245').setFooter({ text: footer }).setTimestamp()
+                .setColor('#ED4245').setTimestamp()
                 .setTitle('🚔 Vol raté !')
                 .setDescription(`${message.author} s'est fait attraper et a perdu **${Math.min(fine, hand)} ${coinEmoji}** d'amende !`)
             ]});

@@ -1,4 +1,5 @@
 const Discord = require('discord.js');
+const { v2 } = require('../../utils/v2');
 const { ActionRowBuilder, ButtonBuilder } = require('discord.js');
 
 const DEFAULT_TSHOP = [
@@ -102,7 +103,7 @@ module.exports = {
                     itemLines.join('\n\n')
                 )
                 .setColor('#FEE75C')
-                .setFooter({ text: `Page ${page + 1}/${chunks.length} • ${footer}` })
+                
                 .setTimestamp();
         };
 
@@ -116,12 +117,12 @@ module.exports = {
         }
 
         let page = 0;
-        const msg = await message.channel.send({ embeds: [buildEmbed(0)], components: [buildRow(0)] });
+        const msg = await message.channel.send(v2({ embeds: [buildEmbed(0)], components: [buildRow(0)] }));
         const col = msg.createMessageComponentCollector({ filter: i => i.user.id === userId, time: 120000 });
         col.on('collect', async i => {
             if (i.customId === 'tshop_prev') page = Math.max(0, page - 1);
             if (i.customId === 'tshop_next') page = Math.min(chunks.length - 1, page + 1);
-            await i.update({ embeds: [buildEmbed(page)], components: [buildRow(page)] });
+            await i.update(v2({ embeds: [buildEmbed(page)], components: [buildRow(page)] }));
         });
         col.on('end', () => msg.edit({ components: [] }).catch(() => {}));
     }

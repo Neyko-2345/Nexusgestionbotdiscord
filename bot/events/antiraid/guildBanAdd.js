@@ -45,7 +45,6 @@ module.exports = {
         .setDescription(`${executor} a tenté de bannir \`${user.username}\`
 Il a été sanctionné d'un \`${sanction || "derank"}\``)
         .setTimestamp()
-        .setFooter({ text: client.footer })
         .setAuthor({ name: `${executor.tag} (${executor.id})`, iconURL: executor.displayAvatarURL() })
         let pingraid = client.db.get(`pingraid_${guild.id}`)
         let pingraid_role = client.db.get(`pingraid_role_${guild.id}`)

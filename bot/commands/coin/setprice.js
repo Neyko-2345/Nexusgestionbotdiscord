@@ -39,7 +39,7 @@ module.exports = {
             });
             return message.channel.send({ embeds: [new Discord.EmbedBuilder()
                 .setTitle('💵 Prix configurés')
-                .setColor(color).setFooter({ text: footer })
+                .setColor(color)
                 .setDescription(lines.join('\n'))
             ]});
         }
