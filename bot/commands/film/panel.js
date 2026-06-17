@@ -45,17 +45,21 @@ module.exports = {
         const panelCfg = client.db.get(`film_panel_config_${guildId}`) || {};
 
         // false = champ volontairement supprimé (via "no"), undefined/absent = valeur par défaut
+        const applyPanelVars = (str) => str
+            .replace(/\{total\}/g, total)
+            .replace(/\{guild\}/g, message.guild.name);
+
         const panelTitle = panelCfg.title === false
             ? null
-            : (panelCfg.title || '🍿 Panel Films & Séries');
+            : applyPanelVars(panelCfg.title || '🍿 Panel Films & Séries');
 
-        const panelDescription = (panelCfg.description || (
+        const panelDescription = applyPanelVars(panelCfg.description || (
             `Bienvenue dans le panel Films & Séries !\n` +
             `**{total}** film(s)/série(s) disponibles dans le catalogue.\n\n` +
             `🔎 **Rechercher** — Trouvez un film par titre\n` +
             `💡 **Suggérer** — Proposez un film à ajouter\n` +
             `📋 **Catalogue** — Parcourez par catégorie`
-        )).replace('{total}', total);
+        ));
 
         const panelColor = panelCfg.color || '#5865F2';
 

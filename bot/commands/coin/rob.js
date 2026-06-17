@@ -29,7 +29,7 @@ module.exports = {
 
         client.db.set(`rob_last_${userId}_${guildId}`, now);
 
-        const successRate = (client.db.get(`rob_success_rate_${guildId}`) ?? 45) / 100;
+        const successRate = (client.db.get(`rob_success_rate_${guildId}`) ?? 65) / 100;
         const fineMin     = client.db.get(`rob_fine_min_${guildId}`) || 20;
         const fineMax     = client.db.get(`rob_fine_max_${guildId}`) || 70;
 

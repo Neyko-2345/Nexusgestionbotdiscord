@@ -37,6 +37,7 @@ module.exports = {
         "filmconfig remove <nom>",
         "filmconfig list [categorie]",
         "filmconfig panelconfig title/description/image/thumbnail/footer/footer_icon/color <valeur>",
+        "filmconfig panelconfig variables",
         "filmconfig panelconfig reset",
     ],
 
@@ -218,11 +219,26 @@ module.exports = {
                     )
                 ]});
             }
+            if (field === 'variables') {
+                return message.channel.send({ embeds: [new Discord.EmbedBuilder()
+                    .setTitle('📌 Variables — Panelconfig')
+                    .setColor('#5865F2').setFooter({ text: footer })
+                    .setDescription(
+                        '**Variables utilisables dans le `title` et la `description` du panel :**\n\n' +
+                        '`{total}` — Nombre total de films/séries dans le catalogue\n' +
+                        '`{guild}` — Nom du serveur\n\n' +
+                        '**Exemples :**\n' +
+                        `\`${prefix}filmconfig panelconfig title 🍿 {guild} — Films & Séries\`\n` +
+                        `\`${prefix}filmconfig panelconfig description Bienvenue ! **{total}** titres disponibles sur **{guild}**.\`\n\n` +
+                        `*\`${prefix}filmconfig panelconfig\` pour voir la config actuelle*`
+                    )
+                ]});
+            }
             if (field === 'reset') {
                 client.db.delete(`film_panel_config_${guildId}`);
                 return message.reply(`✅ Panel remis aux paramètres par défaut.`);
             }
-            if (!PANEL_FIELDS.includes(field)) return message.reply(`Champ inconnu. Valides : ${PANEL_FIELDS.map(f=>`\`${f}\``).join(', ')}, \`reset\``);
+            if (!PANEL_FIELDS.includes(field)) return message.reply(`Champ inconnu. Valides : ${PANEL_FIELDS.map(f=>`\`${f}\``).join(', ')}, \`variables\`, \`reset\``);
 
             const panelCfg = client.db.get(`film_panel_config_${guildId}`) || {};
 
